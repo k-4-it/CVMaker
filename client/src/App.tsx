@@ -31,22 +31,13 @@ function Router() {
 
   return (
     <Switch>
-      {!isAuthenticated ? (
-        <>
-          <Route path="/" component={Landing} />
-          <Route path="/register" component={Register} />
-          <Route path="/login" component={Login} />
-          <Route path="/step-by-step" component={StepByStepBuilder} />
-          <Route path="/classic" component={CVBuilder} />
-        </>
-      ) : (
-        <>
-          <Route path="/" component={Home} />
-          <Route path="/step-by-step" component={StepByStepBuilder} />
-          <Route path="/classic" component={CVBuilder} />
-          <Route path="/payment" component={Payment} />
-        </>
-      )}
+      <Route path="/" component={Landing} />
+      <Route path="/register" component={Register} />
+      <Route path="/login" component={Login} />
+      <Route path="/step-by-step" component={StepByStepBuilder} />
+      <Route path="/cv-builder" component={CVBuilder} />
+      <Route path="/payment" component={Payment} />
+      {isAuthenticated && <Route path="/home" component={Home} />}
       <Route component={NotFound} />
     </Switch>
   );

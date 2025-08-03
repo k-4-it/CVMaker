@@ -14,6 +14,7 @@ import CVPreview from '@/components/cv-builder/cv-preview';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import { useLanguage } from '@/contexts/language-context';
 import { useTranslation } from '@/lib/i18n';
+import { Link } from 'wouter';
 
 interface Step {
   id: number;
@@ -176,7 +177,7 @@ export default function StepByStepBuilder() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 font-arabic" dir="rtl">
+    <div className="min-h-screen bg-gray-50 font-arabic" dir={direction}>
       {/* القائمة الجانبية الذكية */}
       <SmartSidebar
         currentTemplate="classic"
@@ -192,7 +193,7 @@ export default function StepByStepBuilder() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <FileText className="h-6 w-6 text-primary" />
-              <h1 className="text-xl font-bold text-gray-800">منشئ السيرة الذاتية</h1>
+              <h1 className="text-xl font-bold text-gray-800">{t('appTitle')}</h1>
             </div>
             
             {/* مؤشر التقدم */}
@@ -206,6 +207,7 @@ export default function StepByStepBuilder() {
 
             {/* أزرار التنقل */}
             <div className="flex items-center gap-2">
+              <LanguageSwitcher />
               <Button
                 variant="outline"
                 size="sm"
@@ -213,16 +215,25 @@ export default function StepByStepBuilder() {
                 disabled={currentStep === 1}
               >
                 <ArrowRight className="h-4 w-4 ml-1" />
-                السابق
+                {t('previous')}
               </Button>
-              <Button
-                size="sm"
-                onClick={nextStep}
-                disabled={currentStep === steps.length}
-              >
-                التالي
-                <ArrowLeft className="h-4 w-4 mr-1" />
-              </Button>
+              {currentStep === 6 ? (
+                <Link href="/payment">
+                  <Button size="sm" className="bg-green-600 hover:bg-green-700">
+                    <Download className="h-4 w-4 mr-1" />
+                    {language === 'ar' ? 'ادفع وحمّل (3 ريال)' : 'Pay & Download (3 OMR)'}
+                  </Button>
+                </Link>
+              ) : (
+                <Button
+                  size="sm"
+                  onClick={nextStep}
+                  disabled={currentStep === steps.length}
+                >
+                  {t('next')}
+                  <ArrowLeft className="h-4 w-4 mr-1" />
+                </Button>
+              )}
             </div>
           </div>
         </div>
