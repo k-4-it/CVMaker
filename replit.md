@@ -2,6 +2,11 @@
 
 This is a CV/Resume Builder web application designed for Arabic users. The application allows users to create professional resumes by filling out forms for personal information, work experience, education, skills, and languages. Users can choose from different templates and preview their CV in real-time. The app features a clean, modern interface with RTL (right-to-left) text direction support for Arabic content.
 
+**Developer Information:**
+- Developer: Khalid Al-Bahri
+- Location: OMAN - Muscat  
+- Technical Support: 93320777 - 77277708
+
 # User Preferences
 
 Preferred communication style: Simple, everyday language.
@@ -45,3 +50,18 @@ Preferred communication style: Simple, everyday language.
 - **Date Handling**: date-fns for date manipulation and formatting
 
 The architecture follows a monorepo structure with shared schemas between client and server, enabling full-stack type safety. The application is designed to be easily deployable and scalable, with clear separation of concerns between presentation, business logic, and data persistence layers.
+
+## Recent Updates (January 2025)
+
+### Template Expansion & Color System
+- **6 Total Templates**: Classic, Modern, Creative, Professional, Minimal, Elegant
+- **Color Theme System**: 8 customizable color themes (blue, green, purple, red, orange, pink, indigo, gray)
+- **Dynamic Color Selection**: ColorThemeSelector component integrated into template gallery
+- **Template Categories**: Organized templates by design approach with visual previews
+- **RTL Support**: All templates fully support Arabic right-to-left text direction
+
+### Data Structure Updates
+- Updated CVData type to include `colorTheme` property
+- Standardized skill structure with technical/soft categories
+- Unified experience and education data models
+- Enhanced template rendering system for color theme support
