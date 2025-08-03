@@ -4,10 +4,13 @@ export const translations = {
   ar: {
     // Header & Navigation
     appTitle: 'منشئ السير الذاتية',
-    appSubtitle: 'أنشئ سيرتك الذاتية الاحترافية',
+    appSubtitle: 'منصة ذكية وحديثة لإنشاء السير الذاتية',
     login: 'تسجيل الدخول',
+    register: 'إنشاء حساب',
     startNow: 'ابدأ الآن',
     home: 'الرئيسية',
+    paymentTitle: 'إكمال عملية الشراء',
+    paymentSubtitle: 'ادفع الآن لتحميل سيرتك الذاتية الاحترافية',
     
     // Template Gallery
     chooseTemplate: 'اختر القالب المناسب لك',
@@ -63,10 +66,13 @@ export const translations = {
   en: {
     // Header & Navigation
     appTitle: 'CV Builder',
-    appSubtitle: 'Create Your Professional Resume',
+    appSubtitle: 'Smart modern platform for creating CVs',
     login: 'Login',
+    register: 'Sign Up',
     startNow: 'Start Now',
     home: 'Home',
+    paymentTitle: 'Complete Your Purchase',
+    paymentSubtitle: 'Pay now to download your professional CV',
     
     // Template Gallery
     chooseTemplate: 'Choose Your Perfect Template',

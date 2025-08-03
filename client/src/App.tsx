@@ -10,6 +10,9 @@ import Home from "@/pages/home";
 import StepByStepBuilder from "@/pages/step-by-step-builder";
 import CVBuilder from "@/pages/cv-builder";
 import NotFound from "@/pages/not-found";
+import Register from "@/pages/register";
+import Login from "@/pages/login";
+import Payment from "@/pages/payment";
 import Footer from "@/components/layout/footer";
 
 function Router() {
@@ -31,6 +34,8 @@ function Router() {
       {!isAuthenticated ? (
         <>
           <Route path="/" component={Landing} />
+          <Route path="/register" component={Register} />
+          <Route path="/login" component={Login} />
           <Route path="/step-by-step" component={StepByStepBuilder} />
           <Route path="/classic" component={CVBuilder} />
         </>
@@ -39,6 +44,7 @@ function Router() {
           <Route path="/" component={Home} />
           <Route path="/step-by-step" component={StepByStepBuilder} />
           <Route path="/classic" component={CVBuilder} />
+          <Route path="/payment" component={Payment} />
         </>
       )}
       <Route component={NotFound} />

@@ -44,9 +44,16 @@ export default function Landing() {
             
             <div className="flex items-center gap-4">
               <LanguageSwitcher />
-              <Button variant="outline" onClick={handleLogin}>
-                {t('login')}
-              </Button>
+              <Link href="/login">
+                <Button variant="outline">
+                  {t('login')}
+                </Button>
+              </Link>
+              <Link href="/register">
+                <Button variant="outline">
+                  {t('register')}
+                </Button>
+              </Link>
               <Link href="/step-by-step">
                 <Button>
                   {t('startNow')}

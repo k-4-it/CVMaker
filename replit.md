@@ -1,6 +1,6 @@
 # Overview
 
-This is a CV/Resume Builder web application designed for Arabic users. The application allows users to create professional resumes by filling out forms for personal information, work experience, education, skills, and languages. Users can choose from different templates and preview their CV in real-time. The app features a clean, modern interface with RTL (right-to-left) text direction support for Arabic content.
+منصة ذكية وحديثة لإنشاء السير الذاتية باللغة العربية والإنجليزية مع قوالب متنوعة وميزات احترافية تساعدك في الحصول على الوظيفة المناسبة. التطبيق يوفر واجهة سهلة الاستخدام مع دعم كامل لاتجاه النص من اليمين لليسار للمحتوى العربي ومن اليسار لليمين للإنجليزي، مع نظام دفع متكامل بالريال العماني.
 
 **Developer Information (2025):**
 - Developer: Khalid Al-Bahri
@@ -54,6 +54,20 @@ The architecture follows a monorepo structure with shared schemas between client
 
 ## Recent Updates (January 2025)
 
+### Bilingual Support System
+- **Complete i18n Implementation**: Full Arabic/English language support with automatic text direction switching
+- **LanguageProvider Context**: Centralized language state management
+- **LanguageSwitcher Component**: Real-time language toggle functionality
+- **RTL/LTR Support**: Automatic text direction based on selected language
+- **Comprehensive Translations**: All UI elements translated in both languages
+
+### Registration & Payment System
+- **Free User Registration**: Local account creation with username/password authentication
+- **Payment Integration**: Prepared Stripe integration for 3 OMR CV downloads  
+- **User Authentication**: Login/register pages with form validation
+- **Payment Flow**: Dedicated payment page as final step in CV creation process
+- **Database Schema**: Updated user table with payment and subscription fields
+
 ### Template Expansion & Color System
 - **6 Total Templates**: Classic, Modern, Creative, Professional, Minimal, Elegant
 - **Color Theme System**: 8 customizable color themes (blue, green, purple, red, orange, pink, indigo, gray)
@@ -66,3 +80,4 @@ The architecture follows a monorepo structure with shared schemas between client
 - Standardized skill structure with technical/soft categories
 - Unified experience and education data models
 - Enhanced template rendering system for color theme support
+- User schema enhanced with registration and payment fields

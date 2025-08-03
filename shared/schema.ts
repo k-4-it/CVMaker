@@ -6,6 +6,7 @@ import {
   timestamp,
   varchar,
   text,
+  boolean,
 } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
@@ -21,15 +22,20 @@ export const sessions = pgTable(
   (table) => [index("IDX_session_expire").on(table.expire)],
 );
 
-// User storage table (updated for OAuth authentication)
+// User storage table (updated for OAuth authentication and payment)
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   email: varchar("email").unique(),
   firstName: varchar("first_name"),
   lastName: varchar("last_name"),
   profileImageUrl: varchar("profile_image_url"),
-  provider: varchar("provider"), // 'google', 'linkedin', 'replit'
+  provider: varchar("provider"), // 'google', 'linkedin', 'replit', 'local'
   providerId: varchar("provider_id"),
+  username: varchar("username").unique(),
+  password: varchar("password"), // for local registration
+  isPremium: boolean("is_premium").default(false),
+  subscriptionId: varchar("subscription_id"),
+  stripeCustomerId: varchar("stripe_customer_id"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
