@@ -94,22 +94,23 @@ export default function TemplateGallery({ cvData }: TemplateGalleryProps) {
 
   return (
     <div className="p-6">
-      <div className="max-w-6xl mx-auto">
-        <div className="mb-6">
-          <h3 className="text-2xl font-bold text-gray-800 mb-2">اختر القالب المناسب لك</h3>
-          <p className="text-gray-600">اختر من مجموعة متنوعة من القوالب الاحترافية</p>
+      <div className="max-w-5xl mx-auto">
+        <div className="text-center mb-8">
+          <h3 className="text-3xl font-bold text-gray-900 mb-3">اختر قالب سيرتك الذاتية</h3>
+          <p className="text-gray-600 text-lg">قوالب احترافية مصممة خصيصاً للسوق العربي</p>
         </div>
 
         {/* Template Categories */}
-        <div className="flex gap-4 mb-6 overflow-x-auto pb-2">
+        <div className="flex justify-center gap-2 mb-8">
           {categories.map((category) => (
             <Button
               key={category.id}
               variant={selectedCategory === category.id ? "default" : "outline"}
-              className={`whitespace-nowrap font-medium ${
+              size="sm"
+              className={`px-6 py-2 font-medium transition-all ${
                 selectedCategory === category.id 
-                  ? 'bg-primary text-white' 
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                  ? 'bg-primary text-white shadow-md' 
+                  : 'bg-white text-gray-700 hover:bg-gray-50 border-gray-200'
               }`}
               onClick={() => setSelectedCategory(category.id)}
             >
@@ -126,10 +127,10 @@ export default function TemplateGallery({ cvData }: TemplateGalleryProps) {
             return (
               <div
                 key={template.id}
-                className={`template-card bg-white rounded-xl shadow-lg overflow-hidden cursor-pointer border-2 transition-all duration-300 ${
+                className={`group relative bg-white rounded-2xl overflow-hidden cursor-pointer border transition-all duration-300 hover:scale-105 ${
                   isSelected 
-                    ? 'border-primary shadow-xl' 
-                    : 'border-transparent hover:border-primary hover:shadow-xl'
+                    ? 'border-primary shadow-xl ring-2 ring-primary ring-opacity-20' 
+                    : 'border-gray-200 hover:border-primary hover:shadow-lg'
                 }`}
                 onClick={() => handleTemplateSelect(template.id)}
               >
@@ -204,20 +205,23 @@ export default function TemplateGallery({ cvData }: TemplateGalleryProps) {
                   </div>
                   
                   {isSelected && (
-                    <div className="absolute top-2 right-2 bg-primary text-white px-2 py-1 rounded-full text-xs">
+                    <div className="absolute top-3 right-3 bg-primary text-white w-6 h-6 rounded-full flex items-center justify-center shadow-lg">
                       <Check className="w-3 h-3" />
                     </div>
                   )}
+                  
+                  {/* Hover overlay */}
+                  <div className="absolute inset-0 bg-primary bg-opacity-0 group-hover:bg-opacity-10 transition-all duration-300"></div>
                 </div>
                 
-                <div className="p-4">
-                  <h4 className="font-semibold text-gray-800 mb-1">{template.name}</h4>
-                  <p className="text-sm text-gray-600 mb-2">{template.description}</p>
+                <div className="p-5">
+                  <h4 className="font-bold text-gray-900 mb-2 text-lg">{template.name}</h4>
+                  <p className="text-sm text-gray-600 mb-3 leading-relaxed">{template.description}</p>
                   <div className="flex items-center justify-between">
-                    <span className={`px-2 py-1 rounded-full text-xs ${categoryColors[template.category as keyof typeof categoryColors]}`}>
+                    <span className={`px-3 py-1 rounded-full text-xs font-medium ${categoryColors[template.category as keyof typeof categoryColors]}`}>
                       {categories.find(c => c.id === template.category)?.name}
                     </span>
-                    <span className="text-xs text-gray-500">{template.popularity}</span>
+                    <span className="text-xs text-gray-500 font-medium">{template.popularity}</span>
                   </div>
                 </div>
               </div>

@@ -1,8 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap');
 
 :root {
   --background: hsl(0, 0%, 100%);
@@ -15,25 +15,25 @@
   --card-foreground: hsl(20, 14.3%, 4.1%);
   --border: hsl(20, 5.9%, 90%);
   --input: hsl(20, 5.9%, 90%);
-  --primary: hsl(213, 82%, 58%);
+  --primary: hsl(217, 91%, 60%);
   --primary-foreground: hsl(211, 100%, 99%);
-  --secondary: hsl(208, 100%, 97%);
+  --secondary: hsl(214, 27%, 96%);
   --secondary-foreground: hsl(24, 9.8%, 10%);
-  --accent: hsl(60, 4.8%, 95.9%);
+  --accent: hsl(214, 27%, 96%);
   --accent-foreground: hsl(24, 9.8%, 10%);
   --destructive: hsl(0, 84.2%, 60.2%);
   --destructive-foreground: hsl(60, 9.1%, 97.8%);
-  --ring: hsl(20, 14.3%, 4.1%);
-  --radius: 0.5rem;
+  --ring: hsl(217, 91%, 60%);
+  --radius: 1rem;
   
   /* CV Builder specific colors */
-  --cv-primary: hsl(213, 82%, 58%);
-  --cv-primary-dark: hsl(217, 91%, 60%);
-  --cv-danger: hsl(0, 72%, 51%);
+  --cv-primary: hsl(217, 91%, 60%);
+  --cv-primary-light: hsl(217, 91%, 65%);
   --cv-success: hsl(142, 76%, 36%);
   --cv-warning: hsl(32, 95%, 44%);
+  --cv-danger: hsl(0, 72%, 51%);
   --cv-info: hsl(188, 78%, 41%);
-  --cv-light-gray: hsl(210, 40%, 96%);
+  --cv-light-gray: hsl(214, 27%, 96%);
   --cv-medium-gray: hsl(214, 32%, 91%);
   --cv-dark-gray: hsl(215, 20%, 65%);
 }
@@ -90,13 +90,21 @@
   }
 
   .fade-in {
-    animation: fadeIn 0.3s ease;
+    animation: fadeIn 0.4s ease-out;
+  }
+
+  .slide-in {
+    animation: slideIn 0.3s ease-out;
+  }
+
+  .scale-in {
+    animation: scaleIn 0.2s ease-out;
   }
 
   @keyframes fadeIn {
     from { 
       opacity: 0; 
-      transform: translateY(10px); 
+      transform: translateY(20px); 
     }
     to { 
       opacity: 1; 
@@ -104,15 +112,44 @@
     }
   }
 
-  @keyframes fadeOut {
+  @keyframes slideIn {
     from { 
-      opacity: 1; 
-      transform: translateY(0); 
+      opacity: 0; 
+      transform: translateX(-20px); 
     }
     to { 
-      opacity: 0; 
-      transform: translateY(-10px); 
+      opacity: 1; 
+      transform: translateX(0); 
     }
+  }
+
+  @keyframes scaleIn {
+    from { 
+      opacity: 0; 
+      transform: scale(0.95); 
+    }
+    to { 
+      opacity: 1; 
+      transform: scale(1); 
+    }
+  }
+
+  /* Enhanced UI elements */
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn-hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px hsl(var(--primary) / 0.15);
+  }
+
+  .card-shadow {
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  }
+
+  .card-shadow-lg {
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
   }
 
   .drag-handle {

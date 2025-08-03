@@ -25,40 +25,29 @@ export default function Sidebar({ cvData, onClose }: SidebarProps) {
     onClose();
   };
 
-  const handleExportPDF = () => {
-    // TODO: Implement PDF export
-    console.log('Exporting PDF...');
-  };
-
-  const handleExportHTML = () => {
-    // TODO: Implement HTML export
-    console.log('Exporting HTML...');
-  };
-
-  const handleExportPNG = () => {
-    // TODO: Implement PNG export
-    console.log('Exporting PNG...');
-  };
-
   return (
-    <div className="w-80 bg-white shadow-lg flex flex-col transition-all duration-300 ease-in-out h-screen">
+    <div className="w-80 bg-white shadow-sm border-l border-gray-100 flex flex-col h-screen">
       {/* Sidebar Header */}
-      <div className="p-6 border-b border-gray-200">
+      <div className="p-6 border-b border-gray-100">
         <div className="flex items-center justify-between">
-          <div className="flex items-center justify-center">
-            <FileText className="h-6 w-6 text-primary ml-3" />
-            <h1 className="text-xl font-bold text-primary">منصة تصميم السيرة</h1>
+          <div className="flex items-center">
+            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center ml-3">
+              <FileText className="h-4 w-4 text-white" />
+            </div>
+            <div>
+              <h1 className="text-lg font-bold text-gray-900">منشئ السيرة الذاتية</h1>
+              <p className="text-xs text-gray-500">أنشئ سيرتك بسهولة</p>
+            </div>
           </div>
           <Button variant="ghost" size="sm" className="lg:hidden" onClick={onClose}>
             <X className="h-4 w-4" />
           </Button>
         </div>
-        <p className="text-sm text-gray-600 text-center mt-2">أنشئ سيرتك الذاتية باحترافية</p>
       </div>
 
       {/* Navigation Menu */}
-      <nav className="flex-1 p-4">
-        <div className="space-y-2">
+      <nav className="flex-1 p-4 overflow-y-auto">
+        <div className="space-y-1">
           {menuItems.map((item) => {
             const Icon = item.icon;
             const isActive = cvState.currentSection === item.id;
@@ -66,15 +55,15 @@ export default function Sidebar({ cvData, onClose }: SidebarProps) {
             return (
               <Button
                 key={item.id}
-                variant="ghost"
-                className={`w-full justify-start p-3 h-auto ${
+                variant={isActive ? "default" : "ghost"}
+                className={`w-full justify-start p-3 h-auto text-right ${
                   isActive 
-                    ? 'bg-blue-50 text-primary font-bold' 
-                    : 'text-gray-700 hover:bg-blue-50 hover:text-primary'
+                    ? 'bg-primary text-white shadow-sm' 
+                    : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
                 }`}
                 onClick={() => handleSectionChange(item.id)}
               >
-                <Icon className="h-5 w-5 ml-3" />
+                <Icon className="h-4 w-4 ml-3 flex-shrink-0" />
                 <span className="font-medium">{item.label}</span>
               </Button>
             );
@@ -82,35 +71,15 @@ export default function Sidebar({ cvData, onClose }: SidebarProps) {
         </div>
       </nav>
 
-      {/* Export Actions */}
-      <div className="p-4 border-t border-gray-200">
-        <div className="space-y-2">
-          <Button 
-            className="w-full bg-green-600 hover:bg-green-700 text-white font-medium"
-            onClick={handleExportPDF}
-          >
-            <Download className="h-4 w-4 ml-2" />
-            تصدير PDF
-          </Button>
-          <div className="flex gap-2">
-            <Button 
-              variant="outline"
-              className="flex-1 text-sm"
-              onClick={handleExportHTML}
-            >
-              <Code className="h-4 w-4 ml-1" />
-              HTML
-            </Button>
-            <Button 
-              variant="outline"
-              className="flex-1 text-sm"
-              onClick={handleExportPNG}
-            >
-              <Image className="h-4 w-4 ml-1" />
-              PNG
-            </Button>
-          </div>
-        </div>
+      {/* Quick Actions */}
+      <div className="p-4 border-t border-gray-100 bg-gray-50">
+        <Button 
+          className="w-full bg-green-600 hover:bg-green-700 text-white"
+          onClick={() => setCurrentSection('preview')}
+        >
+          <Eye className="h-4 w-4 ml-2" />
+          معاينة وتحميل
+        </Button>
       </div>
     </div>
   );

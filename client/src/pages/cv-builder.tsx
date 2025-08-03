@@ -49,7 +49,7 @@ export default function CVBuilder() {
   };
 
   return (
-    <div className="flex min-h-screen bg-secondary font-arabic">
+    <div className="flex min-h-screen bg-gray-50 font-arabic">
       {/* Sidebar */}
       <div className={`${sidebarOpen ? 'block' : 'hidden'} lg:block fixed lg:relative z-20 w-80`}>
         <Sidebar cvData={cvData} onClose={() => setSidebarOpen(false)} />
@@ -66,42 +66,37 @@ export default function CVBuilder() {
       {/* Main Content */}
       <div className="flex-1 flex flex-col">
         {/* Top Bar */}
-        <div className="bg-white shadow-sm p-4 border-b border-gray-200">
+        <div className="bg-white shadow-sm p-4 border-b border-gray-100">
           <div className="flex justify-between items-center">
             <div className="flex items-center gap-4">
               <Button
                 variant="ghost" 
                 size="sm"
-                className="lg:hidden"
+                className="lg:hidden p-2"
                 onClick={() => setSidebarOpen(true)}
               >
                 <Menu className="h-5 w-5" />
               </Button>
-              <h2 className="text-lg font-semibold text-gray-800">
-                {sectionTitles[cvData.cvState.currentSection]}
-              </h2>
+              <div>
+                <h1 className="text-xl font-bold text-gray-900">
+                  {sectionTitles[cvData.cvState.currentSection]}
+                </h1>
+                <p className="text-sm text-gray-500">خطوة {Object.keys(sectionTitles).indexOf(cvData.cvState.currentSection) + 1} من {Object.keys(sectionTitles).length}</p>
+              </div>
             </div>
-            <div className="flex items-center gap-3">
-              <Select value={colorTheme} onValueChange={setColorTheme}>
-                <SelectTrigger className="w-32">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="blue">أزرق</SelectItem>
-                  <SelectItem value="green">أخضر</SelectItem>
-                  <SelectItem value="purple">بنفسجي</SelectItem>
-                  <SelectItem value="red">أحمر</SelectItem>
-                </SelectContent>
-              </Select>
-              <Select defaultValue="ar">
-                <SelectTrigger className="w-32">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="ar">العربية</SelectItem>
-                  <SelectItem value="en">English</SelectItem>
-                </SelectContent>
-              </Select>
+            
+            {/* Progress indicator */}
+            <div className="hidden md:flex items-center gap-2">
+              {Object.keys(sectionTitles).map((section, index) => (
+                <div 
+                  key={section}
+                  className={`w-3 h-3 rounded-full ${
+                    index <= Object.keys(sectionTitles).indexOf(cvData.cvState.currentSection)
+                      ? 'bg-primary' 
+                      : 'bg-gray-200'
+                  }`}
+                />
+              ))}
             </div>
           </div>
         </div>

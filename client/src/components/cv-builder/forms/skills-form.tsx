@@ -30,7 +30,7 @@ export default function SkillsForm({ cvData }: SkillsFormProps) {
   };
 
   const renderSkillSection = (type: 'technical' | 'soft', title: string, icon: string) => (
-    <div className="bg-white rounded-xl shadow-lg p-6">
+    <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
       <h4 className="text-lg font-semibold text-gray-800 mb-4 flex items-center">
         <span className="text-primary ml-2">{icon}</span>
         {title}
@@ -90,14 +90,15 @@ export default function SkillsForm({ cvData }: SkillsFormProps) {
   );
 
   return (
-    <div className="p-6">
+    <div className="p-6 bg-gray-50 min-h-screen">
       <div className="max-w-4xl mx-auto">
-        <h3 className="text-2xl font-bold text-gray-800 mb-6 flex items-center">
-          <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center ml-3">
-            <span className="text-white text-sm">⚙️</span>
+        <div className="text-center mb-8">
+          <div className="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <span className="text-white text-2xl">⚙️</span>
           </div>
-          المهارات والكفاءات
-        </h3>
+          <h2 className="text-3xl font-bold text-gray-900 mb-2">المهارات والكفاءات</h2>
+          <p className="text-gray-600">أضف مهاراتك التقنية والشخصية</p>
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {renderSkillSection('technical', 'المهارات التقنية', '💻')}
