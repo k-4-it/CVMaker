@@ -14,14 +14,20 @@ import {
   Globe
 } from "lucide-react";
 import { Link } from "wouter";
+import { LanguageSwitcher } from "@/components/language-switcher";
+import { useLanguage } from "@/contexts/language-context";
+import { useTranslation } from "@/lib/i18n";
 
 export default function Landing() {
+  const { language, direction } = useLanguage();
+  const { t } = useTranslation(language);
+  
   const handleLogin = () => {
     window.location.href = '/api/login';
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100" dir="rtl">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100" dir={direction}>
       {/* Header */}
       <header className="bg-white/90 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 py-4">
@@ -31,19 +37,20 @@ export default function Landing() {
                 <FileText className="h-6 w-6 text-white" />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-gray-800">منشئ السير الذاتية</h1>
-                <p className="text-sm text-gray-600">أنشئ سيرتك الذاتية الاحترافية</p>
+                <h1 className="text-xl font-bold text-gray-800">{t('appTitle')}</h1>
+                <p className="text-sm text-gray-600">{t('appSubtitle')}</p>
               </div>
             </div>
             
             <div className="flex items-center gap-4">
+              <LanguageSwitcher />
               <Button variant="outline" onClick={handleLogin}>
-                تسجيل الدخول
+                {t('login')}
               </Button>
               <Link href="/step-by-step">
                 <Button>
-                  ابدأ الآن
-                  <ArrowLeft className="h-4 w-4 mr-2" />
+                  {t('startNow')}
+                  <ArrowLeft className={`h-4 w-4 ${direction === 'rtl' ? 'mr-2' : 'ml-2'}`} />
                 </Button>
               </Link>
             </div>

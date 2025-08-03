@@ -11,6 +11,9 @@ import EducationForm from '@/components/cv-builder/forms/education-form';
 import SkillsForm from '@/components/cv-builder/forms/skills-form';
 import LanguagesForm from '@/components/cv-builder/forms/languages-form';
 import CVPreview from '@/components/cv-builder/cv-preview';
+import { LanguageSwitcher } from '@/components/language-switcher';
+import { useLanguage } from '@/contexts/language-context';
+import { useTranslation } from '@/lib/i18n';
 
 interface Step {
   id: number;

@@ -3,6 +3,8 @@ import { TemplateType } from '@/types/cv';
 import { Button } from '@/components/ui/button';
 import { Check } from 'lucide-react';
 import ColorThemeSelector from './color-theme-selector';
+import { useLanguage } from '@/contexts/language-context';
+import { useTranslation } from '@/lib/i18n';
 
 interface TemplateGalleryProps {
   cvData: any;
@@ -88,6 +90,8 @@ export default function TemplateGallery({ cvData }: TemplateGalleryProps) {
   const { cvState, setSelectedTemplate, updateCVData } = cvData;
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedColorTheme, setSelectedColorTheme] = useState('blue');
+  const { language } = useLanguage();
+  const { t } = useTranslation(language);
 
   const filteredTemplates = templates.filter(template => 
     selectedCategory === 'all' || template.category === selectedCategory
@@ -117,8 +121,8 @@ export default function TemplateGallery({ cvData }: TemplateGalleryProps) {
     <div className="p-6">
       <div className="max-w-6xl mx-auto">
         <div className="mb-6">
-          <h3 className="text-2xl font-bold text-gray-800 mb-2">اختر القالب المناسب لك</h3>
-          <p className="text-gray-600">اختر من مجموعة متنوعة من القوالب الاحترافية</p>
+          <h3 className="text-2xl font-bold text-gray-800 mb-2">{t('chooseTemplate')}</h3>
+          <p className="text-gray-600">{t('templateDescription')}</p>
         </div>
 
         {/* Template Categories */}
