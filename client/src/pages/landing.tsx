@@ -1,11 +1,17 @@
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { 
   FileText, 
+  Zap, 
+  Palette, 
+  Download, 
+  Users, 
+  Star,
   ArrowLeft,
   Sparkles,
-  Globe,
-  MessageCircle
+  Shield,
+  Globe
 } from "lucide-react";
 import { Link } from "wouter";
 import { LanguageSwitcher } from "@/components/language-switcher";
@@ -66,56 +72,175 @@ export default function Landing() {
       </header>
 
       {/* Hero Section */}
-      <section className="py-16 sm:py-20 px-4">
+      <section className="py-20 px-4">
         <div className="max-w-7xl mx-auto text-center">
           <div className="max-w-3xl mx-auto">
-            <h1 className="text-3xl sm:text-5xl font-bold text-gray-900 mb-4 sm:mb-6">
-              {language === 'ar' ? (
-                <>
-                  أنشئ سيرتك الذاتية 
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">
-                    {" "}الاحترافية
-                  </span>
-                </>
-              ) : (
-                <>
-                  Create Your 
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">
-                    {" "}Professional CV
-                  </span>
-                </>
-              )}
+            <h1 className="text-5xl font-bold text-gray-900 mb-6">
+              أنشئ سيرتك الذاتية 
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">
+                {" "}الاحترافية
+              </span>
             </h1>
-            
-            <p className="text-lg sm:text-xl text-gray-600 mb-6 sm:mb-8 leading-relaxed">
-              {language === 'ar' 
-                ? 'منصة ذكية وحديثة لإنشاء السير الذاتية باللغتين العربية والإنجليزية مع قوالب متنوعة وميزات احترافية'
-                : 'Smart and modern platform for creating CVs in Arabic and English with diverse templates and professional features'
-              }
+            <p className="text-xl text-gray-600 mb-8 leading-relaxed">
+              منصة ذكية وحديثة لإنشاء السير الذاتية باللغة العربية مع قوالب متنوعة وميزات احترافية تساعدك في الحصول على الوظيفة المناسبة
             </p>
-            
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-8">
-              <Link href="/step-by-step" className="w-full sm:w-auto">
-                <Button size="lg" className="h-12 px-8 w-full sm:w-auto">
+            <div className="flex items-center justify-center gap-4">
+              <Link href="/step-by-step">
+                <Button size="lg" className="h-12 px-8">
                   <Sparkles className="h-5 w-5 ml-2" />
-                  {language === 'ar' ? 'ابدأ الآن مجاناً' : 'Start Now Free'}
+                  ابدأ إنشاء سيرتك الذاتية
                 </Button>
               </Link>
-              <div className="hidden sm:flex items-center gap-2">
-                <Link href="/login">
-                  <Button variant="outline" size="lg" className="h-12 px-6">
-                    {t('login')}
-                  </Button>
-                </Link>
-                <Link href="/register">
-                  <Button variant="outline" size="lg" className="h-12 px-6">
-                    {t('register')}
-                  </Button>
-                </Link>
-              </div>
+              <Button variant="outline" size="lg" className="h-12 px-8" onClick={handleLogin}>
+                <Shield className="h-5 w-5 ml-2" />
+                تسجيل الدخول
+              </Button>
             </div>
+          </div>
+        </div>
+      </section>
 
+      {/* Features Section */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+              لماذا تختار منصتنا؟
+            </h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              نوفر لك أدوات احترافية وتجربة استخدام مثالية لإنشاء سيرة ذاتية مميزة
+            </p>
+          </div>
 
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <Card className="border-0 shadow-lg hover:shadow-xl transition-shadow">
+              <CardHeader className="text-center">
+                <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Palette className="h-8 w-8 text-blue-600" />
+                </div>
+                <CardTitle>قوالب متنوعة</CardTitle>
+                <CardDescription>
+                  اختر من بين 6 قوالب احترافية مصممة خصيصاً للسوق العربي
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            <Card className="border-0 shadow-lg hover:shadow-xl transition-shadow">
+              <CardHeader className="text-center">
+                <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Zap className="h-8 w-8 text-green-600" />
+                </div>
+                <CardTitle>سهولة الاستخدام</CardTitle>
+                <CardDescription>
+                  واجهة بسيطة وذكية تدعم اللغة العربية مع خطوات واضحة ومنظمة
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            <Card className="border-0 shadow-lg hover:shadow-xl transition-shadow">
+              <CardHeader className="text-center">
+                <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Download className="h-8 w-8 text-purple-600" />
+                </div>
+                <CardTitle>تصدير متقدم</CardTitle>
+                <CardDescription>
+                  احفظ سيرتك الذاتية بصيغ مختلفة (PDF, HTML) مع جودة طباعة عالية
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            <Card className="border-0 shadow-lg hover:shadow-xl transition-shadow">
+              <CardHeader className="text-center">
+                <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Globe className="h-8 w-8 text-orange-600" />
+                </div>
+                <CardTitle>دعم RTL</CardTitle>
+                <CardDescription>
+                  تصميم مثالي للنصوص العربية مع دعم كامل للكتابة من اليمين إلى اليسار
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            <Card className="border-0 shadow-lg hover:shadow-xl transition-shadow">
+              <CardHeader className="text-center">
+                <div className="w-16 h-16 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Users className="h-8 w-8 text-pink-600" />
+                </div>
+                <CardTitle>حسابات المستخدمين</CardTitle>
+                <CardDescription>
+                  سجل دخولك لحفظ وإدارة سيرك الذاتية والوصول إليها في أي وقت
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            <Card className="border-0 shadow-lg hover:shadow-xl transition-shadow">
+              <CardHeader className="text-center">
+                <div className="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Star className="h-8 w-8 text-indigo-600" />
+                </div>
+                <CardTitle>جودة احترافية</CardTitle>
+                <CardDescription>
+                  قوالب مصممة وفقاً لأفضل الممارسات والمعايير الدولية في التوظيف
+                </CardDescription>
+              </CardHeader>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Templates Preview */}
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+              قوالب احترافية متنوعة
+            </h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              اختر من بين مجموعة واسعة من القوالب المصممة لتناسب مختلف التخصصات والمستويات المهنية
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[
+              { name: "كلاسيكي", desc: "تصميم تقليدي وأنيق", color: "blue" },
+              { name: "عصري", desc: "أسلوب حديث ومبتكر", color: "green" },
+              { name: "إبداعي", desc: "تصميم فني مميز", color: "purple" },
+              { name: "مهني", desc: "طابع رسمي وجاد", color: "indigo" },
+              { name: "بسيط", desc: "تصميم واضح ومباشر", color: "gray" },
+              { name: "أنيق", desc: "لمسة راقية وفاخرة", color: "pink" }
+            ].map((template, index) => (
+              <Card key={index} className="border-0 shadow-lg hover:shadow-xl transition-all hover:scale-105">
+                <CardHeader>
+                  <div className={`h-32 bg-gradient-to-br from-${template.color}-100 to-${template.color}-200 rounded-lg mb-4 flex items-center justify-center`}>
+                    <FileText className={`h-12 w-12 text-${template.color}-600`} />
+                  </div>
+                  <CardTitle className="text-center">{template.name}</CardTitle>
+                  <CardDescription className="text-center">
+                    {template.desc}
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
+        <div className="max-w-4xl mx-auto text-center px-4">
+          <h2 className="text-4xl font-bold mb-6">
+            ابدأ رحلتك المهنية اليوم
+          </h2>
+          <p className="text-xl mb-8 opacity-90">
+            انضم إلى آلاف المستخدمين الذين حصلوا على وظائف أحلامهم باستخدام منصتنا
+          </p>
+          <div className="flex items-center justify-center gap-4">
+            <Link href="/step-by-step">
+              <Button size="lg" variant="secondary" className="h-12 px-8">
+                <Sparkles className="h-5 w-5 ml-2" />
+                أنشئ سيرتك الذاتية مجاناً
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
@@ -123,41 +248,97 @@ export default function Landing() {
       {/* Footer محسن ومهني */}
       <footer className="bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white">
         {/* القسم الرئيسي */}
-        <div className="py-8 sm:py-12">
+        <div className="py-12 sm:py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center">
-              <div className="flex items-center justify-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
-                  <FileText className="h-6 w-6 text-white" />
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+              {/* معلومات المنصة */}
+              <div className="lg:col-span-2">
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
+                    <FileText className="h-6 w-6 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold">{t('appTitle')}</h3>
+                    <p className="text-blue-400 text-sm">{t('appSubtitle')}</p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="text-xl font-bold">{t('appTitle')}</h3>
-                  <p className="text-blue-400 text-sm">{language === 'ar' ? 'خالد البحري - 2025' : 'Khalid Al-Bahri - 2025'}</p>
+                <p className="text-gray-300 leading-relaxed mb-6 max-w-md">
+                  {language === 'ar' 
+                    ? 'منصة ذكية وحديثة لإنشاء السير الذاتية الاحترافية باللغتين العربية والإنجليزية مع قوالب متنوعة وميزات متقدمة'
+                    : 'Smart and modern platform for creating professional CVs in Arabic and English with diverse templates and advanced features'
+                  }
+                </p>
+                <div className="flex items-center gap-4">
+                  <Badge variant="secondary" className="bg-blue-600/20 text-blue-400 border-0">
+                    <Globe className="h-3 w-3 mr-1" />
+                    {language === 'ar' ? 'دعم كامل للعربية' : 'Full Arabic Support'}
+                  </Badge>
+                  <Badge variant="secondary" className="bg-green-600/20 text-green-400 border-0">
+                    <Shield className="h-3 w-3 mr-1" />
+                    {language === 'ar' ? 'آمن ومعتمد' : 'Secure & Trusted'}
+                  </Badge>
                 </div>
               </div>
-              <p className="text-gray-300 text-sm mb-4">
-                {language === 'ar' ? 'سلطنة عمان - مسقط' : 'OMAN - Muscat'}
-              </p>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-                <p className="text-blue-400 text-sm font-mono">
-                  {language === 'ar' ? 'الدعم: ' : 'Support: '}93320777 - 77277708
-                </p>
-                <a 
-                  href="https://wa.me/96877277708" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm transition-colors"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  {language === 'ar' ? 'واتساب' : 'WhatsApp'}
-                </a>
+              
+              {/* روابط سريعة */}
+              <div>
+                <h4 className="text-lg font-semibold mb-6 text-white">
+                  {language === 'ar' ? 'روابط سريعة' : 'Quick Links'}
+                </h4>
+                <ul className="space-y-3">
+                  <li>
+                    <Link href="/step-by-step" className="text-gray-300 hover:text-blue-400 transition-colors flex items-center group">
+                      <Sparkles className="h-4 w-4 mr-2 group-hover:text-blue-400" />
+                      {language === 'ar' ? 'إنشاء سيرة ذاتية' : 'Create CV'}
+                    </Link>
+                  </li>
+                  <li>
+                    <a href="#templates" className="text-gray-300 hover:text-blue-400 transition-colors flex items-center group">
+                      <Palette className="h-4 w-4 mr-2 group-hover:text-blue-400" />
+                      {language === 'ar' ? 'القوالب المتاحة' : 'Available Templates'}
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#features" className="text-gray-300 hover:text-blue-400 transition-colors flex items-center group">
+                      <Zap className="h-4 w-4 mr-2 group-hover:text-blue-400" />
+                      {language === 'ar' ? 'المميزات' : 'Features'}
+                    </a>
+                  </li>
+                </ul>
+              </div>
+              
+              {/* معلومات المطور */}
+              <div>
+                <h4 className="text-lg font-semibold mb-6 text-white">
+                  {language === 'ar' ? 'معلومات المطور' : 'Developer Info'}
+                </h4>
+                <div className="space-y-4">
+                  <div className="bg-gradient-to-r from-blue-600/10 to-indigo-600/10 rounded-lg p-4 border border-blue-500/20">
+                    <h5 className="font-semibold text-blue-400 mb-2">
+                      {language === 'ar' ? 'خالد البحري' : 'Khalid Al-Bahri'}
+                    </h5>
+                    <p className="text-gray-300 text-sm mb-2">
+                      {language === 'ar' ? 'مطور ومصمم تطبيقات' : 'Developer & App Designer'}
+                    </p>
+                    <div className="text-xs text-gray-400 space-y-1">
+                      <p className="flex items-center">
+                        <Globe className="h-3 w-3 mr-2" />
+                        {language === 'ar' ? 'سلطنة عمان - مسقط' : 'OMAN - Muscat'}
+                      </p>
+                      <p className="text-blue-400">
+                        {language === 'ar' ? 'الدعم الفني:' : 'Technical Support:'}
+                      </p>
+                      <p className="font-mono">93320777 - 77277708</p>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
         
         {/* شريط الحقوق */}
-        <div className="border-t border-gray-700/50 py-4 sm:py-6">
+        <div className="border-t border-gray-700/50 py-6">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
               <p className="text-gray-400 text-sm text-center sm:text-left">
