@@ -11,6 +11,8 @@ export const translations = {
     home: 'الرئيسية',
     paymentTitle: 'إكمال عملية الشراء',
     paymentSubtitle: 'ادفع الآن لتحميل سيرتك الذاتية الاحترافية',
+    previous: 'السابق',
+    next: 'التالي',
     
     // Template Gallery
     chooseTemplate: 'اختر القالب المناسب لك',
@@ -51,9 +53,6 @@ export const translations = {
     skills: 'المهارات',
     languages: 'اللغات',
     
-    // Common
-    next: 'التالي',
-    previous: 'السابق',
     save: 'حفظ',
     export: 'تصدير',
     loading: 'جاري التحميل...',
@@ -73,6 +72,8 @@ export const translations = {
     home: 'Home',
     paymentTitle: 'Complete Your Purchase',
     paymentSubtitle: 'Pay now to download your professional CV',
+    previous: 'Previous',
+    next: 'Next',
     
     // Template Gallery
     chooseTemplate: 'Choose Your Perfect Template',
@@ -113,9 +114,6 @@ export const translations = {
     skills: 'Skills',
     languages: 'Languages',
     
-    // Common
-    next: 'Next',
-    previous: 'Previous',
     save: 'Save',
     export: 'Export',
     loading: 'Loading...',

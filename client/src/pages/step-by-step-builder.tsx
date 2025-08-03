@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { useCVData } from '@/hooks/use-cv-data';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { CheckCircle, Circle, ArrowLeft, ArrowRight, FileText } from 'lucide-react';
+import { CheckCircle, Circle, ArrowLeft, ArrowRight, FileText, Download } from 'lucide-react';
 import { SmartSidebar } from '@/components/smart-sidebar';
 import TemplateGallery from '@/components/cv-builder/template-gallery';
 import PersonalInfoForm from '@/components/cv-builder/forms/personal-info-form';
@@ -79,6 +79,8 @@ const steps: Step[] = [
 
 export default function StepByStepBuilder() {
   const cvData = useCVData();
+  const { language, direction } = useLanguage();
+  const t = useTranslation();
   const [currentStep, setCurrentStep] = useState(1);
   const stepRefs = useRef<{ [key: number]: HTMLDivElement | null }>({});
 
