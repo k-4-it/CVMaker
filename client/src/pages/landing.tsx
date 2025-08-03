@@ -4,7 +4,8 @@ import {
   FileText, 
   ArrowLeft,
   Sparkles,
-  Globe
+  Globe,
+  MessageCircle
 } from "lucide-react";
 import { Link } from "wouter";
 import { LanguageSwitcher } from "@/components/language-switcher";
@@ -137,9 +138,20 @@ export default function Landing() {
               <p className="text-gray-300 text-sm mb-4">
                 {language === 'ar' ? 'سلطنة عمان - مسقط' : 'OMAN - Muscat'}
               </p>
-              <p className="text-blue-400 text-sm font-mono">
-                {language === 'ar' ? 'الدعم: ' : 'Support: '}93320777 - 77277708
-              </p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <p className="text-blue-400 text-sm font-mono">
+                  {language === 'ar' ? 'الدعم: ' : 'Support: '}93320777 - 77277708
+                </p>
+                <a 
+                  href="https://wa.me/96877277708" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm transition-colors"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  {language === 'ar' ? 'واتساب' : 'WhatsApp'}
+                </a>
+              </div>
             </div>
           </div>
         </div>
