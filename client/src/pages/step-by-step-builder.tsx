@@ -80,7 +80,7 @@ const steps: Step[] = [
 export default function StepByStepBuilder() {
   const cvData = useCVData();
   const { language, direction } = useLanguage();
-  const t = useTranslation();
+  const { t } = useTranslation(language);
   const [currentStep, setCurrentStep] = useState(1);
   const stepRefs = useRef<{ [key: number]: HTMLDivElement | null }>({});
 
@@ -189,25 +189,78 @@ export default function StepByStepBuilder() {
         onExport={handleExport}
         onDelete={handleDelete}
       />
-      {/* Header الثابت */}
+      {/* Header محسن للجوال والكمبيوتر */}
       <div className="sticky top-0 z-50 bg-white shadow-sm border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-2 sm:px-4 py-2 sm:py-4">
+          {/* للجوال - تصميم عمودي */}
+          <div className="block sm:hidden">
+            <div className="flex items-center justify-between mb-2">
+              <div className="flex items-center gap-2">
+                <FileText className="h-5 w-5 text-primary" />
+                <h1 className="text-lg font-bold text-gray-800">{t('appTitle')}</h1>
+              </div>
+              <LanguageSwitcher />
+            </div>
+            
+            {/* مؤشر التقدم للجوال */}
+            <div className="flex items-center gap-2 mb-2">
+              <span className="text-xs text-gray-600 whitespace-nowrap">
+                {language === 'ar' ? `الخطوة ${currentStep} من ${steps.length}` : `Step ${currentStep} of ${steps.length}`}
+              </span>
+              <Progress value={progress} className="flex-1" />
+              <span className="text-xs font-medium text-primary">{Math.round(progress)}%</span>
+            </div>
+
+            {/* أزرار التنقل للجوال */}
+            <div className="flex items-center justify-between gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={prevStep}
+                disabled={currentStep === 1}
+                className="flex-1"
+              >
+                <ArrowRight className="h-3 w-3 ml-1" />
+                {t('previous')}
+              </Button>
+              {currentStep === 6 ? (
+                <Link href="/payment" className="flex-1">
+                  <Button size="sm" className="bg-green-600 hover:bg-green-700 w-full">
+                    <Download className="h-3 w-3 mr-1" />
+                    {language === 'ar' ? 'ادفع (3 ريال)' : 'Pay (3 OMR)'}
+                  </Button>
+                </Link>
+              ) : (
+                <Button
+                  size="sm"
+                  onClick={nextStep}
+                  disabled={currentStep === steps.length}
+                  className="flex-1"
+                >
+                  {t('next')}
+                  <ArrowLeft className="h-3 w-3 mr-1" />
+                </Button>
+              )}
+            </div>
+          </div>
+
+          {/* للكمبيوتر - تصميم أفقي */}
+          <div className="hidden sm:flex items-center justify-between">
             <div className="flex items-center gap-3">
               <FileText className="h-6 w-6 text-primary" />
               <h1 className="text-xl font-bold text-gray-800">{t('appTitle')}</h1>
             </div>
             
-            {/* مؤشر التقدم */}
+            {/* مؤشر التقدم للكمبيوتر */}
             <div className="flex items-center gap-4 flex-1 max-w-md mx-8">
               <span className="text-sm text-gray-600 whitespace-nowrap">
-                الخطوة {currentStep} من {steps.length}
+                {language === 'ar' ? `الخطوة ${currentStep} من ${steps.length}` : `Step ${currentStep} of ${steps.length}`}
               </span>
               <Progress value={progress} className="flex-1" />
               <span className="text-sm font-medium text-primary">{Math.round(progress)}%</span>
             </div>
 
-            {/* أزرار التنقل */}
+            {/* أزرار التنقل للكمبيوتر */}
             <div className="flex items-center gap-2">
               <LanguageSwitcher />
               <Button
@@ -241,10 +294,12 @@ export default function StepByStepBuilder() {
         </div>
       </div>
 
-      {/* قائمة الخطوات الجانبية */}
-      <div className="fixed right-6 top-1/2 transform -translate-y-1/2 z-40 hidden xl:block">
+      {/* قائمة الخطوات الجانبية - فقط للشاشات الكبيرة */}
+      <div className={`fixed ${direction === 'rtl' ? 'right-6' : 'left-6'} top-1/2 transform -translate-y-1/2 z-40 hidden xl:block`}>
         <div className="bg-white rounded-lg shadow-lg p-4 w-64">
-          <h3 className="font-semibold text-gray-800 mb-3 text-center">خطوات الإنشاء</h3>
+          <h3 className={`font-semibold text-gray-800 mb-3 ${direction === 'rtl' ? 'text-center' : 'text-center'}`}>
+            {language === 'ar' ? 'خطوات الإنشاء' : 'Creation Steps'}
+          </h3>
           <div className="space-y-2">
             {steps.map((step) => {
               const isCompleted = completedSteps.includes(step.id);
@@ -254,7 +309,7 @@ export default function StepByStepBuilder() {
                 <button
                   key={step.id}
                   onClick={() => scrollToStep(step.id)}
-                  className={`w-full flex items-center gap-3 p-2 rounded-lg text-right transition-colors ${
+                  className={`w-full flex items-center gap-3 p-2 rounded-lg ${direction === 'rtl' ? 'text-right' : 'text-left'} transition-colors ${
                     isCurrent 
                       ? 'bg-primary text-white' 
                       : isCompleted
@@ -269,7 +324,7 @@ export default function StepByStepBuilder() {
                       <Circle className={`h-5 w-5 ${isCurrent ? 'text-white' : 'text-gray-400'}`} />
                     )}
                   </div>
-                  <div className="flex-1 text-right">
+                  <div className={`flex-1 ${direction === 'rtl' ? 'text-right' : 'text-left'}`}>
                     <div className="text-sm font-medium">{step.title}</div>
                   </div>
                   <span className="text-lg">{step.icon}</span>
@@ -280,9 +335,9 @@ export default function StepByStepBuilder() {
         </div>
       </div>
 
-      {/* شريط التقدم للجوال */}
-      <div className="xl:hidden bg-white border-b border-gray-200 p-4">
-        <div className="flex items-center justify-center space-x-reverse space-x-2 overflow-x-auto pb-2">
+      {/* شريط التقدم السفلي للجوال */}
+      <div className="sm:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-2 z-50">
+        <div className="flex items-center justify-center space-x-reverse space-x-1 overflow-x-auto">
           {steps.map((step, index) => {
             const isCompleted = completedSteps.includes(step.id);
             const isCurrent = currentStep === step.id;
