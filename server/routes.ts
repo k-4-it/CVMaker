@@ -287,7 +287,7 @@ function generateCvHtml(cv: any): string {
             ${experiences.length > 0 ? `
             <div class="cv-section">
                 <h3>الخبرات العملية</h3>
-                ${experiences.map((exp: any) => `
+                ${experiences.map(exp => `
                 <div class="experience-item">
                     <div class="item-title">${exp.title || ''}</div>
                     <div class="item-subtitle">${exp.company || ''}</div>
@@ -301,7 +301,7 @@ function generateCvHtml(cv: any): string {
             ${education.length > 0 ? `
             <div class="cv-section">
                 <h3>التعليم</h3>
-                ${education.map((edu: any) => `
+                ${education.map(edu => `
                 <div class="education-item">
                     <div class="item-title">${edu.degree || ''}</div>
                     <div class="item-subtitle">${edu.institution || ''}</div>
@@ -319,7 +319,7 @@ function generateCvHtml(cv: any): string {
                     <div>
                         <h4>المهارات التقنية</h4>
                         <div>
-                            ${skills.technical.map((skill: any) => `<span class="skill-tag">${skill.name || ''}</span>`).join('')}
+                            ${skills.technical.map(skill => `<span class="skill-tag">${skill.name || ''}</span>`).join('')}
                         </div>
                     </div>
                     ` : ''}
@@ -327,7 +327,7 @@ function generateCvHtml(cv: any): string {
                     <div>
                         <h4>المهارات الشخصية</h4>
                         <div>
-                            ${skills.soft.map((skill: any) => `<span class="skill-tag soft-skill-tag">${skill.name || ''}</span>`).join('')}
+                            ${skills.soft.map(skill => `<span class="skill-tag soft-skill-tag">${skill.name || ''}</span>`).join('')}
                         </div>
                     </div>
                     ` : ''}
@@ -339,7 +339,7 @@ function generateCvHtml(cv: any): string {
             <div class="cv-section">
                 <h3>اللغات</h3>
                 <div>
-                    ${languages.map((lang: any) => `<span class="language-tag">${lang.name || ''} - ${lang.level || ''}</span>`).join('')}
+                    ${languages.map(lang => `<span class="language-tag">${lang.name || ''} - ${lang.level || ''}</span>`).join('')}
                 </div>
             </div>
             ` : ''}

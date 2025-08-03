@@ -30,17 +30,16 @@ export default function LanguagesForm({ cvData }: LanguagesFormProps) {
   };
 
   return (
-    <div className="p-6 bg-gray-50 min-h-screen">
+    <div className="p-6">
       <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-8">
-          <div className="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center mx-auto mb-4">
-            <span className="text-white text-2xl">🌍</span>
+        <h3 className="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+          <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center ml-3">
+            <span className="text-white text-sm">🌍</span>
           </div>
-          <h2 className="text-3xl font-bold text-gray-900 mb-2">اللغات</h2>
-          <p className="text-gray-600">أضف اللغات التي تتقنها مع مستوى الإتقان</p>
-        </div>
+          اللغات
+        </h3>
 
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+        <div className="bg-white rounded-xl shadow-lg p-6">
           <div className="flex justify-between items-center mb-6">
             <p className="text-gray-600">أضف اللغات التي تتقنها مع مستوى الإتقان</p>
             <Button 
@@ -58,7 +57,7 @@ export default function LanguagesForm({ cvData }: LanguagesFormProps) {
                 لم تتم إضافة أي لغة بعد. انقر على "إضافة لغة" للبدء.
               </div>
             ) : (
-              languages.map((language: Language) => (
+              languages.map((language) => (
                 <div
                   key={language.id}
                   className="bg-gray-50 border border-gray-200 rounded-lg p-4 relative fade-in"

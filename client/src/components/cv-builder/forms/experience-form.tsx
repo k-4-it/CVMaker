@@ -35,41 +35,37 @@ export default function ExperienceForm({ cvData }: ExperienceFormProps) {
   };
 
   return (
-    <div className="p-6 bg-gray-50 min-h-screen">
+    <div className="p-6">
       <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-8">
-          <div className="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center mx-auto mb-4">
-            <span className="text-white text-2xl">💼</span>
+        <h3 className="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+          <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center ml-3">
+            <span className="text-white text-sm">💼</span>
           </div>
-          <h2 className="text-3xl font-bold text-gray-900 mb-2">الخبرات العملية</h2>
-          <p className="text-gray-600">أضف خبراتك المهنية بترتيب زمني من الأحدث إلى الأقدم</p>
-        </div>
+          الخبرات العملية
+        </h3>
 
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
-          <div className="flex justify-center mb-8">
+        <div className="bg-white rounded-xl shadow-lg p-6">
+          <div className="flex justify-between items-center mb-6">
+            <p className="text-gray-600">أضف خبراتك العملية بترتيب زمني من الأحدث إلى الأقدم</p>
             <Button 
               onClick={handleAddExperience}
-              className="h-12 px-8 bg-primary text-white hover:bg-primary/90 rounded-xl text-lg font-medium"
+              className="bg-primary text-white hover:bg-primary/90"
             >
-              <Plus className="h-5 w-5 ml-2" />
-              إضافة خبرة جديدة
+              <Plus className="h-4 w-4 ml-2" />
+              إضافة خبرة
             </Button>
           </div>
 
           <div className="space-y-4">
             {experiences.length === 0 ? (
-              <div className="text-center py-12">
-                <div className="w-20 h-20 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                  <span className="text-3xl">💼</span>
-                </div>
-                <h3 className="text-lg font-semibold text-gray-700 mb-2">لا توجد خبرات عملية</h3>
-                <p className="text-gray-500">ابدأ بإضافة خبراتك المهنية لإنشاء سيرة ذاتية قوية</p>
+              <div className="text-center py-8 text-gray-500">
+                لم تتم إضافة أي خبرة عمل بعد. انقر على "إضافة خبرة" للبدء.
               </div>
             ) : (
-              experiences.map((experience: Experience) => (
+              experiences.map((experience) => (
                 <div
                   key={experience.id}
-                  className="bg-gray-50 border border-gray-200 rounded-2xl p-6 relative fade-in hover:shadow-md transition-shadow"
+                  className="bg-gray-50 border border-gray-200 rounded-lg p-4 relative fade-in"
                 >
                   <div className="flex items-center justify-between mb-4">
                     <div className="drag-handle text-gray-400 cursor-move">

@@ -51,61 +51,64 @@ export default function CVPreview({ cvData }: CVPreviewProps) {
   };
 
   return (
-    <div className="p-6 bg-gray-50 min-h-screen">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-8">
-          <div className="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center mx-auto mb-4">
-            <span className="text-white text-2xl">👁️</span>
+    <div className="p-6">
+      <div className="max-w-5xl mx-auto">
+        <h3 className="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+          <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center ml-3">
+            <span className="text-white text-sm">👁️</span>
           </div>
-          <h2 className="text-3xl font-bold text-gray-900 mb-2">معاينة السيرة الذاتية</h2>
-          <p className="text-gray-600">اطلع على سيرتك الذاتية قبل التحميل والمشاركة</p>
-        </div>
+          معاينة السيرة الذاتية
+        </h3>
 
-        {/* Export Controls */}
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-8">
-          <div className="text-center">
-            <h3 className="text-lg font-semibold text-gray-900 mb-6">تحميل السيرة الذاتية</h3>
-            <div className="flex justify-center gap-4">
+        {/* Preview Controls */}
+        <div className="bg-white rounded-lg shadow-lg p-4 mb-6">
+          <div className="flex items-center justify-between flex-wrap gap-4">
+            <div className="flex items-center gap-4">
+              <span className="text-sm font-medium text-gray-700">حجم العرض:</span>
+              <div className="flex gap-2">
+                <Button
+                  variant={zoom === 'fit' ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => setZoom('fit')}
+                >
+                  ملائم
+                </Button>
+                <Button
+                  variant={zoom === '100' ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => setZoom('100')}
+                >
+                  100%
+                </Button>
+                <Button
+                  variant={zoom === '75' ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => setZoom('75')}
+                >
+                  75%
+                </Button>
+              </div>
+            </div>
+            <div className="flex items-center gap-2">
               <Button
                 onClick={handleExportPDF}
-                className="h-12 px-8 bg-green-600 hover:bg-green-700 text-white rounded-xl text-lg font-medium"
+                className="bg-primary text-white hover:bg-primary/90"
               >
-                <Download className="h-5 w-5 ml-2" />
+                <Download className="h-4 w-4 ml-2" />
                 تحميل PDF
-              </Button>
-              <Button
-                onClick={() => {/* TODO: HTML export */}}
-                variant="outline"
-                className="h-12 px-8 border-gray-300 hover:bg-gray-50 rounded-xl text-lg font-medium"
-              >
-                تحميل HTML
-              </Button>
-              <Button
-                onClick={() => {/* TODO: PNG export */}}
-                variant="outline"
-                className="h-12 px-8 border-gray-300 hover:bg-gray-50 rounded-xl text-lg font-medium"
-              >
-                تحميل صورة
               </Button>
             </div>
           </div>
         </div>
 
         {/* CV Preview Container */}
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
-          <div className="text-center mb-6">
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">معاينة السيرة الذاتية</h3>
-            <p className="text-gray-600">هذا كيف ستبدو سيرتك الذاتية للموظفين</p>
-          </div>
-          
-          <div className="bg-gray-50 rounded-2xl p-6">
-            <div 
-              className="max-w-2xl mx-auto bg-white shadow-xl rounded-xl overflow-hidden transition-transform duration-300"
-              style={getZoomStyles()}
-              id="cv-preview-container"
-            >
-              {renderTemplate()}
-            </div>
+        <div className="bg-gray-100 rounded-lg p-6">
+          <div 
+            className="max-w-2xl mx-auto bg-white shadow-2xl transition-transform duration-300"
+            style={getZoomStyles()}
+            id="cv-preview-container"
+          >
+            {renderTemplate()}
           </div>
         </div>
       </div>

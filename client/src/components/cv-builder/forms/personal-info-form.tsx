@@ -32,21 +32,20 @@ export default function PersonalInfoForm({ cvData }: PersonalInfoFormProps) {
   };
 
   return (
-    <div className="p-6 bg-gray-50 min-h-screen">
+    <div className="p-6">
       <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-8">
-          <div className="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center mx-auto mb-4">
-            <span className="text-white text-2xl">👤</span>
+        <h3 className="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+          <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center ml-3">
+            <span className="text-white text-sm">👤</span>
           </div>
-          <h2 className="text-3xl font-bold text-gray-900 mb-2">المعلومات الشخصية</h2>
-          <p className="text-gray-600">أضف معلوماتك الأساسية لإنشاء سيرة ذاتية مميزة</p>
-        </div>
+          المعلومات الشخصية
+        </h3>
 
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="space-y-3">
-              <Label htmlFor="fullName" className="text-sm font-semibold text-gray-800">
-                الاسم الكامل *
+        <div className="bg-white rounded-xl shadow-lg p-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="space-y-2">
+              <Label htmlFor="fullName" className="text-sm font-semibold text-gray-700">
+                الاسم الكامل
               </Label>
               <Input
                 id="fullName"
@@ -54,13 +53,13 @@ export default function PersonalInfoForm({ cvData }: PersonalInfoFormProps) {
                 placeholder="أدخل اسمك الكامل"
                 value={personalInfo.fullName}
                 onChange={handleInputChange('fullName')}
-                className="h-12 text-lg border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 rounded-xl"
+                className="p-3"
               />
             </div>
             
-            <div className="space-y-3">
-              <Label htmlFor="jobTitle" className="text-sm font-semibold text-gray-800">
-                المسمى الوظيفي *
+            <div className="space-y-2">
+              <Label htmlFor="jobTitle" className="text-sm font-semibold text-gray-700">
+                المسمى الوظيفي
               </Label>
               <Input
                 id="jobTitle"
@@ -68,7 +67,7 @@ export default function PersonalInfoForm({ cvData }: PersonalInfoFormProps) {
                 placeholder="مثل: مطور برمجيات"
                 value={personalInfo.jobTitle}
                 onChange={handleInputChange('jobTitle')}
-                className="h-12 text-lg border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 rounded-xl"
+                className="p-3"
               />
             </div>
             
@@ -129,33 +128,32 @@ export default function PersonalInfoForm({ cvData }: PersonalInfoFormProps) {
             </div>
           </div>
 
-          <div className="mt-8 space-y-3">
-            <Label htmlFor="summary" className="text-sm font-semibold text-gray-800">
+          <div className="mt-6 space-y-2">
+            <Label htmlFor="summary" className="text-sm font-semibold text-gray-700">
               نبذة شخصية
             </Label>
             <Textarea
               id="summary"
-              placeholder="اكتب نبذة مختصرة عن نفسك وخبراتك وأهدافك المهنية..."
+              placeholder="اكتب نبذة مختصرة عن نفسك وأهدافك المهنية..."
               value={personalInfo.summary}
               onChange={handleInputChange('summary')}
-              className="h-36 resize-none text-lg border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 rounded-xl p-4"
+              className="h-32 resize-none p-3"
             />
-            <p className="text-xs text-gray-500">اكتب 2-3 جمل تلخص خبراتك ومهاراتك الأساسية</p>
           </div>
 
-          <div className="mt-8 p-6 bg-gray-50 rounded-2xl">
-            <Label className="text-sm font-semibold text-gray-800 mb-4 block">
-              الصورة الشخصية (اختيارية)
+          <div className="mt-6 space-y-2">
+            <Label className="text-sm font-semibold text-gray-700">
+              الصورة الشخصية
             </Label>
-            <div className="flex items-center gap-6">
-              <div className="w-28 h-28 bg-gray-200 rounded-2xl flex items-center justify-center overflow-hidden border-4 border-white shadow-sm">
+            <div className="flex items-center gap-4">
+              <div className="w-24 h-24 bg-gray-200 rounded-full flex items-center justify-center overflow-hidden">
                 {profileImagePreview ? (
                   <img src={profileImagePreview} alt="الصورة الشخصية" className="w-full h-full object-cover" />
                 ) : (
-                  <Camera className="h-10 w-10 text-gray-400" />
+                  <Camera className="h-8 w-8 text-gray-400" />
                 )}
               </div>
-              <div className="flex-1">
+              <div>
                 <input
                   type="file"
                   id="profileImage"
@@ -166,13 +164,12 @@ export default function PersonalInfoForm({ cvData }: PersonalInfoFormProps) {
                 <Button
                   type="button"
                   onClick={() => document.getElementById('profileImage')?.click()}
-                  variant="outline"
-                  className="h-12 px-6 text-primary border-primary hover:bg-primary hover:text-white rounded-xl"
+                  className="bg-primary text-white hover:bg-primary/90"
                 >
-                  <Upload className="h-5 w-5 ml-2" />
-                  اختيار صورة
+                  <Upload className="h-4 w-4 ml-2" />
+                  رفع صورة
                 </Button>
-                <p className="text-sm text-gray-500 mt-2">صورة احترافية واضحة • JPG أو PNG • أقل من 2MB</p>
+                <p className="text-sm text-gray-600 mt-1">JPG, PNG أو GIF (الحد الأقصى 2MB)</p>
               </div>
             </div>
           </div>

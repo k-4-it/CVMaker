@@ -58,7 +58,6 @@ export class MemStorage implements IStorage {
       ...cvData,
       id,
       userId: cvData.userId || null,
-      template: cvData.template || 'classic-1',
       createdAt: now,
       updatedAt: now,
     };
