@@ -9,6 +9,7 @@ import Home from "@/pages/home";
 import StepByStepBuilder from "@/pages/step-by-step-builder";
 import CVBuilder from "@/pages/cv-builder";
 import NotFound from "@/pages/not-found";
+import Footer from "@/components/layout/footer";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -48,9 +49,12 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <div dir="rtl" className="min-h-screen">
+        <div dir="rtl" className="min-h-screen flex flex-col">
           <Toaster />
-          <Router />
+          <div className="flex-1">
+            <Router />
+          </div>
+          <Footer />
         </div>
       </TooltipProvider>
     </QueryClientProvider>
