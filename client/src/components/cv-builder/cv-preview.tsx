@@ -5,6 +5,9 @@ import { useState } from 'react';
 import ClassicTemplate from './templates/classic-template';
 import ModernTemplate from './templates/modern-template';
 import CreativeTemplate from './templates/creative-template';
+import ProfessionalTemplate from './templates/professional-template';
+import MinimalTemplate from './templates/minimal-template';
+import ElegantTemplate from './templates/elegant-template';
 
 interface CVPreviewProps {
   cvData: any;
@@ -27,6 +30,12 @@ export default function CVPreview({ cvData }: CVPreviewProps) {
       case 'creative-1':
       case 'creative-2':
         return <CreativeTemplate data={data} variant={selectedTemplate} />;
+      case 'professional-1':
+        return <ProfessionalTemplate data={data} colorTheme={data.colorTheme || 'blue'} />;
+      case 'minimal-1':
+        return <MinimalTemplate data={data} colorTheme={data.colorTheme || 'gray'} />;
+      case 'elegant-1':
+        return <ElegantTemplate data={data} colorTheme={data.colorTheme || 'indigo'} />;
       default:
         return <ClassicTemplate data={data} variant="classic-1" />;
     }

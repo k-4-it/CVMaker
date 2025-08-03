@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { TemplateType } from '@/types/cv';
 import { Button } from '@/components/ui/button';
 import { Check } from 'lucide-react';
+import ColorThemeSelector from './color-theme-selector';
 
 interface TemplateGalleryProps {
   cvData: any;
@@ -19,7 +20,7 @@ interface Template {
 const templates: Template[] = [
   {
     id: 'classic-1',
-    name: 'القالب الكلاسيكي الأول',
+    name: 'كلاسيكي',
     category: 'classic',
     description: 'قالب تقليدي أنيق ومناسب لجميع المجالات',
     popularity: 'الأكثر استخداماً',
@@ -27,42 +28,42 @@ const templates: Template[] = [
   },
   {
     id: 'modern-1',
-    name: 'القالب العصري الأول',
+    name: 'عصري',
     category: 'modern',
     description: 'تصميم حديث مع خطوط جانبية ملونة',
-    popularity: 'متوسط الشعبية',
+    popularity: 'شائع',
     imageUrl: 'https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=500',
   },
   {
     id: 'creative-1',
-    name: 'القالب الإبداعي الأول',
+    name: 'إبداعي',
     category: 'creative',
     description: 'تصميم مبتكر مع ألوان متدرجة وأشكال حديثة',
     popularity: 'للمجالات الإبداعية',
     imageUrl: 'https://images.unsplash.com/photo-1558655146-d09347e92766?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=500',
   },
   {
-    id: 'classic-2',
-    name: 'القالب الكلاسيكي الثاني',
-    category: 'classic',
-    description: 'تصميم كلاسيكي مع تخطيط متوازن',
-    popularity: 'رسمي وأنيق',
+    id: 'professional-1',
+    name: 'مهني',
+    category: 'professional',
+    description: 'تصميم احترافي مع تخطيط متوازن ومثالي للشركات',
+    popularity: 'للوظائف الرسمية',
     imageUrl: 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=500',
   },
   {
-    id: 'modern-2',
-    name: 'القالب العصري الثاني',
-    category: 'modern',
-    description: 'تصميم عصري مع شريط جانبي ملون',
-    popularity: 'تقني ومتطور',
+    id: 'minimal-1',
+    name: 'بسيط',
+    category: 'minimal',
+    description: 'تصميم نظيف وبسيط يركز على المحتوى',
+    popularity: 'أنيق ومرتب',
     imageUrl: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=500',
   },
   {
-    id: 'creative-2',
-    name: 'القالب الإبداعي الثاني',
-    category: 'creative',
-    description: 'تصميم إبداعي مع ألوان دافئة وتخطيط مرن',
-    popularity: 'مميز وجذاب',
+    id: 'elegant-1',
+    name: 'أنيق',
+    category: 'elegant',
+    description: 'تصميم راقي مع تدرجات لونية وتأثيرات بصرية مميزة',
+    popularity: 'فاخر ومميز',
     imageUrl: 'https://images.unsplash.com/photo-1542626991-cbc4e32524cc?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=500',
   },
 ];
@@ -72,6 +73,9 @@ const categories = [
   { id: 'classic', name: 'كلاسيكي' },
   { id: 'modern', name: 'عصري' },
   { id: 'creative', name: 'إبداعي' },
+  { id: 'professional', name: 'مهني' },
+  { id: 'minimal', name: 'بسيط' },
+  { id: 'elegant', name: 'أنيق' },
 ];
 
 const categoryColors = {
@@ -81,8 +85,9 @@ const categoryColors = {
 };
 
 export default function TemplateGallery({ cvData }: TemplateGalleryProps) {
-  const { cvState, setSelectedTemplate } = cvData;
+  const { cvState, setSelectedTemplate, updateCVData } = cvData;
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [selectedColorTheme, setSelectedColorTheme] = useState('blue');
 
   const filteredTemplates = templates.filter(template => 
     selectedCategory === 'all' || template.category === selectedCategory
@@ -90,6 +95,22 @@ export default function TemplateGallery({ cvData }: TemplateGalleryProps) {
 
   const handleTemplateSelect = (templateId: TemplateType) => {
     setSelectedTemplate(templateId);
+    // Update color theme for new templates
+    if (templateId.includes('professional') || templateId.includes('minimal') || templateId.includes('elegant')) {
+      updateCVData({ colorTheme: selectedColorTheme });
+    }
+  };
+
+  const handleColorThemeChange = (theme: string) => {
+    setSelectedColorTheme(theme);
+    updateCVData({ colorTheme: theme });
+  };
+
+  const shouldShowColorSelector = () => {
+    return cvState.selectedTemplate && 
+           (cvState.selectedTemplate.includes('professional') || 
+            cvState.selectedTemplate.includes('minimal') || 
+            cvState.selectedTemplate.includes('elegant'));
   };
 
   return (
@@ -201,6 +222,77 @@ export default function TemplateGallery({ cvData }: TemplateGalleryProps) {
                         </div>
                       </div>
                     )}
+                    
+                    {template.category === 'professional' && (
+                      <div>
+                        <div className="bg-blue-600 text-white p-3 rounded-lg mb-3">
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <div className="h-4 bg-white rounded mb-2 w-20"></div>
+                              <div className="h-2 bg-white bg-opacity-70 rounded w-16"></div>
+                            </div>
+                            <div className="w-12 h-12 bg-white rounded-lg"></div>
+                          </div>
+                        </div>
+                        <div className="grid grid-cols-3 gap-2">
+                          <div className="col-span-2 space-y-2">
+                            <div className="h-2 bg-gray-400 rounded"></div>
+                            <div className="h-2 bg-gray-300 rounded w-3/4"></div>
+                          </div>
+                          <div className="space-y-1">
+                            <div className="h-1 bg-blue-400 rounded w-full"></div>
+                            <div className="h-1 bg-blue-300 rounded w-4/5"></div>
+                            <div className="h-1 bg-blue-200 rounded w-3/5"></div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                    
+                    {template.category === 'minimal' && (
+                      <div>
+                        <div className="mb-4">
+                          <div className="h-6 bg-gray-800 rounded mb-2 w-24"></div>
+                          <div className="h-3 bg-gray-600 rounded w-20"></div>
+                          <div className="border-b border-gray-300 mt-2 mb-3"></div>
+                        </div>
+                        <div className="space-y-3">
+                          <div>
+                            <div className="h-2 bg-gray-500 rounded w-16 mb-1"></div>
+                            <div className="h-2 bg-gray-300 rounded w-full"></div>
+                            <div className="h-2 bg-gray-300 rounded w-4/5"></div>
+                          </div>
+                          <div>
+                            <div className="h-2 bg-gray-500 rounded w-12 mb-1"></div>
+                            <div className="h-2 bg-gray-300 rounded w-3/4"></div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                    
+                    {template.category === 'elegant' && (
+                      <div>
+                        <div className="bg-gradient-to-br from-indigo-600 to-purple-700 text-white p-3 rounded-lg mb-3 relative overflow-hidden">
+                          <div className="absolute top-0 right-0 w-8 h-8 bg-white opacity-10 rounded-full"></div>
+                          <div className="flex items-center">
+                            <div>
+                              <div className="h-4 bg-white rounded mb-1 w-16"></div>
+                              <div className="h-2 bg-white bg-opacity-80 rounded w-12"></div>
+                            </div>
+                            <div className="ml-auto w-10 h-10 bg-white rounded-full border-2 border-white"></div>
+                          </div>
+                        </div>
+                        <div className="space-y-2">
+                          <div className="flex items-center">
+                            <div className="w-2 h-2 bg-indigo-500 rounded-full ml-2"></div>
+                            <div className="h-2 bg-gray-400 rounded flex-1"></div>
+                          </div>
+                          <div className="flex items-center">
+                            <div className="w-2 h-2 bg-indigo-400 rounded-full ml-2"></div>
+                            <div className="h-2 bg-gray-300 rounded flex-1"></div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
                   </div>
                   
                   {isSelected && (
@@ -224,6 +316,16 @@ export default function TemplateGallery({ cvData }: TemplateGalleryProps) {
             );
           })}
         </div>
+
+        {/* Color Theme Selector - Only show for new templates */}
+        {shouldShowColorSelector() && (
+          <div className="mt-8 p-6 bg-white rounded-xl shadow-lg">
+             <ColorThemeSelector 
+               selectedTheme={selectedColorTheme}
+               onThemeChange={handleColorThemeChange}
+             />
+          </div>
+        )}
       </div>
     </div>
   );

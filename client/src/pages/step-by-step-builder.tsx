@@ -3,6 +3,7 @@ import { useCVData } from '@/hooks/use-cv-data';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { CheckCircle, Circle, ArrowLeft, ArrowRight, FileText } from 'lucide-react';
+import { SmartSidebar } from '@/components/smart-sidebar';
 import TemplateGallery from '@/components/cv-builder/template-gallery';
 import PersonalInfoForm from '@/components/cv-builder/forms/personal-info-form';
 import ExperienceForm from '@/components/cv-builder/forms/experience-form';
@@ -146,8 +147,42 @@ export default function StepByStepBuilder() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const handleTemplateChange = (template: string) => {
+    // Update template in CV data
+    console.log('Changing template to:', template);
+  };
+
+  const handleColorThemeChange = (theme: string) => {
+    // Update color theme in CV data
+    console.log('Changing color theme to:', theme);
+  };
+
+  const handleSave = () => {
+    // Save CV logic
+    console.log('Saving CV:', cvData);
+  };
+
+  const handleExport = (format: 'pdf' | 'html') => {
+    // Export CV logic
+    console.log('Exporting CV as:', format);
+  };
+
+  const handleDelete = () => {
+    // Delete CV logic
+    console.log('Deleting CV');
+  };
+
   return (
     <div className="min-h-screen bg-gray-50 font-arabic" dir="rtl">
+      {/* القائمة الجانبية الذكية */}
+      <SmartSidebar
+        currentTemplate="classic"
+        onTemplateChange={handleTemplateChange}
+        onColorThemeChange={handleColorThemeChange}
+        onSave={handleSave}
+        onExport={handleExport}
+        onDelete={handleDelete}
+      />
       {/* Header الثابت */}
       <div className="sticky top-0 z-50 bg-white shadow-sm border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 py-4">

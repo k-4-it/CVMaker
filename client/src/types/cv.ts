@@ -48,9 +48,10 @@ export interface CVData {
     soft: Skill[];
   };
   languages: Language[];
+  colorTheme?: string;
 }
 
-export type TemplateType = 'classic-1' | 'classic-2' | 'modern-1' | 'modern-2' | 'creative-1' | 'creative-2';
+export type TemplateType = 'classic-1' | 'classic-2' | 'modern-1' | 'modern-2' | 'creative-1' | 'creative-2' | 'professional-1' | 'minimal-1' | 'elegant-1';
 
 export type SectionType = 'templates' | 'personal' | 'experience' | 'education' | 'skills' | 'languages' | 'preview';
 
