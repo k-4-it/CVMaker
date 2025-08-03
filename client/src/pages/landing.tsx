@@ -124,59 +124,22 @@ export default function Landing() {
         {/* القسم الرئيسي */}
         <div className="py-8 sm:py-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-              {/* معلومات المنصة */}
-              <div className="lg:col-span-2">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
-                    <FileText className="h-6 w-6 text-white" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold">{t('appTitle')}</h3>
-                    <p className="text-blue-400 text-sm">{t('appSubtitle')}</p>
-                  </div>
+            <div className="text-center">
+              <div className="flex items-center justify-center gap-3 mb-4">
+                <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
+                  <FileText className="h-6 w-6 text-white" />
                 </div>
-                <p className="text-gray-300 leading-relaxed mb-6 max-w-md text-sm sm:text-base">
-                  {language === 'ar' 
-                    ? 'منصة ذكية وحديثة لإنشاء السير الذاتية الاحترافية باللغتين العربية والإنجليزية مع قوالب متنوعة وميزات متقدمة'
-                    : 'Smart and modern platform for creating professional CVs in Arabic and English with diverse templates and advanced features'
-                  }
-                </p>
-                <div className="flex flex-wrap items-center gap-3">
-                  <Badge variant="secondary" className="bg-blue-600/20 text-blue-400 border-0">
-                    <Globe className="h-3 w-3 mr-1" />
-                    {language === 'ar' ? 'دعم كامل للعربية' : 'Full Arabic Support'}
-                  </Badge>
-                  <Badge variant="secondary" className="bg-green-600/20 text-green-400 border-0">
-                    ✓ {language === 'ar' ? 'آمن ومعتمد' : 'Secure & Trusted'}
-                  </Badge>
+                <div>
+                  <h3 className="text-xl font-bold">{t('appTitle')}</h3>
+                  <p className="text-blue-400 text-sm">{language === 'ar' ? 'خالد البحري - 2025' : 'Khalid Al-Bahri - 2025'}</p>
                 </div>
               </div>
-              
-              {/* معلومات المطور */}
-              <div>
-                <h4 className="text-lg font-semibold mb-6 text-white">
-                  {language === 'ar' ? 'معلومات المطور' : 'Developer Info'}
-                </h4>
-                <div className="bg-gradient-to-r from-blue-600/10 to-indigo-600/10 rounded-lg p-4 border border-blue-500/20">
-                  <h5 className="font-semibold text-blue-400 mb-2">
-                    {language === 'ar' ? 'خالد البحري' : 'Khalid Al-Bahri'}
-                  </h5>
-                  <p className="text-gray-300 text-sm mb-2">
-                    {language === 'ar' ? 'مطور ومصمم تطبيقات' : 'Developer & App Designer'}
-                  </p>
-                  <div className="text-xs text-gray-400 space-y-1">
-                    <p className="flex items-center">
-                      <Globe className="h-3 w-3 mr-2" />
-                      {language === 'ar' ? 'سلطنة عمان - مسقط' : 'OMAN - Muscat'}
-                    </p>
-                    <p className="text-blue-400">
-                      {language === 'ar' ? 'الدعم الفني:' : 'Technical Support:'}
-                    </p>
-                    <p className="font-mono">93320777 - 77277708</p>
-                  </div>
-                </div>
-              </div>
+              <p className="text-gray-300 text-sm mb-4">
+                {language === 'ar' ? 'سلطنة عمان - مسقط' : 'OMAN - Muscat'}
+              </p>
+              <p className="text-blue-400 text-sm font-mono">
+                {language === 'ar' ? 'الدعم: ' : 'Support: '}93320777 - 77277708
+              </p>
             </div>
           </div>
         </div>
