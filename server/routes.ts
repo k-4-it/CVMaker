@@ -1,0 +1,351 @@
+import type { Express } from "express";
+import { createServer, type Server } from "http";
+import { storage } from "./storage";
+import { insertCvSchema } from "@shared/schema";
+import { z } from "zod";
+import { fromZodError } from "zod-validation-error";
+
+export async function registerRoutes(app: Express): Promise<Server> {
+  // CV Routes
+  
+  // Get all CVs (for demo purposes, in production this would be user-specific)
+  app.get("/api/cvs", async (req, res) => {
+    try {
+      // For now, get all CVs. In production, filter by user ID
+      const cvs = await storage.getCvsByUserId(""); // Empty string to get all for demo
+      res.json(cvs);
+    } catch (error) {
+      console.error("Error fetching CVs:", error);
+      res.status(500).json({ error: "Failed to fetch CVs" });
+    }
+  });
+
+  // Get a specific CV by ID
+  app.get("/api/cvs/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const cv = await storage.getCv(id);
+      
+      if (!cv) {
+        return res.status(404).json({ error: "CV not found" });
+      }
+      
+      res.json(cv);
+    } catch (error) {
+      console.error("Error fetching CV:", error);
+      res.status(500).json({ error: "Failed to fetch CV" });
+    }
+  });
+
+  // Create a new CV
+  app.post("/api/cvs", async (req, res) => {
+    try {
+      // Validate request body
+      const validationResult = insertCvSchema.safeParse(req.body);
+      
+      if (!validationResult.success) {
+        const error = fromZodError(validationResult.error);
+        return res.status(400).json({ error: error.message });
+      }
+
+      const cvData = validationResult.data;
+      const newCv = await storage.createCv(cvData);
+      
+      res.status(201).json(newCv);
+    } catch (error) {
+      console.error("Error creating CV:", error);
+      res.status(500).json({ error: "Failed to create CV" });
+    }
+  });
+
+  // Update an existing CV
+  app.put("/api/cvs/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      
+      // Validate request body
+      const validationResult = insertCvSchema.partial().safeParse(req.body);
+      
+      if (!validationResult.success) {
+        const error = fromZodError(validationResult.error);
+        return res.status(400).json({ error: error.message });
+      }
+
+      const updates = validationResult.data;
+      const updatedCv = await storage.updateCv(id, updates);
+      
+      if (!updatedCv) {
+        return res.status(404).json({ error: "CV not found" });
+      }
+      
+      res.json(updatedCv);
+    } catch (error) {
+      console.error("Error updating CV:", error);
+      res.status(500).json({ error: "Failed to update CV" });
+    }
+  });
+
+  // Delete a CV
+  app.delete("/api/cvs/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const deleted = await storage.deleteCv(id);
+      
+      if (!deleted) {
+        return res.status(404).json({ error: "CV not found" });
+      }
+      
+      res.status(204).send();
+    } catch (error) {
+      console.error("Error deleting CV:", error);
+      res.status(500).json({ error: "Failed to delete CV" });
+    }
+  });
+
+  // Export CV as HTML
+  app.get("/api/cvs/:id/export/html", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const cv = await storage.getCv(id);
+      
+      if (!cv) {
+        return res.status(404).json({ error: "CV not found" });
+      }
+
+      // Generate HTML content
+      const htmlContent = generateCvHtml(cv);
+      
+      res.setHeader('Content-Type', 'text/html');
+      res.setHeader('Content-Disposition', `attachment; filename="cv-${cv.title}.html"`);
+      res.send(htmlContent);
+    } catch (error) {
+      console.error("Error exporting CV as HTML:", error);
+      res.status(500).json({ error: "Failed to export CV as HTML" });
+    }
+  });
+
+  // Generate PDF export endpoint (placeholder for future implementation)
+  app.get("/api/cvs/:id/export/pdf", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const cv = await storage.getCv(id);
+      
+      if (!cv) {
+        return res.status(404).json({ error: "CV not found" });
+      }
+
+      // TODO: Implement PDF generation using Puppeteer or similar
+      res.status(501).json({ error: "PDF export not yet implemented" });
+    } catch (error) {
+      console.error("Error exporting CV as PDF:", error);
+      res.status(500).json({ error: "Failed to export CV as PDF" });
+    }
+  });
+
+  const httpServer = createServer(app);
+  return httpServer;
+}
+
+// Helper function to generate HTML content for CV export
+function generateCvHtml(cv: any): string {
+  const data = cv.data;
+  const personalInfo = data.personalInfo || {};
+  const experiences = data.experiences || [];
+  const education = data.education || [];
+  const skills = data.skills || { technical: [], soft: [] };
+  const languages = data.languages || [];
+
+  return `
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${personalInfo.fullName || 'السيرة الذاتية'}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+        .cv-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .cv-header {
+            background: #2563eb;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        .cv-header h1 {
+            margin: 0 0 0.5rem 0;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        .cv-header h2 {
+            margin: 0 0 1rem 0;
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        .cv-body {
+            padding: 2rem;
+        }
+        .cv-section {
+            margin-bottom: 2rem;
+        }
+        .cv-section h3 {
+            color: #2563eb;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        .experience-item, .education-item {
+            margin-bottom: 1.5rem;
+            padding-right: 1rem;
+            border-right: 4px solid #2563eb;
+        }
+        .item-title {
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 0.25rem;
+        }
+        .item-subtitle {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+        .item-date {
+            display: inline-block;
+            background: #f3f4f6;
+            color: #2563eb;
+            padding: 0.25rem 0.5rem;
+            border-radius: 1rem;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .skill-tag {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.8rem;
+            margin: 0.25rem 0.25rem 0.25rem 0;
+        }
+        .soft-skill-tag {
+            background: #dcfce7;
+            color: #166534;
+        }
+        .language-tag {
+            display: inline-block;
+            background: #f3f4f6;
+            color: #374151;
+            padding: 0.5rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.9rem;
+            margin: 0.25rem 0.25rem 0.25rem 0;
+        }
+        @media print {
+            body { background: white; padding: 0; }
+            .cv-container { box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+        <div class="cv-header">
+            <h1>${personalInfo.fullName || ''}</h1>
+            <h2>${personalInfo.jobTitle || ''}</h2>
+            <div>
+                ${personalInfo.email ? `<p>📧 ${personalInfo.email}</p>` : ''}
+                ${personalInfo.phone ? `<p>📱 ${personalInfo.phone}</p>` : ''}
+                ${personalInfo.address ? `<p>📍 ${personalInfo.address}</p>` : ''}
+            </div>
+        </div>
+        
+        <div class="cv-body">
+            ${personalInfo.summary ? `
+            <div class="cv-section">
+                <h3>نبذة شخصية</h3>
+                <p>${personalInfo.summary}</p>
+            </div>
+            ` : ''}
+            
+            ${experiences.length > 0 ? `
+            <div class="cv-section">
+                <h3>الخبرات العملية</h3>
+                ${experiences.map(exp => `
+                <div class="experience-item">
+                    <div class="item-title">${exp.title || ''}</div>
+                    <div class="item-subtitle">${exp.company || ''}</div>
+                    <div class="item-date">${exp.startDate || ''} - ${exp.isCurrent ? 'حتى الآن' : (exp.endDate || '')}</div>
+                    ${exp.description ? `<p>${exp.description}</p>` : ''}
+                </div>
+                `).join('')}
+            </div>
+            ` : ''}
+            
+            ${education.length > 0 ? `
+            <div class="cv-section">
+                <h3>التعليم</h3>
+                ${education.map(edu => `
+                <div class="education-item">
+                    <div class="item-title">${edu.degree || ''}</div>
+                    <div class="item-subtitle">${edu.institution || ''}</div>
+                    <div class="item-date">${edu.graduationYear || ''}</div>
+                </div>
+                `).join('')}
+            </div>
+            ` : ''}
+            
+            ${(skills.technical.length > 0 || skills.soft.length > 0) ? `
+            <div class="cv-section">
+                <h3>المهارات</h3>
+                <div class="skills-grid">
+                    ${skills.technical.length > 0 ? `
+                    <div>
+                        <h4>المهارات التقنية</h4>
+                        <div>
+                            ${skills.technical.map(skill => `<span class="skill-tag">${skill.name || ''}</span>`).join('')}
+                        </div>
+                    </div>
+                    ` : ''}
+                    ${skills.soft.length > 0 ? `
+                    <div>
+                        <h4>المهارات الشخصية</h4>
+                        <div>
+                            ${skills.soft.map(skill => `<span class="skill-tag soft-skill-tag">${skill.name || ''}</span>`).join('')}
+                        </div>
+                    </div>
+                    ` : ''}
+                </div>
+            </div>
+            ` : ''}
+            
+            ${languages.length > 0 ? `
+            <div class="cv-section">
+                <h3>اللغات</h3>
+                <div>
+                    ${languages.map(lang => `<span class="language-tag">${lang.name || ''} - ${lang.level || ''}</span>`).join('')}
+                </div>
+            </div>
+            ` : ''}
+        </div>
+    </div>
+</body>
+</html>
+  `;
+}
