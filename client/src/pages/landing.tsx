@@ -114,19 +114,7 @@ export default function Landing() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-              <Badge variant="secondary" className="bg-blue-100 text-blue-700 border-0 text-sm">
-                <Globe className="h-3 w-3 mr-1" />
-                {language === 'ar' ? 'دعم كامل للعربية' : 'Full Arabic Support'}
-              </Badge>
-              <Badge variant="secondary" className="bg-green-100 text-green-700 border-0 text-sm">
-                <FileText className="h-3 w-3 mr-1" />
-                {language === 'ar' ? '6 قوالب احترافية' : '6 Professional Templates'}
-              </Badge>
-              <Badge variant="secondary" className="bg-purple-100 text-purple-700 border-0 text-sm">
-                ✨ {language === 'ar' ? 'تسعير عادل (3 ريال)' : 'Fair Pricing (3 OMR)'}
-              </Badge>
-            </div>
+
           </div>
         </div>
       </section>
