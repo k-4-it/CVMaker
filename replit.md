@@ -2,10 +2,11 @@
 
 This is a CV/Resume Builder web application designed for Arabic users. The application allows users to create professional resumes by filling out forms for personal information, work experience, education, skills, and languages. Users can choose from different templates and preview their CV in real-time. The app features a clean, modern interface with RTL (right-to-left) text direction support for Arabic content.
 
-**Developer Information:**
+**Developer Information (2025):**
 - Developer: Khalid Al-Bahri
 - Location: OMAN - Muscat  
 - Technical Support: 93320777 - 77277708
+- Copyright: © 2025 منشئ السير الذاتية. جميع الحقوق محفوظة
 
 # User Preferences
 

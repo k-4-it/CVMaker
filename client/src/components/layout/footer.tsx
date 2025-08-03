@@ -7,7 +7,7 @@ export default function Footer() {
             © 2025 منشئ السير الذاتية. جميع الحقوق محفوظة.
           </p>
           <div className="mt-2 flex justify-center items-center gap-4 text-xs text-gray-500">
-            <span>المطور: خالد البحري</span>
+            <span>المطور: خالد البحري - 2025</span>
             <span>•</span>
             <span>سلطنة عمان - مسقط</span>
             <span>•</span>
