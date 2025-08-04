@@ -4,16 +4,13 @@ export function useAuth() {
   const { data: user, isLoading, error } = useQuery({
     queryKey: ["/api/auth/user"],
     retry: false,
-    staleTime: 10 * 60 * 1000, // 10 minutes
-    refetchOnWindowFocus: false,
-    refetchOnMount: false,
-    refetchInterval: false,
-    enabled: false, // Disable automatic queries
+    staleTime: 5 * 60 * 1000, // 5 minutes
   });
 
   return {
     user,
     isLoading,
-    isAuthenticated: false, // Default to false to stop auth loops
+    isAuthenticated: !!user && !error,
+    error,
   };
 }

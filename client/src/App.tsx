@@ -21,9 +21,7 @@ import Footer from "@/components/layout/footer";
 import { TopNavigation } from "@/components/top-navigation";
 
 function Router() {
-  // Temporarily disable authentication to stop API loops
-  const isAuthenticated = false;
-  const isLoading = false;
+  const { isAuthenticated, isLoading } = useAuth();
 
   if (isLoading) {
     return (

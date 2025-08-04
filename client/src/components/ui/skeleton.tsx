@@ -1,36 +1,72 @@
-import { cn } from '@/lib/utils';
+import { cn } from "@/lib/utils"
 
-interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement> {}
-
-export function Skeleton({ className, ...props }: SkeletonProps) {
+function Skeleton({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn(
-        'animate-pulse rounded-md bg-gray-200 dark:bg-gray-800',
-        className
-      )}
+      className={cn("animate-pulse rounded-md bg-gray-200", className)}
       {...props}
     />
-  );
+  )
 }
 
-// Predefined skeleton components for common use cases
-export function SkeletonCard() {
+// Pre-built skeleton components for common patterns
+export function CVCardSkeleton() {
   return (
-    <div className="space-y-3">
-      <Skeleton className="h-4 w-full" />
-      <Skeleton className="h-4 w-4/5" />
-      <Skeleton className="h-4 w-3/5" />
+    <div className="rounded-lg border bg-white p-6 shadow-sm">
+      <div className="space-y-4">
+        <div className="flex items-center space-x-4">
+          <Skeleton className="h-12 w-12 rounded-full" />
+          <div className="space-y-2">
+            <Skeleton className="h-4 w-32" />
+            <Skeleton className="h-3 w-24" />
+          </div>
+        </div>
+        <Skeleton className="h-20 w-full" />
+        <div className="flex justify-between">
+          <Skeleton className="h-8 w-20" />
+          <Skeleton className="h-8 w-16" />
+        </div>
+      </div>
     </div>
   );
 }
 
-export function SkeletonAvatar() {
-  return <Skeleton className="h-12 w-12 rounded-full" />;
+export function ProfileSkeleton() {
+  return (
+    <div className="space-y-6">
+      <div className="flex items-center space-x-4">
+        <Skeleton className="h-20 w-20 rounded-full" />
+        <div className="space-y-2">
+          <Skeleton className="h-6 w-48" />
+          <Skeleton className="h-4 w-32" />
+          <Skeleton className="h-4 w-40" />
+        </div>
+      </div>
+      <div className="space-y-4">
+        <Skeleton className="h-4 w-full" />
+        <Skeleton className="h-4 w-full" />
+        <Skeleton className="h-4 w-3/4" />
+      </div>
+    </div>
+  );
 }
 
-export function SkeletonButton() {
-  return <Skeleton className="h-10 w-20 rounded-md" />;
+export function StatsSkeleton() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {[1, 2, 3].map((i) => (
+        <div key={i} className="rounded-lg border bg-white p-6">
+          <div className="space-y-2">
+            <Skeleton className="h-8 w-16" />
+            <Skeleton className="h-4 w-24" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
 }
 
-export default Skeleton;
+export { Skeleton }

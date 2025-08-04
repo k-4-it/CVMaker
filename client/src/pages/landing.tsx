@@ -17,13 +17,6 @@ import { Link } from "wouter";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { useLanguage } from "@/contexts/language-context";
 import { useTranslation } from "@/lib/i18n";
-import PricingSection from "@/components/pricing/pricing-section";
-import EnhancedNavbar from "@/components/navigation/enhanced-navbar";
-import GradientBackground from "@/components/effects/gradient-background";
-import FloatingElements from "@/components/effects/floating-elements";
-import AnimatedSection from "@/components/common/animated-section";
-import { EnhancedButton } from "@/components/enhanced/enhanced-button";
-import { EnhancedCard } from "@/components/enhanced/enhanced-card";
 
 export default function Landing() {
   const { language, direction } = useLanguage();
@@ -34,15 +27,11 @@ export default function Landing() {
   };
 
   return (
-    <div className="min-h-screen relative overflow-hidden" dir={direction}>
-      <GradientBackground variant="dynamic" animated />
-      <FloatingElements />
-      <EnhancedNavbar />
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100" dir={direction}>
 
 
       {/* Hero Section - محسن بالكامل للأجهزة المختلفة */}
-      <AnimatedSection animation="fadeIn">
-        <section className="relative py-12 sm:py-16 md:py-20 lg:py-24 xl:py-28 px-3 sm:px-4 md:px-6 lg:px-8 overflow-hidden">
+      <section className="relative py-12 sm:py-16 md:py-20 lg:py-24 xl:py-28 px-3 sm:px-4 md:px-6 lg:px-8 overflow-hidden">
         {/* Background decorations */}
         <div className="absolute inset-0 bg-gradient-to-br from-blue-50/80 via-indigo-50/60 to-purple-50/40"></div>
         <div className="absolute top-0 left-0 w-72 h-72 bg-blue-200/30 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
@@ -80,46 +69,31 @@ export default function Landing() {
             {/* أزرار الإجراءات - محسنة بالكامل */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 md:gap-8 px-2 sm:px-4">
               <Link href="/cv-builder" className="w-full sm:w-auto">
-                <EnhancedButton 
-                  size="lg"
-                  className="group relative w-full sm:w-auto bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-700 hover:via-indigo-700 hover:to-purple-700 text-white px-8 sm:px-10 md:px-12 py-4 sm:py-5 rounded-2xl font-bold text-lg sm:text-xl"
-                  glowing
-                  ripple
-                >
+                <button className="group relative w-full sm:w-auto bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-700 hover:via-indigo-700 hover:to-purple-700 text-white px-8 sm:px-10 md:px-12 py-4 sm:py-5 rounded-2xl font-bold text-lg sm:text-xl transition-all duration-300 transform hover:scale-105 hover:shadow-2xl active:scale-95">
                   <div className="absolute inset-0 bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400 rounded-2xl blur opacity-20 group-hover:opacity-40 transition-opacity"></div>
                   <div className="flex items-center justify-center gap-3 relative z-10">
                     <Sparkles className="h-6 w-6 sm:h-7 sm:w-7 animate-pulse" />
                     <span>{language === 'ar' ? 'ابدأ إنشاء سيرتك الذاتية' : 'Start Creating Your CV'}</span>
                   </div>
-                </EnhancedButton>
+                </button>
               </Link>
               
               <div className="flex gap-3 sm:gap-4 w-full sm:w-auto">
                 <Link href="/login" className="flex-1 sm:flex-none">
-                  <EnhancedButton 
-                    variant="outline"
-                    size="lg"
-                    className="w-full sm:w-auto glass border-2 border-gray-200 text-gray-800 px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-semibold text-base sm:text-lg"
-                    ripple
-                  >
+                  <button className="w-full sm:w-auto bg-white/80 backdrop-blur-sm hover:bg-white text-gray-800 border-2 border-gray-200 hover:border-gray-300 px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-semibold text-base sm:text-lg transition-all duration-200 hover:shadow-lg">
                     <div className="flex items-center justify-center gap-2">
                       <Shield className="h-5 w-5" />
                       <span>{language === 'ar' ? 'تسجيل الدخول' : 'Sign In'}</span>
                     </div>
-                  </EnhancedButton>
+                  </button>
                 </Link>
                 <Link href="/register" className="flex-1 sm:flex-none">
-                  <EnhancedButton 
-                    size="lg"
-                    className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-semibold text-base sm:text-lg"
-                    glowing
-                    ripple
-                  >
+                  <button className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-semibold text-base sm:text-lg transition-all duration-200 hover:shadow-lg">
                     <div className="flex items-center justify-center gap-2">
                       <Users className="h-5 w-5" />
                       <span>{language === 'ar' ? 'تسجيل مجاني' : 'Free Registration'}</span>
                     </div>
-                  </EnhancedButton>
+                  </button>
                 </Link>
               </div>
             </div>
@@ -155,12 +129,10 @@ export default function Landing() {
             </div>
           </div>
         </div>
-        </section>
-      </AnimatedSection>
+      </section>
 
       {/* Features Section */}
-      <AnimatedSection animation="slideUp" delay={200}>
-        <section className="py-20 bg-white">
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold text-gray-900 mb-4">
@@ -245,25 +217,17 @@ export default function Landing() {
             </Card>
           </div>
         </div>
-        </section>
-      </AnimatedSection>
-
-      {/* Pricing Section */}
-      <PricingSection />
+      </section>
 
       {/* Templates Preview */}
-      <AnimatedSection animation="scaleIn" delay={400}>
-        <section className="py-20 bg-gray-50">
+      <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold text-gray-900 mb-4">
-              {language === 'ar' ? 'قوالب احترافية متنوعة' : 'Diverse Professional Templates'}
+              قوالب احترافية متنوعة
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              {language === 'ar' 
-                ? 'اختر من بين مجموعة واسعة من القوالب المصممة لتناسب مختلف التخصصات والمستويات المهنية'
-                : 'Choose from a wide range of templates designed to suit different specializations and professional levels'
-              }
+              اختر من بين مجموعة واسعة من القوالب المصممة لتناسب مختلف التخصصات والمستويات المهنية
             </p>
           </div>
 
@@ -290,33 +254,27 @@ export default function Landing() {
             ))}
           </div>
         </div>
-        </section>
-      </AnimatedSection>
+      </section>
 
       {/* CTA Section */}
-      <AnimatedSection animation="bounceIn" delay={600}>
-        <section className="py-20 bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
+      <section className="py-20 bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
         <div className="max-w-4xl mx-auto text-center px-4">
           <h2 className="text-4xl font-bold mb-6">
-            {language === 'ar' ? 'ابدأ رحلتك المهنية اليوم' : 'Start Your Career Journey Today'}
+            ابدأ رحلتك المهنية اليوم
           </h2>
           <p className="text-xl mb-8 opacity-90">
-            {language === 'ar' 
-              ? 'انضم إلى آلاف المستخدمين الذين حصلوا على وظائف أحلامهم باستخدام منصتنا'
-              : 'Join thousands of users who got their dream jobs using our platform'
-            }
+            انضم إلى آلاف المستخدمين الذين حصلوا على وظائف أحلامهم باستخدام منصتنا
           </p>
           <div className="flex items-center justify-center gap-4">
-            <Link href="/cv-builder">
-              <EnhancedButton size="lg" variant="secondary" className="h-12 px-8" glowing ripple>
+            <Link href="/step-by-step">
+              <Button size="lg" variant="secondary" className="h-12 px-8">
                 <Sparkles className="h-5 w-5 ml-2" />
-                {language === 'ar' ? 'أنشئ سيرتك الذاتية مجاناً' : 'Create Your CV for Free'}
-              </EnhancedButton>
+                أنشئ سيرتك الذاتية مجاناً
+              </Button>
             </Link>
           </div>
         </div>
-        </section>
-      </AnimatedSection>
+      </section>
 
       {/* Footer محسن ومهني */}
       <footer className="bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white">
