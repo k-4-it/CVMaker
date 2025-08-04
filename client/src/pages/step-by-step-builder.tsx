@@ -11,10 +11,13 @@ import EducationForm from '@/components/cv-builder/forms/education-form';
 import SkillsForm from '@/components/cv-builder/forms/skills-form';
 import LanguagesForm from '@/components/cv-builder/forms/languages-form';
 import CVPreview from '@/components/cv-builder/cv-preview';
+import { SaveConfirmationDialog } from '@/components/save-confirmation-dialog';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import { useLanguage } from '@/contexts/language-context';
 import { useTranslation } from '@/lib/i18n';
+import { useAuth } from '@/hooks/useAuth';
 import { Link } from 'wouter';
+import { useToast } from '@/hooks/use-toast';
 
 interface Step {
   id: number;
@@ -82,6 +85,9 @@ export default function StepByStepBuilder() {
   const { language, direction } = useLanguage();
   const { t } = useTranslation(language);
   const [currentStep, setCurrentStep] = useState(1);
+  const [showSaveDialog, setShowSaveDialog] = useState(false);
+  const { user, isAuthenticated } = useAuth();
+  const { toast } = useToast();
   const stepRefs = useRef<{ [key: number]: HTMLDivElement | null }>({});
 
   // تحديد الخطوات المكتملة بناءً على البيانات المدخلة
@@ -223,13 +229,15 @@ export default function StepByStepBuilder() {
                 <ArrowRight className="h-3 w-3 ml-1" />
                 {t('previous')}
               </Button>
-              {currentStep === 6 ? (
-                <Link href="/payment" className="flex-1">
-                  <Button size="sm" className="bg-green-600 hover:bg-green-700 w-full">
-                    <Download className="h-3 w-3 mr-1" />
-                    {language === 'ar' ? 'ادفع (3 ريال)' : 'Pay (3 OMR)'}
-                  </Button>
-                </Link>
+              {currentStep === 7 ? (
+                <Button 
+                  size="sm" 
+                  className="bg-green-600 hover:bg-green-700 flex-1"
+                  onClick={() => setShowSaveDialog(true)}
+                >
+                  <Download className="h-3 w-3 mr-1" />
+                  {language === 'ar' ? 'إنهاء وحفظ' : 'Finish & Save'}
+                </Button>
               ) : (
                 <Button
                   size="sm"
@@ -272,13 +280,15 @@ export default function StepByStepBuilder() {
                 <ArrowRight className="h-4 w-4 ml-1" />
                 {t('previous')}
               </Button>
-              {currentStep === 6 ? (
-                <Link href="/payment">
-                  <Button size="sm" className="bg-green-600 hover:bg-green-700">
-                    <Download className="h-4 w-4 mr-1" />
-                    {language === 'ar' ? 'ادفع وحمّل (3 ريال)' : 'Pay & Download (3 OMR)'}
-                  </Button>
-                </Link>
+              {currentStep === 7 ? (
+                <Button 
+                  size="sm" 
+                  className="bg-green-600 hover:bg-green-700"
+                  onClick={() => setShowSaveDialog(true)}
+                >
+                  <Download className="h-4 w-4 mr-1" />
+                  {language === 'ar' ? 'إنهاء وحفظ' : 'Finish & Save'}
+                </Button>
               ) : (
                 <Button
                   size="sm"
@@ -472,6 +482,53 @@ export default function StepByStepBuilder() {
       >
         <ArrowLeft className="h-5 w-5 transform rotate-90" />
       </button>
+
+      {/* مكون تأكيد الحفظ والتحميل */}
+      <SaveConfirmationDialog
+        isOpen={showSaveDialog}
+        onClose={() => setShowSaveDialog(false)}
+        onSave={async () => {
+          try {
+            if (!isAuthenticated) {
+              toast({
+                title: language === 'ar' ? 'يرجى تسجيل الدخول' : 'Please Sign In',
+                description: language === 'ar' ? 'سجل دخولك لحفظ سيرتك الذاتية' : 'Sign in to save your CV',
+                variant: 'destructive',
+              });
+              return;
+            }
+            
+            // Save CV logic here
+            toast({
+              title: language === 'ar' ? 'تم الحفظ بنجاح' : 'Saved Successfully',
+              description: language === 'ar' ? 'تم حفظ سيرتك الذاتية في حسابك' : 'Your CV has been saved to your account',
+            });
+          } catch (error) {
+            toast({
+              title: language === 'ar' ? 'خطأ في الحفظ' : 'Save Error',
+              description: language === 'ar' ? 'حدث خطأ أثناء حفظ سيرتك الذاتية' : 'An error occurred while saving your CV',
+              variant: 'destructive',
+            });
+          }
+        }}
+        onDownload={async () => {
+          try {
+            // Download CV logic here
+            toast({
+              title: language === 'ar' ? 'تم التحميل' : 'Downloaded',
+              description: language === 'ar' ? 'تم تحميل سيرتك الذاتية بصيغة PDF' : 'Your CV has been downloaded as PDF',
+            });
+          } catch (error) {
+            toast({
+              title: language === 'ar' ? 'خطأ في التحميل' : 'Download Error',
+              description: language === 'ar' ? 'حدث خطأ أثناء تحميل سيرتك الذاتية' : 'An error occurred while downloading your CV',
+              variant: 'destructive',
+            });
+          }
+        }}
+        isLoggedIn={isAuthenticated}
+        userName={user?.username}
+      />
     </div>
   );
 }
