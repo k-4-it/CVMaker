@@ -7,6 +7,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { LanguageProvider, useLanguage } from "@/contexts/language-context";
 import Landing from "@/pages/landing";
 import Home from "@/pages/home";
+import { ErrorBoundary } from "@/components/ui/error-boundary";
 
 import CVBuilder from "@/pages/cv-builder";
 import NotFound from "@/pages/not-found";
@@ -81,13 +82,15 @@ function AppContent() {
 
 function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <LanguageProvider>
-          <AppContent />
-        </LanguageProvider>
-      </TooltipProvider>
-    </QueryClientProvider>
+    <ErrorBoundary>
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <LanguageProvider>
+            <AppContent />
+          </LanguageProvider>
+        </TooltipProvider>
+      </QueryClientProvider>
+    </ErrorBoundary>
   );
 }
 

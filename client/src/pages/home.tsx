@@ -27,9 +27,14 @@ export default function Home() {
   const { language, direction } = useLanguage();
   const [selectedCV, setSelectedCV] = useState<string | null>(null);
 
-  // Fetch user's CVs
+  // Fetch user's CVs and stats
   const { data: cvs = [], isLoading } = useQuery({
     queryKey: ['/api/cvs'],
+    enabled: isAuthenticated,
+  });
+
+  const { data: userStats } = useQuery({
+    queryKey: ['/api/user/stats'],
     enabled: isAuthenticated,
   });
 
@@ -99,7 +104,7 @@ export default function Home() {
             <CardContent>
               <div className="text-2xl font-bold text-gray-900">{(cvs as any[]).length || 0}</div>
               <p className="text-xs text-gray-500">
-                {language === 'ar' ? '+2 هذا الشهر' : '+2 this month'}
+                {language === 'ar' ? 'سيرك الذاتية المحفوظة' : 'Your saved CVs'}
               </p>
             </CardContent>
           </Card>
@@ -112,9 +117,11 @@ export default function Home() {
               <Eye className="h-4 w-4 text-green-600" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-gray-900">156</div>
+              <div className="text-2xl font-bold text-gray-900">
+                {userStats?.totalViews || 0}
+              </div>
               <p className="text-xs text-gray-500">
-                {language === 'ar' ? '+12% من الأسبوع الماضي' : '+12% from last week'}
+                {language === 'ar' ? 'إجمالي مشاهدات سيرك الذاتية' : 'Total views for your CVs'}
               </p>
             </CardContent>
           </Card>
@@ -127,9 +134,11 @@ export default function Home() {
               <Download className="h-4 w-4 text-purple-600" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-gray-900">23</div>
+              <div className="text-2xl font-bold text-gray-900">
+                {userStats?.totalDownloads || 0}
+              </div>
               <p className="text-xs text-gray-500">
-                {language === 'ar' ? '+5 هذا الأسبوع' : '+5 this week'}
+                {language === 'ar' ? 'إجمالي التحميلات' : 'Total downloads'}
               </p>
             </CardContent>
           </Card>

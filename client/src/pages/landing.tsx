@@ -255,12 +255,12 @@ export default function Landing() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
-              { name: "كلاسيكي", desc: "تصميم تقليدي وأنيق", color: "blue" },
-              { name: "عصري", desc: "أسلوب حديث ومبتكر", color: "green" },
-              { name: "إبداعي", desc: "تصميم فني مميز", color: "purple" },
-              { name: "مهني", desc: "طابع رسمي وجاد", color: "indigo" },
-              { name: "بسيط", desc: "تصميم واضح ومباشر", color: "gray" },
-              { name: "أنيق", desc: "لمسة راقية وفاخرة", color: "pink" }
+              { name: language === 'ar' ? "كلاسيكي" : "Classic", desc: language === 'ar' ? "تصميم تقليدي وأنيق" : "Traditional and elegant design", color: "blue" },
+              { name: language === 'ar' ? "عصري" : "Modern", desc: language === 'ar' ? "أسلوب حديث ومبتكر" : "Modern and innovative style", color: "green" },
+              { name: language === 'ar' ? "إبداعي" : "Creative", desc: language === 'ar' ? "تصميم فني مميز" : "Distinctive artistic design", color: "purple" },
+              { name: language === 'ar' ? "مهني" : "Professional", desc: language === 'ar' ? "طابع رسمي وجاد" : "Formal and serious character", color: "indigo" },
+              { name: language === 'ar' ? "بسيط" : "Minimal", desc: language === 'ar' ? "تصميم واضح ومباشر" : "Clear and direct design", color: "gray" },
+              { name: language === 'ar' ? "أنيق" : "Elegant", desc: language === 'ar' ? "لمسة راقية وفاخرة" : "Sophisticated and luxurious touch", color: "pink" }
             ].map((template, index) => (
               <Card key={index} className="border-0 shadow-lg hover:shadow-xl transition-all hover:scale-105">
                 <CardHeader>

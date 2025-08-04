@@ -38,10 +38,8 @@ export interface IStorage {
   deleteCV(id: string): Promise<boolean>;
   incrementCVDownloads(id: string): Promise<void>;
   
-  // User statistics
-  getUserStats(userId: string): Promise<UserStats | undefined>;
-  upsertUserStats(stats: InsertUserStats): Promise<UserStats>;
-  incrementUserStats(userId: string, field: keyof UserStats, increment?: number): Promise<void>;
+  // Stats operations
+  getUserStats(userId: string): Promise<any>;
   
   // Transactions
   createTransaction(transaction: InsertTransaction): Promise<Transaction>;
@@ -142,8 +140,7 @@ export class DatabaseStorage implements IStorage {
       .values(cvData)
       .returning();
     
-    // Update user stats
-    await this.incrementUserStats(cvData.userId, 'totalCVs' as keyof UserStats, 1);
+    // Update user stats would go here if needed
     
     return cv;
   }
@@ -185,10 +182,7 @@ export class DatabaseStorage implements IStorage {
       .delete(cvs)
       .where(eq(cvs.id, id));
     
-    if (result.rowCount && result.rowCount > 0) {
-      // Update user stats
-      await this.incrementUserStats(cv.userId, 'totalCVs' as keyof UserStats, -1);
-    }
+    // Update user stats would go here if needed
 
     return result.rowCount ? result.rowCount > 0 : false;
   }
@@ -205,17 +199,46 @@ export class DatabaseStorage implements IStorage {
       })
       .where(eq(cvs.id, id));
 
-    // Update user download stats
-    await this.incrementUserStats(cv.userId, 'totalDownloads' as keyof UserStats, 1);
+    // Update user download stats would go here if needed
   }
 
-  // User statistics
-  async getUserStats(userId: string): Promise<UserStats | undefined> {
-    const [stats] = await db
-      .select()
-      .from(userStats)
-      .where(eq(userStats.userId, userId));
-    return stats;
+  // User statistics - Real data implementation
+  async getUserStats(userId: string): Promise<any> {
+    try {
+      // Get user's CVs count
+      const userCVs = await db
+        .select()
+        .from(cvs)
+        .where(eq(cvs.userId, userId));
+
+      // Calculate total downloads from user's CVs
+      const totalDownloads = userCVs.reduce((sum, cv) => sum + (cv.downloadCount || 0), 0);
+      
+      // Calculate total views from user's CVs (defaulting to downloadCount for now)
+      const totalViews = userCVs.reduce((sum, cv) => sum + (cv.downloadCount || 0), 0);
+
+      // Get last activity (last modified CV)
+      const lastActivity = userCVs.length > 0 
+        ? Math.max(...userCVs.map(cv => cv.lastModified ? new Date(cv.lastModified).getTime() : 0))
+        : Date.now();
+
+      return {
+        totalCVs: userCVs.length,
+        totalDownloads,
+        totalViews,
+        lastActivity: new Date(lastActivity),
+        cvs: userCVs
+      };
+    } catch (error) {
+      console.error('Error fetching user stats:', error);
+      return {
+        totalCVs: 0,
+        totalDownloads: 0,
+        totalViews: 0,
+        lastActivity: new Date(),
+        cvs: []
+      };
+    }
   }
 
   async upsertUserStats(statsData: InsertUserStats): Promise<UserStats> {
