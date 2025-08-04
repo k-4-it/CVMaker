@@ -7,7 +7,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { LanguageProvider, useLanguage } from "@/contexts/language-context";
 import Landing from "@/pages/landing";
 import Home from "@/pages/home";
-import StepByStepBuilder from "@/pages/step-by-step-builder";
+
 import CVBuilder from "@/pages/cv-builder";
 import NotFound from "@/pages/not-found";
 import Register from "@/pages/register";
@@ -43,7 +43,7 @@ function Router() {
           <Route path="/" component={Home} />
           <Route path="/home" component={Home} />
           <Route path="/profile" component={Profile} />
-          <Route path="/step-by-step" component={StepByStepBuilder} />
+
           <Route path="/cv-builder" component={CVBuilder} />
           <Route path="/payment" component={Payment} />
           <Route component={Home} />
