@@ -1,40 +1,53 @@
-import { 
-  users, 
-  cvs, 
-  userPreferences,
-  type User, 
-  type Cv, 
-  type InsertUser, 
-  type InsertCv,
+import {
+  cvs,
+  users,
+  userStats,
+  transactions,
+  type InsertCV,
+  type CV,
+  type User,
+  type InsertUser,
   type UpsertUser,
-  type UserPreferences,
-  type InsertUserPreferences
+  type InsertUserStats,
+  type UserStats,
+  type InsertTransaction,
+  type Transaction
 } from "@shared/schema";
-import { eq } from "drizzle-orm";
 import { db } from "./db";
+import { eq, desc } from "drizzle-orm";
+import bcrypt from "bcrypt";
 
 export interface IStorage {
-  // User operations (mandatory for Replit Auth)
+  // User operations
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   getUserByEmail(email: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
   upsertUser(user: UpsertUser): Promise<User>;
-  
-  // User preferences operations
-  getUserPreferences(userId: string): Promise<UserPreferences | undefined>;
-  updateUserPreferences(userId: string, preferences: Partial<InsertUserPreferences>): Promise<UserPreferences>;
+  createUser(user: InsertUser): Promise<User>;
+  updateUser(id: string, updates: Partial<InsertUser>): Promise<User | undefined>;
+  verifyPassword(username: string, password: string): Promise<User | null>;
   
   // CV operations
-  getCv(id: string): Promise<Cv | undefined>;
-  getCvsByUserId(userId: string): Promise<Cv[]>;
-  createCv(cv: InsertCv): Promise<Cv>;
-  updateCv(id: string, updates: Partial<InsertCv>): Promise<Cv | undefined>;
-  deleteCv(id: string): Promise<boolean>;
+  createCV(cv: InsertCV): Promise<CV>;
+  getUserCVs(userId: string): Promise<CV[]>;
+  getCVById(id: string): Promise<CV | undefined>;
+  updateCV(id: string, updates: Partial<InsertCV>): Promise<CV | undefined>;
+  deleteCV(id: string): Promise<boolean>;
+  incrementCVDownloads(id: string): Promise<void>;
+  
+  // User statistics
+  getUserStats(userId: string): Promise<UserStats | undefined>;
+  upsertUserStats(stats: InsertUserStats): Promise<UserStats>;
+  incrementUserStats(userId: string, field: keyof UserStats, increment?: number): Promise<void>;
+  
+  // Transactions
+  createTransaction(transaction: InsertTransaction): Promise<Transaction>;
+  getUserTransactions(userId: string): Promise<Transaction[]>;
+  updateTransaction(id: string, updates: Partial<InsertTransaction>): Promise<Transaction | undefined>;
 }
 
 export class DatabaseStorage implements IStorage {
-  // User operations (mandatory for Replit Auth)
+  // User operations
   async getUser(id: string): Promise<User | undefined> {
     const [user] = await db.select().from(users).where(eq(users.id, id));
     return user;
@@ -46,15 +59,8 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getUserByEmail(email: string): Promise<User | undefined> {
+    if (!email) return undefined;
     const [user] = await db.select().from(users).where(eq(users.email, email));
-    return user;
-  }
-
-  async createUser(userData: InsertUser): Promise<User> {
-    const [user] = await db
-      .insert(users)
-      .values(userData)
-      .returning();
     return user;
   }
 
@@ -73,58 +79,206 @@ export class DatabaseStorage implements IStorage {
     return user;
   }
 
-  // User preferences operations
-  async getUserPreferences(userId: string): Promise<UserPreferences | undefined> {
-    const [preferences] = await db
-      .select()
-      .from(userPreferences)
-      .where(eq(userPreferences.userId, userId));
-    return preferences;
+  async createUser(userData: InsertUser): Promise<User> {
+    // Hash password if provided
+    if (userData.password) {
+      userData.password = await bcrypt.hash(userData.password, 12);
+    }
+
+    const [user] = await db
+      .insert(users)
+      .values(userData)
+      .returning();
+    
+    // Create initial user stats
+    await this.upsertUserStats({
+      userId: user.id,
+      totalCVs: 0,
+      totalDownloads: 0,
+      premiumDownloads: 0,
+    });
+
+    return user;
   }
 
-  async updateUserPreferences(userId: string, preferences: Partial<InsertUserPreferences>): Promise<UserPreferences> {
-    const [result] = await db
-      .insert(userPreferences)
-      .values({ userId, ...preferences })
+  async updateUser(id: string, updates: Partial<InsertUser>): Promise<User | undefined> {
+    // Hash password if being updated
+    if (updates.password) {
+      updates.password = await bcrypt.hash(updates.password, 12);
+    }
+
+    const [user] = await db
+      .update(users)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(users.id, id))
+      .returning();
+    return user;
+  }
+
+  async verifyPassword(username: string, password: string): Promise<User | null> {
+    const user = await this.getUserByUsername(username);
+    if (!user || !user.password) {
+      return null;
+    }
+
+    const isValid = await bcrypt.compare(password, user.password);
+    return isValid ? user : null;
+  }
+
+  // CV operations
+  async createCV(cvData: InsertCV): Promise<CV> {
+    const [cv] = await db
+      .insert(cvs)
+      .values(cvData)
+      .returning();
+    
+    // Update user stats
+    await this.incrementUserStats(cvData.userId, 'totalCVs' as keyof UserStats, 1);
+    
+    return cv;
+  }
+
+  async getUserCVs(userId: string): Promise<CV[]> {
+    return await db
+      .select()
+      .from(cvs)
+      .where(eq(cvs.userId, userId))
+      .orderBy(desc(cvs.lastModified));
+  }
+
+  async getCVById(id: string): Promise<CV | undefined> {
+    const [cv] = await db
+      .select()
+      .from(cvs)
+      .where(eq(cvs.id, id));
+    return cv;
+  }
+
+  async updateCV(id: string, updates: Partial<InsertCV>): Promise<CV | undefined> {
+    const [cv] = await db
+      .update(cvs)
+      .set({ 
+        ...updates, 
+        lastModified: new Date(),
+        updatedAt: new Date() 
+      })
+      .where(eq(cvs.id, id))
+      .returning();
+    return cv;
+  }
+
+  async deleteCV(id: string): Promise<boolean> {
+    const cv = await this.getCVById(id);
+    if (!cv) return false;
+
+    const result = await db
+      .delete(cvs)
+      .where(eq(cvs.id, id));
+    
+    if (result.rowCount > 0) {
+      // Update user stats
+      await this.incrementUserStats(cv.userId, 'totalCVs' as keyof UserStats, -1);
+    }
+
+    return result.rowCount > 0;
+  }
+
+  async incrementCVDownloads(id: string): Promise<void> {
+    const cv = await this.getCVById(id);
+    if (!cv) return;
+
+    await db
+      .update(cvs)
+      .set({ 
+        downloadCount: (cv.downloadCount || 0) + 1,
+        updatedAt: new Date()
+      })
+      .where(eq(cvs.id, id));
+
+    // Update user download stats
+    await this.incrementUserStats(cv.userId, 'totalDownloads' as keyof UserStats, 1);
+  }
+
+  // User statistics
+  async getUserStats(userId: string): Promise<UserStats | undefined> {
+    const [stats] = await db
+      .select()
+      .from(userStats)
+      .where(eq(userStats.userId, userId));
+    return stats;
+  }
+
+  async upsertUserStats(statsData: InsertUserStats): Promise<UserStats> {
+    const [stats] = await db
+      .insert(userStats)
+      .values(statsData)
       .onConflictDoUpdate({
-        target: userPreferences.userId,
+        target: userStats.userId,
         set: {
-          ...preferences,
+          ...statsData,
+          lastActivity: new Date(),
           updatedAt: new Date(),
         },
       })
       .returning();
-    return result;
+    return stats;
   }
 
-  // CV operations
-  async getCv(id: string): Promise<Cv | undefined> {
-    const [cv] = await db.select().from(cvs).where(eq(cvs.id, id));
-    return cv;
+  async incrementUserStats(userId: string, field: keyof UserStats, increment: number = 1): Promise<void> {
+    const currentStats = await this.getUserStats(userId);
+    if (!currentStats) {
+      await this.upsertUserStats({
+        userId,
+        totalCVs: field === 'totalCVs' ? increment : 0,
+        totalDownloads: field === 'totalDownloads' ? increment : 0,
+        premiumDownloads: field === 'premiumDownloads' ? increment : 0,
+      });
+      return;
+    }
+
+    const updateData: any = {
+      lastActivity: new Date(),
+      updatedAt: new Date(),
+    };
+
+    if (field === 'totalCVs') {
+      updateData.totalCVs = Math.max(0, (currentStats.totalCVs || 0) + increment);
+    } else if (field === 'totalDownloads') {
+      updateData.totalDownloads = (currentStats.totalDownloads || 0) + increment;
+    } else if (field === 'premiumDownloads') {
+      updateData.premiumDownloads = (currentStats.premiumDownloads || 0) + increment;
+    }
+
+    await db
+      .update(userStats)
+      .set(updateData)
+      .where(eq(userStats.userId, userId));
   }
 
-  async getCvsByUserId(userId: string): Promise<Cv[]> {
-    return await db.select().from(cvs).where(eq(cvs.userId, userId));
-  }
-
-  async createCv(cv: InsertCv): Promise<Cv> {
-    const [newCv] = await db.insert(cvs).values(cv).returning();
-    return newCv;
-  }
-
-  async updateCv(id: string, updates: Partial<InsertCv>): Promise<Cv | undefined> {
-    const [updatedCv] = await db
-      .update(cvs)
-      .set({ ...updates, updatedAt: new Date() })
-      .where(eq(cvs.id, id))
+  // Transactions
+  async createTransaction(transactionData: InsertTransaction): Promise<Transaction> {
+    const [transaction] = await db
+      .insert(transactions)
+      .values(transactionData)
       .returning();
-    
-    return updatedCv;
+    return transaction;
   }
 
-  async deleteCv(id: string): Promise<boolean> {
-    const result = await db.delete(cvs).where(eq(cvs.id, id));
-    return result.rowCount > 0;
+  async getUserTransactions(userId: string): Promise<Transaction[]> {
+    return await db
+      .select()
+      .from(transactions)
+      .where(eq(transactions.userId, userId))
+      .orderBy(desc(transactions.createdAt));
+  }
+
+  async updateTransaction(id: string, updates: Partial<InsertTransaction>): Promise<Transaction | undefined> {
+    const [transaction] = await db
+      .update(transactions)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(transactions.id, id))
+      .returning();
+    return transaction;
   }
 }
 

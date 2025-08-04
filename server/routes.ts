@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import session from "express-session";
 import connectPg from "connect-pg-simple";
 import { storage } from "./storage";
-import { insertCvSchema } from "@shared/schema";
+import { insertCVSchema } from "@shared/schema";
 import { z } from "zod";
 import { fromZodError } from "zod-validation-error";
 import { registerUser, loginUser, logoutUser, getCurrentUser, requireAuth } from "./auth";
@@ -39,119 +39,168 @@ export async function registerRoutes(app: Express): Promise<Server> {
   
   // CV Routes
   
-  // Get all CVs (for demo purposes, in production this would be user-specific)
-  app.get("/api/cvs", async (req, res) => {
+  // Get user's CVs (requires authentication)
+  app.get("/api/cvs", requireAuth, async (req: any, res) => {
     try {
-      // For now, get all CVs. In production, filter by user ID
-      const cvs = await storage.getCvsByUserId(""); // Empty string to get all for demo
+      const userId = req.user?.id;
+      if (!userId) {
+        return res.status(401).json({ error: "غير مسجل الدخول" });
+      }
+      
+      const cvs = await storage.getUserCVs(userId);
       res.json(cvs);
     } catch (error) {
       console.error("Error fetching CVs:", error);
-      res.status(500).json({ error: "Failed to fetch CVs" });
+      res.status(500).json({ error: "فشل في جلب السير الذاتية" });
     }
   });
 
   // Get a specific CV by ID
   app.get("/api/cvs/:id", async (req, res) => {
     try {
-      const { id } = req.params;
-      const cv = await storage.getCv(id);
-      
+      const cv = await storage.getCVById(req.params.id);
       if (!cv) {
-        return res.status(404).json({ error: "CV not found" });
+        return res.status(404).json({ error: "السيرة الذاتية غير موجودة" });
       }
-      
       res.json(cv);
     } catch (error) {
       console.error("Error fetching CV:", error);
-      res.status(500).json({ error: "Failed to fetch CV" });
+      res.status(500).json({ error: "فشل في جلب السيرة الذاتية" });
     }
   });
 
-  // Create a new CV
-  app.post("/api/cvs", async (req, res) => {
+  // Create a new CV (requires authentication)
+  app.post("/api/cvs", requireAuth, async (req: any, res) => {
     try {
-      // Validate request body
-      const validationResult = insertCvSchema.safeParse(req.body);
-      
-      if (!validationResult.success) {
-        const error = fromZodError(validationResult.error);
-        return res.status(400).json({ error: error.message });
+      const userId = req.user?.id;
+      if (!userId) {
+        return res.status(401).json({ error: "غير مسجل الدخول" });
       }
 
-      const cvData = validationResult.data;
-      const newCv = await storage.createCv(cvData);
+      const result = insertCVSchema.safeParse({
+        ...req.body,
+        userId
+      });
       
-      res.status(201).json(newCv);
+      if (!result.success) {
+        const validationError = fromZodError(result.error);
+        return res.status(400).json({ error: validationError.message });
+      }
+
+      const cv = await storage.createCV(result.data);
+      res.status(201).json(cv);
     } catch (error) {
       console.error("Error creating CV:", error);
-      res.status(500).json({ error: "Failed to create CV" });
+      res.status(500).json({ error: "فشل في إنشاء السيرة الذاتية" });
     }
   });
 
-  // Update an existing CV
-  app.put("/api/cvs/:id", async (req, res) => {
+  // Update a CV (requires authentication)
+  app.put("/api/cvs/:id", requireAuth, async (req: any, res) => {
     try {
-      const { id } = req.params;
-      
-      // Validate request body
-      const validationResult = insertCvSchema.partial().safeParse(req.body);
-      
-      if (!validationResult.success) {
-        const error = fromZodError(validationResult.error);
-        return res.status(400).json({ error: error.message });
+      const userId = req.user?.id;
+      if (!userId) {
+        return res.status(401).json({ error: "غير مسجل الدخول" });
       }
 
-      const updates = validationResult.data;
-      const updatedCv = await storage.updateCv(id, updates);
-      
-      if (!updatedCv) {
-        return res.status(404).json({ error: "CV not found" });
+      const result = insertCVSchema.partial().safeParse(req.body);
+      if (!result.success) {
+        const validationError = fromZodError(result.error);
+        return res.status(400).json({ error: validationError.message });
       }
-      
-      res.json(updatedCv);
+
+      const cv = await storage.updateCV(req.params.id, result.data);
+      if (!cv) {
+        return res.status(404).json({ error: "السيرة الذاتية غير موجودة" });
+      }
+      res.json(cv);
     } catch (error) {
       console.error("Error updating CV:", error);
-      res.status(500).json({ error: "Failed to update CV" });
+      res.status(500).json({ error: "فشل في تحديث السيرة الذاتية" });
     }
   });
 
-  // Delete a CV
-  app.delete("/api/cvs/:id", async (req, res) => {
+  // Delete a CV (requires authentication)
+  app.delete("/api/cvs/:id", requireAuth, async (req: any, res) => {
     try {
-      const { id } = req.params;
-      const deleted = await storage.deleteCv(id);
-      
-      if (!deleted) {
-        return res.status(404).json({ error: "CV not found" });
+      const userId = req.user?.id;
+      if (!userId) {
+        return res.status(401).json({ error: "غير مسجل الدخول" });
       }
-      
-      res.status(204).send();
+
+      const success = await storage.deleteCV(req.params.id);
+      if (!success) {
+        return res.status(404).json({ error: "السيرة الذاتية غير موجودة" });
+      }
+      res.json({ message: "تم حذف السيرة الذاتية بنجاح" });
     } catch (error) {
       console.error("Error deleting CV:", error);
-      res.status(500).json({ error: "Failed to delete CV" });
+      res.status(500).json({ error: "فشل في حذف السيرة الذاتية" });
+    }
+  });
+
+  // Get user statistics (requires authentication)
+  app.get("/api/user/stats", requireAuth, async (req: any, res) => {
+    try {
+      const userId = req.user?.id;
+      if (!userId) {
+        return res.status(401).json({ error: "غير مسجل الدخول" });
+      }
+      
+      const stats = await storage.getUserStats(userId);
+      res.json(stats || {
+        totalCVs: 0,
+        totalDownloads: 0,
+        premiumDownloads: 0,
+        lastActivity: new Date()
+      });
+    } catch (error) {
+      console.error("Error fetching user stats:", error);
+      res.status(500).json({ error: "فشل في جلب الإحصائيات" });
     }
   });
 
   // Export CV as HTML
   app.get("/api/cvs/:id/export/html", async (req, res) => {
     try {
-      const { id } = req.params;
-      const cv = await storage.getCv(id);
+      const cv = await storage.getCVById(req.params.id);
       
       if (!cv) {
-        return res.status(404).json({ error: "CV not found" });
+        return res.status(404).json({ error: "السيرة الذاتية غير موجودة" });
       }
 
-      // Generate HTML content
-      const htmlContent = generateCvHtml(cv);
+      // Increment download count
+      await storage.incrementCVDownloads(req.params.id);
+
+      // Generate HTML content (simplified for now)
+      const htmlContent = `
+<!DOCTYPE html>
+<html dir="${cv.language === 'ar' ? 'rtl' : 'ltr'}">
+<head>
+  <meta charset="UTF-8">
+  <title>${cv.title}</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .header { text-align: center; margin-bottom: 20px; }
+    .section { margin-bottom: 15px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>${cv.title}</h1>
+  </div>
+  <div class="content">
+    <pre>${JSON.stringify(cv, null, 2)}</pre>
+  </div>
+</body>
+</html>`;
       
-      res.setHeader('Content-Type', 'text/html');
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
       res.setHeader('Content-Disposition', `attachment; filename="cv-${cv.title}.html"`);
       res.send(htmlContent);
     } catch (error) {
       console.error("Error exporting CV as HTML:", error);
-      res.status(500).json({ error: "Failed to export CV as HTML" });
+      res.status(500).json({ error: "فشل في تصدير السيرة الذاتية" });
     }
   });
 

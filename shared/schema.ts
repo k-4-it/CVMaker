@@ -7,6 +7,7 @@ import {
   varchar,
   text,
   boolean,
+  integer,
 } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
@@ -22,73 +23,195 @@ export const sessions = pgTable(
   (table) => [index("IDX_session_expire").on(table.expire)],
 );
 
-// User storage table (updated for OAuth authentication and payment)
+// User storage table (enhanced for CV platform)
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  email: varchar("email").unique(),
-  firstName: varchar("first_name"),
-  lastName: varchar("last_name"),
+  username: varchar("username", { length: 50 }).unique().notNull(),
+  email: varchar("email", { length: 255 }).unique(),
+  password: varchar("password", { length: 255 }), // for local registration
+  firstName: varchar("first_name", { length: 100 }),
+  lastName: varchar("last_name", { length: 100 }),
   profileImageUrl: varchar("profile_image_url"),
-  provider: varchar("provider"), // 'google', 'linkedin', 'replit', 'local'
+  provider: varchar("provider"), // 'replit', 'local'
   providerId: varchar("provider_id"),
-  username: varchar("username").unique(),
-  password: varchar("password"), // for local registration
   isPremium: boolean("is_premium").default(false),
   subscriptionId: varchar("subscription_id"),
   stripeCustomerId: varchar("stripe_customer_id"),
+  stripeSubscriptionId: varchar("stripe_subscription_id"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
-// CV storage table (updated with color themes)
+// CV storage table (enhanced with detailed fields)
 export const cvs = pgTable("cvs", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  userId: varchar("user_id").references(() => users.id).notNull(),
+  userId: varchar("user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
   title: text("title").notNull(),
-  data: jsonb("data").notNull(),
   template: text("template").notNull().default("classic"),
   colorTheme: text("color_theme").notNull().default("blue"),
+  language: varchar("language", { length: 10 }).default("ar"),
+  
+  // CV Data as JSON for flexibility
+  personalInfo: jsonb("personal_info"),
+  experience: jsonb("experience"),
+  education: jsonb("education"),
+  skills: jsonb("skills"),
+  languages: jsonb("languages"),
+  certificates: jsonb("certificates"),
+  projects: jsonb("projects"),
+  customSections: jsonb("custom_sections"),
+  
+  isPublic: boolean("is_public").default(false),
+  downloadCount: integer("download_count").default(0),
+  lastModified: timestamp("last_modified").defaultNow(),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
-// User preferences table
-export const userPreferences = pgTable("user_preferences", {
+// User statistics table
+export const userStats = pgTable("user_stats", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  userId: varchar("user_id").references(() => users.id).notNull(),
-  language: text("language").notNull().default("ar"),
-  defaultTemplate: text("default_template").notNull().default("classic"),
-  defaultColorTheme: text("default_color_theme").notNull().default("blue"),
+  userId: varchar("user_id").unique().notNull().references(() => users.id, { onDelete: "cascade" }),
+  totalCVs: integer("total_cvs").default(0),
+  totalDownloads: integer("total_downloads").default(0),
+  premiumDownloads: integer("premium_downloads").default(0),
+  lastActivity: timestamp("last_activity").defaultNow(),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
-// Insert schemas
-export const insertCvSchema = createInsertSchema(cvs).omit({
-  id: true,
-  createdAt: true,
-  updatedAt: true,
+// Payment transactions table
+export const transactions = pgTable("transactions", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  amount: varchar("amount", { length: 20 }).notNull(), // Store as string (e.g., "3.000")
+  currency: varchar("currency", { length: 3 }).default("OMR"),
+  status: varchar("status", { length: 20 }).notNull(), // pending, completed, failed, refunded
+  paymentMethod: varchar("payment_method", { length: 50 }),
+  stripePaymentIntentId: varchar("stripe_payment_intent_id"),
+  description: text("description"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
 });
 
+// Zod schemas for validation
 export const insertUserSchema = createInsertSchema(users).omit({
-  createdAt: true,
-  updatedAt: true,
-});
-
-export const insertUserPreferencesSchema = createInsertSchema(userPreferences).omit({
   id: true,
   createdAt: true,
   updatedAt: true,
+}).extend({
+  password: z.string().min(8, "كلمة المرور يجب أن تكون 8 أحرف على الأقل"),
+  username: z.string().min(3, "اسم المستخدم يجب أن يكون 3 أحرف على الأقل").max(50),
+  email: z.string().email("البريد الإلكتروني غير صحيح").optional(),
+});
+
+export const insertCVSchema = createInsertSchema(cvs).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+  lastModified: true,
+  downloadCount: true,
+});
+
+export const loginSchema = z.object({
+  username: z.string().min(1, "اسم المستخدم مطلوب"),
+  password: z.string().min(1, "كلمة المرور مطلوبة"),
 });
 
 // Upsert schemas for auth
 export const upsertUserSchema = insertUserSchema.partial().required({ id: true });
 
-// Types
-export type InsertCv = z.infer<typeof insertCvSchema>;
-export type Cv = typeof cvs.$inferSelect;
+// Types for TypeScript
 export type User = typeof users.$inferSelect;
-export type UpsertUser = z.infer<typeof upsertUserSchema>;
-export type InsertUser = z.infer<typeof insertUserSchema>;
-export type UserPreferences = typeof userPreferences.$inferSelect;
-export type InsertUserPreferences = z.infer<typeof insertUserPreferencesSchema>;
+export type UpsertUser = typeof users.$inferInsert;
+export type InsertUser = typeof users.$inferInsert;
+
+export type CV = typeof cvs.$inferSelect;
+export type InsertCV = typeof cvs.$inferInsert;
+export type UpdateCV = Partial<InsertCV>;
+
+export type UserStats = typeof userStats.$inferSelect;
+export type InsertUserStats = typeof userStats.$inferInsert;
+
+export type Transaction = typeof transactions.$inferSelect;
+export type InsertTransaction = typeof transactions.$inferInsert;
+
+// CV Data types for better type safety
+export interface PersonalInfo {
+  fullName: string;
+  email: string;
+  phone: string;
+  address: string;
+  website?: string;
+  linkedin?: string;
+  summary: string;
+}
+
+export interface Experience {
+  id: string;
+  company: string;
+  position: string;
+  startDate: string;
+  endDate?: string;
+  current: boolean;
+  description: string;
+  location?: string;
+}
+
+export interface Education {
+  id: string;
+  institution: string;
+  degree: string;
+  field: string;
+  startDate: string;
+  endDate?: string;
+  current: boolean;
+  gpa?: string;
+  description?: string;
+}
+
+export interface Skill {
+  id: string;
+  name: string;
+  level: 'beginner' | 'intermediate' | 'advanced' | 'expert';
+  category: 'technical' | 'soft' | 'language';
+}
+
+export interface Language {
+  id: string;
+  name: string;
+  level: 'basic' | 'intermediate' | 'fluent' | 'native';
+}
+
+export interface Certificate {
+  id: string;
+  name: string;
+  issuer: string;
+  date: string;
+  url?: string;
+  description?: string;
+}
+
+export interface Project {
+  id: string;
+  name: string;
+  description: string;
+  technologies: string[];
+  url?: string;
+  github?: string;
+  startDate: string;
+  endDate?: string;
+}
+
+export interface CVData {
+  personalInfo: PersonalInfo;
+  experience: Experience[];
+  education: Education[];
+  skills: Skill[];
+  languages: Language[];
+  certificates: Certificate[];
+  projects: Project[];
+  template: string;
+  colorTheme: string;
+  language: 'ar' | 'en';
+}
