@@ -20,7 +20,7 @@ import {
 import { Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { useLanguage } from '@/contexts/language-context';
-import { LanguageSwitcher } from '@/components/language-switcher';
+
 
 export default function Home() {
   const { user, isAuthenticated } = useAuth();
@@ -69,51 +69,30 @@ export default function Home() {
         onDelete={handleDelete}
       />
 
-      {/* Header محسن للجوال */}
-      <header className="bg-white/90 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-2 sm:px-4 py-3 sm:py-4">
+      {/* Welcome Section */}
+      <div className="bg-white/50 border-b border-gray-200">
+        <div className="max-w-7xl mx-auto px-4 py-6">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 sm:gap-4">
-              <div className="w-8 sm:w-10 h-8 sm:h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center">
-                <FileText className="h-4 sm:h-6 w-4 sm:w-6 text-white" />
-              </div>
-              <div>
-                <h1 className="text-lg sm:text-xl font-bold text-gray-800">
-                  {language === 'ar' 
-                    ? `مرحباً، ${(user as any)?.firstName || 'مستخدم'}` 
-                    : `Welcome, ${(user as any)?.firstName || 'User'}`
-                  }
-                </h1>
-                <p className="text-xs sm:text-sm text-gray-600">
-                  {language === 'ar' ? 'إدارة سيرك الذاتية الاحترافية' : 'Manage your professional CV'}
-                </p>
-              </div>
+            <div>
+              <h1 className="text-2xl font-bold text-gray-800">
+                {language === 'ar' 
+                  ? `مرحباً، ${(user as any)?.username || 'مستخدم'}` 
+                  : `Welcome, ${(user as any)?.username || 'User'}`
+                }
+              </h1>
+              <p className="text-gray-600">
+                {language === 'ar' ? 'إدارة سيرك الذاتية الاحترافية' : 'Manage your professional CVs'}
+              </p>
             </div>
-
-            <div className="flex items-center gap-2">
-              <LanguageSwitcher />
-              <Link href="/step-by-step">
-                <Button className="gap-2 text-xs sm:text-sm px-2 sm:px-4">
-                  <Plus className="h-3 sm:h-4 w-3 sm:w-4" />
-                  <span className="hidden sm:inline">
-                    {language === 'ar' ? 'إنشاء سيرة ذاتية جديدة' : 'Create New CV'}
-                  </span>
-                  <span className="sm:hidden">
-                    {language === 'ar' ? 'جديد' : 'New'}
-                  </span>
-                </Button>
-              </Link>
-              <Button 
-                variant="outline" 
-                size="sm"
-                onClick={() => window.location.href = '/api/logout'}
-              >
-                <LogOut className="h-3 sm:h-4 w-3 sm:w-4" />
+            <Link href="/step-by-step">
+              <Button className="gap-2">
+                <Plus className="h-4 w-4" />
+                {language === 'ar' ? 'إنشاء سيرة ذاتية جديدة' : 'Create New CV'}
               </Button>
-            </div>
+            </Link>
           </div>
         </div>
-      </header>
+      </div>
 
       <div className="max-w-7xl mx-auto px-4 py-8">
         {/* Stats Cards محسنة للجوال */}

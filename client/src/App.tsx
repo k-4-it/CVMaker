@@ -15,6 +15,7 @@ import Login from "@/pages/login";
 import Payment from "@/pages/payment";
 import Profile from "@/pages/profile";
 import Footer from "@/components/layout/footer";
+import { TopNavigation } from "@/components/top-navigation";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -59,10 +60,13 @@ function Router() {
 
 function AppContent() {
   const { direction } = useLanguage();
+  const { isAuthenticated } = useAuth();
   
   return (
     <div dir={direction} className="min-h-screen flex flex-col">
       <Toaster />
+      {/* Show navigation for authenticated users and certain pages */}
+      <TopNavigation />
       <div className="flex-1">
         <Router />
       </div>
