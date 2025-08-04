@@ -3,7 +3,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { SmartSidebar } from "@/components/smart-sidebar";
+
 import { 
   FileText, 
   Plus, 
@@ -59,15 +59,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100" dir={direction}>
-      {/* القائمة الجانبية الذكية */}
-      <SmartSidebar
-        currentTemplate="classic"
-        onTemplateChange={handleTemplateChange}
-        onColorThemeChange={handleColorThemeChange}
-        onSave={handleSave}
-        onExport={handleExport}
-        onDelete={handleDelete}
-      />
+
 
       {/* Welcome Section */}
       <div className="bg-white/50 border-b border-gray-200">

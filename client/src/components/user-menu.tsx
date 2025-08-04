@@ -61,7 +61,7 @@ export function UserMenu() {
 
   if (!user) return null;
 
-  const userInitials = (user as User).username ? (user as User).username.slice(0, 2).toUpperCase() : 'U';
+  const userInitials = (user as any)?.username ? (user as any).username.slice(0, 2).toUpperCase() : 'U';
 
   return (
     <DropdownMenu>
@@ -71,7 +71,7 @@ export function UserMenu() {
           className="relative h-9 w-9 rounded-full border-2 border-gray-200 hover:border-blue-300 transition-colors"
         >
           <Avatar className="h-8 w-8">
-            <AvatarImage src={(user as User).profileImageUrl || undefined} alt={(user as User).username} />
+            <AvatarImage src={(user as any)?.profileImageUrl || undefined} alt={(user as any)?.username} />
             <AvatarFallback className="bg-gradient-to-br from-blue-500 to-indigo-600 text-white text-xs">
               {userInitials}
             </AvatarFallback>
@@ -84,22 +84,22 @@ export function UserMenu() {
           <div className="flex flex-col space-y-2">
             <div className="flex items-center space-x-2 rtl:space-x-reverse">
               <Avatar className="h-8 w-8">
-                <AvatarImage src={(user as User).profileImageUrl || undefined} alt={(user as User).username} />
+                <AvatarImage src={(user as any)?.profileImageUrl || undefined} alt={(user as any)?.username} />
                 <AvatarFallback className="bg-gradient-to-br from-blue-500 to-indigo-600 text-white text-xs">
                   {userInitials}
                 </AvatarFallback>
               </Avatar>
               <div className="flex flex-col">
                 <p className="text-sm font-medium text-gray-900 truncate">
-                  {(user as User).username}
+                  {(user as any)?.username}
                 </p>
                 <p className="text-xs text-gray-500 truncate">
-                  {(user as User).email}
+                  {(user as any)?.email}
                 </p>
               </div>
             </div>
             {/* Premium Badge */}
-            {(user as User).isPremium ? (
+            {(user as any)?.isPremium ? (
               <div className="inline-flex items-center px-2 py-1 rounded-full text-xs bg-gradient-to-r from-yellow-400 to-orange-500 text-white">
                 ✨ {language === 'ar' ? 'عضوية مميزة' : 'Premium Member'}
               </div>
@@ -135,7 +135,7 @@ export function UserMenu() {
           </DropdownMenuItem>
         </Link>
 
-        {!(user as User).isPremium && (
+        {!(user as any)?.isPremium && (
           <Link href="/payment">
             <DropdownMenuItem className="cursor-pointer flex items-center space-x-2 rtl:space-x-reverse text-orange-600 hover:text-orange-700">
               <CreditCard className="h-4 w-4" />

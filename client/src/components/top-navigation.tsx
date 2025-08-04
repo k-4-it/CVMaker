@@ -3,6 +3,7 @@ import { FileText } from 'lucide-react';
 import { Link } from 'wouter';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import { UserMenu } from '@/components/user-menu';
+import { SmartPanel } from '@/components/smart-panel';
 import { useLanguage } from '@/contexts/language-context';
 import { useAuth } from '@/hooks/useAuth';
 
@@ -59,7 +60,18 @@ export function TopNavigation() {
             {isLoading ? (
               <div className="w-9 h-9 rounded-full bg-gray-200 animate-pulse"></div>
             ) : isAuthenticated ? (
-              <UserMenu />
+              <>
+                {/* Smart Panel for CV editing features */}
+                <SmartPanel 
+                  currentTemplate="classic"
+                  onTemplateChange={(template) => console.log('Template changed:', template)}
+                  onColorThemeChange={(theme) => console.log('Color theme changed:', theme)}
+                  onSave={() => console.log('Saving CV')}
+                  onExport={(format) => console.log('Exporting as:', format)}
+                  onPreview={() => console.log('Preview CV')}
+                />
+                <UserMenu />
+              </>
             ) : (
               <div className="flex items-center space-x-2 rtl:space-x-reverse">
                 <Link href="/login">
