@@ -1,12 +1,10 @@
 import { useState } from 'react';
 import { TemplateType } from '@/types/cv';
 import { Button } from '@/components/ui/button';
-import { Check, Zap, List, Circle } from 'lucide-react';
+import { Check } from 'lucide-react';
 import ColorThemeSelector from './color-theme-selector';
 import { useLanguage } from '@/contexts/language-context';
 import { useTranslation } from '@/lib/i18n';
-import AdvancedTemplateSystem from './advanced-template-system';
-import OrganizedTemplateSystem from './organized-template-system';
 import BubbleTemplateSystem from './bubble-template-system';
 
 interface TemplateGalleryProps {
@@ -144,8 +142,6 @@ export default function TemplateGallery({ cvData }: TemplateGalleryProps) {
   const { cvState, setSelectedTemplate, updateCVData } = cvData;
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedColorTheme, setSelectedColorTheme] = useState('blue');
-  const [showAdvancedSystem, setShowAdvancedSystem] = useState(false);
-  const [showOrganizedSystem, setShowOrganizedSystem] = useState(false);
   const [showBubbleSystem, setShowBubbleSystem] = useState(true);
   const { language } = useLanguage();
   const { t } = useTranslation(language);
@@ -174,23 +170,6 @@ export default function TemplateGallery({ cvData }: TemplateGalleryProps) {
             cvState.selectedTemplate.includes('elegant'));
   };
 
-  const handleAdvancedTemplateSelect = (template: any) => {
-    setSelectedTemplate(template.id);
-    if (template.customization) {
-      updateCVData({ 
-        colorTheme: template.customization.color,
-        customization: template.customization
-      });
-    }
-  };
-
-  const handleOrganizedTemplateSelect = (template: any) => {
-    setSelectedTemplate(template.id);
-    updateCVData({ 
-      colorTheme: selectedColorTheme
-    });
-  };
-
   const handleBubbleTemplateSelect = (template: any) => {
     setSelectedTemplate(template.id);
     updateCVData({ 
@@ -201,7 +180,7 @@ export default function TemplateGallery({ cvData }: TemplateGalleryProps) {
     });
   };
 
-  // Show Bubble Template System (Default)
+  // Show Bubble Template System (الافتراضي والوحيد)
   if (showBubbleSystem) {
     return (
       <div className="p-6">
@@ -212,157 +191,21 @@ export default function TemplateGallery({ cvData }: TemplateGalleryProps) {
                 {language === 'ar' ? 'اختيار القالب' : 'Template Selection'}
               </h3>
               <p className="text-gray-600">
-                {language === 'ar' ? 'عرض شامل لجميع القوالب في شكل فقاعات' : 'Comprehensive bubble display of all templates'}
+                {language === 'ar' ? 'جميع القوالب المتاحة في عرض موحد' : 'All available templates in unified display'}
               </p>
             </div>
-            <div className="flex gap-2">
-              <Button
-                variant="outline"
-                onClick={() => {
-                  setShowBubbleSystem(false);
-                  setShowOrganizedSystem(true);
-                }}
-                className="flex items-center gap-2"
-              >
-                <List className="h-4 w-4" />
-                {language === 'ar' ? 'قائمة مرتبة' : 'Organized List'}
-              </Button>
-              <Button
-                variant="outline"
-                onClick={() => {
-                  setShowBubbleSystem(false);
-                  setShowAdvancedSystem(true);
-                }}
-                className="flex items-center gap-2"
-              >
-                <Zap className="h-4 w-4" />
-                {language === 'ar' ? 'نظام متقدم' : 'Advanced System'}
-              </Button>
-              <Button
-                variant="outline"
-                onClick={() => setShowBubbleSystem(false)}
-                className="flex items-center gap-2"
-              >
-                <Check className="h-4 w-4" />
-                {language === 'ar' ? 'العرض التقليدي' : 'Classic View'}
-              </Button>
-            </div>
+            <Button
+              variant="outline"
+              onClick={() => setShowBubbleSystem(false)}
+              className="flex items-center gap-2"
+            >
+              <Check className="h-4 w-4" />
+              {language === 'ar' ? 'العرض التقليدي' : 'Classic View'}
+            </Button>
           </div>
           <BubbleTemplateSystem 
             cvData={cvState} 
             onSelectTemplate={handleBubbleTemplateSelect}
-          />
-        </div>
-      </div>
-    );
-  }
-
-  // Show Organized Template System
-  if (showOrganizedSystem) {
-    return (
-      <div className="p-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="mb-6 flex items-center justify-between flex-wrap gap-4">
-            <div>
-              <h3 className="text-2xl font-bold text-gray-800 mb-2">
-                {language === 'ar' ? 'اختيار القالب المناسب' : 'Choose Suitable Template'}
-              </h3>
-              <p className="text-gray-600">
-                {language === 'ar' ? 'قائمة منظمة بين المجاني والمدفوع' : 'Organized list between free and premium'}
-              </p>
-            </div>
-            <div className="flex gap-2">
-              <Button
-                variant="outline"
-                onClick={() => {
-                  setShowOrganizedSystem(false);
-                  setShowBubbleSystem(true);
-                }}
-                className="flex items-center gap-2"
-              >
-                <Circle className="h-4 w-4" />
-                {language === 'ar' ? 'عرض الفقاعات' : 'Bubble View'}
-              </Button>
-              <Button
-                variant="outline"
-                onClick={() => {
-                  setShowOrganizedSystem(false);
-                  setShowAdvancedSystem(true);
-                }}
-                className="flex items-center gap-2"
-              >
-                <Zap className="h-4 w-4" />
-                {language === 'ar' ? 'نظام متقدم' : 'Advanced System'}
-              </Button>
-              <Button
-                variant="outline"
-                onClick={() => setShowOrganizedSystem(false)}
-                className="flex items-center gap-2"
-              >
-                <Check className="h-4 w-4" />
-                {language === 'ar' ? 'العرض التقليدي' : 'Classic View'}
-              </Button>
-            </div>
-          </div>
-          <OrganizedTemplateSystem 
-            cvData={cvState} 
-            onSelectTemplate={handleOrganizedTemplateSelect}
-          />
-        </div>
-      </div>
-    );
-  }
-
-  // Show Advanced Template System
-  if (showAdvancedSystem) {
-    return (
-      <div className="p-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="mb-6 flex items-center justify-between flex-wrap gap-4">
-            <div>
-              <h3 className="text-2xl font-bold text-gray-800 mb-2">
-                {language === 'ar' ? 'نظام القوالب المتقدم' : 'Advanced Template System'}
-              </h3>
-              <p className="text-gray-600">
-                {language === 'ar' ? '30 قالب احترافي مع خيارات تخصيص متقدمة' : '30 professional templates with advanced customization'}
-              </p>
-            </div>
-            <div className="flex gap-2">
-              <Button
-                variant="outline"
-                onClick={() => {
-                  setShowAdvancedSystem(false);
-                  setShowBubbleSystem(true);
-                }}
-                className="flex items-center gap-2"
-              >
-                <Circle className="h-4 w-4" />
-                {language === 'ar' ? 'عرض الفقاعات' : 'Bubble View'}
-              </Button>
-              <Button
-                variant="outline"
-                onClick={() => {
-                  setShowAdvancedSystem(false);
-                  setShowOrganizedSystem(true);
-                }}
-                className="flex items-center gap-2"
-              >
-                <List className="h-4 w-4" />
-                {language === 'ar' ? 'قائمة مرتبة' : 'Organized List'}
-              </Button>
-              <Button
-                variant="outline"
-                onClick={() => setShowAdvancedSystem(false)}
-                className="flex items-center gap-2"
-              >
-                <Check className="h-4 w-4" />
-                {language === 'ar' ? 'العرض التقليدي' : 'Classic View'}
-              </Button>
-            </div>
-          </div>
-          <AdvancedTemplateSystem 
-            cvData={cvState} 
-            onSelectTemplate={handleAdvancedTemplateSelect}
           />
         </div>
       </div>
@@ -377,33 +220,13 @@ export default function TemplateGallery({ cvData }: TemplateGalleryProps) {
             <h3 className="text-2xl font-bold text-gray-800 mb-2">{t('chooseTemplate')}</h3>
             <p className="text-gray-600">{t('templateDescription')}</p>
           </div>
-          <div className="flex gap-2">
-            <Button
-              onClick={() => {
-                setShowBubbleSystem(true);
-              }}
-              className="bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white flex items-center gap-2"
-            >
-              <Circle className="h-4 w-4" />
-              {language === 'ar' ? 'عرض الفقاعات' : 'Bubble View'}
-            </Button>
-            <Button
-              onClick={() => {
-                setShowOrganizedSystem(true);
-              }}
-              className="bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 text-white flex items-center gap-2"
-            >
-              <List className="h-4 w-4" />
-              {language === 'ar' ? 'قائمة مرتبة' : 'Organized List'}
-            </Button>
-            <Button
-              onClick={() => setShowAdvancedSystem(true)}
-              className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white flex items-center gap-2"
-            >
-              <Zap className="h-4 w-4" />
-              {language === 'ar' ? 'نظام متقدم' : 'Advanced System'}
-            </Button>
-          </div>
+          <Button
+            onClick={() => setShowBubbleSystem(true)}
+            className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white flex items-center gap-2"
+          >
+            <Check className="h-4 w-4" />
+            {language === 'ar' ? 'عرض جميع القوالب' : 'Show All Templates'}
+          </Button>
         </div>
 
         {/* Template Categories */}
