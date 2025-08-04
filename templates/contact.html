@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block title %}اتصل بنا - منشئ السير الذاتية{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Header Section -->
+    <div class="text-center mb-5">
+        <h1 class="text-white fw-bold display-4 mb-3">اتصل بنا</h1>
+        <p class="text-white-50 lead">نحن هنا لمساعدتك في أي وقت</p>
+    </div>
+
+    <div class="row">
+        <!-- Contact Information -->
+        <div class="col-lg-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center p-4">
+                    <i class="fas fa-headset fa-3x text-primary mb-3"></i>
+                    <h4 class="fw-bold">دعم فني 24/7</h4>
+                    <p class="text-muted mb-4">فريق الدعم متاح للمساعدة في أي وقت</p>
+                    
+                    <div class="contact-info text-start">
+                        <div class="mb-3">
+                            <i class="fas fa-phone text-success me-3"></i>
+                            <span>93320777 - 77277708</span>
+                        </div>
+                        <div class="mb-3">
+                            <i class="fas fa-map-marker-alt text-danger me-3"></i>
+                            <span>عُمان - مسقط</span>
+                        </div>
+                        <div class="mb-3">
+                            <i class="fas fa-envelope text-info me-3"></i>
+                            <span>khalid@cvbuilder.om</span>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2 mt-4">
+                        <a href="https://wa.me/96893320777" target="_blank" class="btn btn-success">
+                            <i class="fab fa-whatsapp me-2"></i>واتساب فوري
+                        </a>
+                        <a href="tel:93320777" class="btn btn-primary">
+                            <i class="fas fa-phone me-2"></i>اتصال مباشر
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="col-lg-8 mb-4">
+            <div class="card">
+                <div class="card-body p-4">
+                    <h4 class="fw-bold mb-4">
+                        <i class="fas fa-envelope me-2"></i>أرسل لنا رسالة
+                    </h4>
+
+                    <form id="contactForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="name" class="form-label">الاسم الكامل</label>
+                                <input type="text" class="form-control" id="name" name="name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">البريد الإلكتروني</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">رقم الهاتف (اختياري)</label>
+                            <input type="tel" class="form-control" id="phone" name="phone">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="subject" class="form-label">الموضوع</label>
+                            <select class="form-control" id="subject" name="subject" required>
+                                <option value="">اختر الموضوع</option>
+                                <option value="support">دعم فني</option>
+                                <option value="billing">الفواتير والدفع</option>
+                                <option value="feature">طلب ميزة جديدة</option>
+                                <option value="bug">الإبلاغ عن خطأ</option>
+                                <option value="partnership">شراكة تجارية</option>
+                                <option value="other">أخرى</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="message" class="form-label">الرسالة</label>
+                            <textarea class="form-control" id="message" name="message" rows="5" 
+                                      placeholder="اكتب رسالتك هنا..." required></textarea>
+                        </div>
+
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="terms" required>
+                            <label class="form-check-label" for="terms">
+                                أوافق على معالجة بياناتي وفقاً لسياسة الخصوصية
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-paper-plane me-2"></i>إرسال الرسالة
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body p-4">
+                    <h3 class="text-center fw-bold mb-4">الأسئلة الشائعة</h3>
+                    
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    كيف يمكنني إنشاء سيرة ذاتية جديدة؟
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    بعد تسجيل الدخول، اضغط على "إنشاء سيرة ذاتية جديدة" من لوحة التحكم أو من القائمة الجانبية الذكية.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    هل يمكنني تصدير سيرتي الذاتية بصيغة PDF؟
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    نعم، يمكنك تصدير سيرتك الذاتية بصيغة PDF عالية الجودة من خلال منشئ السير الذاتية.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    ما الفرق بين الحساب المجاني والمميز؟
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    الحساب المجاني يوفر 3 قوالب أساسية و5 سير ذاتية كحد أقصى، بينما الحساب المميز يوفر جميع القوالب ودعم الذكاء الاصطناعي.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Get form data
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData.entries());
+    
+    // Simulate sending (in real app, this would send to server)
+    const submitBtn = e.target.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+    
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>جاري الإرسال...';
+    submitBtn.disabled = true;
+    
+    setTimeout(() => {
+        alert('تم إرسال رسالتك بنجاح! سنرد عليك قريباً.');
+        this.reset();
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+    }, 2000);
+});
+</script>
+{% endblock %}
