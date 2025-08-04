@@ -133,7 +133,9 @@ export default function Register() {
 
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="username" className="text-sm font-medium">{t('username')}</Label>
+                <Label htmlFor="username" className="text-sm font-medium">
+                  {language === 'ar' ? 'اسم المستخدم' : 'Username'}
+                </Label>
                 <Input
                   id="username"
                   placeholder={language === 'ar' ? 'اسم المستخدم (بالإنجليزية)' : 'Username (English only)'}
@@ -146,7 +148,9 @@ export default function Register() {
               </div>
               
               <div className="space-y-2">
-                <Label htmlFor="email" className="text-sm font-medium">{t('email')}</Label>
+                <Label htmlFor="email" className="text-sm font-medium">
+                  {language === 'ar' ? 'البريد الإلكتروني' : 'Email'}
+                </Label>
                 <Input
                   id="email"
                   type="email"
@@ -160,7 +164,9 @@ export default function Register() {
               </div>
               
               <div className="space-y-2">
-                <Label htmlFor="password" className="text-sm font-medium">{t('password')}</Label>
+                <Label htmlFor="password" className="text-sm font-medium">
+                  {language === 'ar' ? 'كلمة المرور' : 'Password'}
+                </Label>
                 <div className="relative">
                   <Input
                     id="password"

@@ -90,35 +90,52 @@ export default function Login() {
         </div>
       </header>
 
-      {/* Login Form */}
-      <div className="flex items-center justify-center py-12 px-4">
-        <Card className="w-full max-w-md">
-          <CardHeader className="text-center">
-            <CardTitle className="text-2xl">
+      {/* Login Form محسن للجوال مع زر التسجيل */}
+      <div className="flex items-center justify-center py-6 sm:py-12 px-2 sm:px-4">
+        <Card className="w-full max-w-md shadow-xl border-0">
+          <CardHeader className="space-y-2 pb-4">
+            <div className="flex items-center justify-center mb-4">
+              <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
+                <FileText className="h-7 w-7 text-white" />
+              </div>
+            </div>
+            <CardTitle className="text-xl sm:text-2xl text-center font-bold">
               {language === 'ar' ? 'تسجيل الدخول' : 'Sign In'}
             </CardTitle>
-            <CardDescription>
+            <CardDescription className="text-center text-sm sm:text-base">
               {language === 'ar' ? 'ادخل إلى حسابك لإدارة سيرتك الذاتية' : 'Sign in to your account to manage your CV'}
             </CardDescription>
           </CardHeader>
-          <CardContent>
+          
+          <CardContent className="px-4 sm:px-6">
+            {/* معلومات الدخول */}
+            <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-4">
+              <p className="text-xs text-blue-700 text-center">
+                {language === 'ar' 
+                  ? 'سجل دخولك لإنشاء سير ذاتية إضافية وحفظ تقدمك'
+                  : 'Sign in to create additional CVs and save your progress'
+                }
+              </p>
+            </div>
+
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="username">
+                <Label htmlFor="username" className="text-sm font-medium">
                   {language === 'ar' ? 'اسم المستخدم' : 'Username'}
                 </Label>
                 <Input
                   id="username"
                   {...form.register('username')}
                   placeholder={language === 'ar' ? 'أدخل اسم المستخدم' : 'Enter your username'}
+                  className="h-10"
                 />
                 {form.formState.errors.username && (
-                  <p className="text-sm text-red-600">{form.formState.errors.username.message}</p>
+                  <p className="text-xs text-red-600">{form.formState.errors.username.message}</p>
                 )}
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="password">
+                <Label htmlFor="password" className="text-sm font-medium">
                   {language === 'ar' ? 'كلمة المرور' : 'Password'}
                 </Label>
                 <div className="relative">
@@ -127,29 +144,26 @@ export default function Login() {
                     type={showPassword ? 'text' : 'password'}
                     {...form.register('password')}
                     placeholder={language === 'ar' ? 'أدخل كلمة المرور' : 'Enter your password'}
+                    className="h-10 pr-10"
                   />
                   <Button
                     type="button"
                     variant="ghost"
                     size="sm"
-                    className="absolute left-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                    className="absolute right-0 top-0 h-full px-3 hover:bg-transparent"
                     onClick={() => setShowPassword(!showPassword)}
                   >
-                    {showPassword ? (
-                      <EyeOff className="h-4 w-4" />
-                    ) : (
-                      <Eye className="h-4 w-4" />
-                    )}
+                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </Button>
                 </div>
                 {form.formState.errors.password && (
-                  <p className="text-sm text-red-600">{form.formState.errors.password.message}</p>
+                  <p className="text-xs text-red-600">{form.formState.errors.password.message}</p>
                 )}
               </div>
 
               <Button 
                 type="submit" 
-                className="w-full" 
+                className="w-full h-11 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700" 
                 disabled={loginMutation.isPending}
               >
                 {loginMutation.isPending ? (
@@ -158,17 +172,51 @@ export default function Login() {
                     {language === 'ar' ? 'جاري تسجيل الدخول...' : 'Signing in...'}
                   </>
                 ) : (
-                  language === 'ar' ? 'تسجيل الدخول' : 'Sign In'
+                  <>
+                    <FileText className="h-4 w-4 mr-2" />
+                    {language === 'ar' ? 'تسجيل الدخول' : 'Sign In'}
+                  </>
                 )}
               </Button>
-
-              <div className="text-center text-sm text-gray-600">
-                {language === 'ar' ? 'ليس لديك حساب؟' : "Don't have an account?"}{' '}
-                <Link href="/register" className="text-blue-600 hover:underline">
-                  {language === 'ar' ? 'إنشاء حساب جديد' : 'Create Account'}
-                </Link>
-              </div>
             </form>
+            
+            {/* قسم إنشاء حساب جديد مع زر بارز */}
+            <div className="mt-6">
+              <div className="relative">
+                <div className="absolute inset-0 flex items-center">
+                  <span className="w-full border-t border-gray-300" />
+                </div>
+                <div className="relative flex justify-center text-xs uppercase">
+                  <span className="bg-white px-2 text-gray-500">
+                    {language === 'ar' ? 'أو' : 'OR'}
+                  </span>
+                </div>
+              </div>
+              
+              <div className="mt-4 text-center">
+                <p className="text-sm text-gray-600 mb-3">
+                  {language === 'ar' ? 'ليس لديك حساب؟' : "Don't have an account?"}
+                </p>
+                
+                <Link href="/register" className="w-full block">
+                  <Button variant="outline" className="w-full h-11 border-2 border-green-200 bg-green-50 hover:bg-green-100 text-green-700 hover:text-green-800">
+                    <FileText className="h-4 w-4 mr-2" />
+                    {language === 'ar' ? 'إنشاء حساب مجاني' : 'Create Free Account'}
+                  </Button>
+                </Link>
+                
+                <p className="text-xs text-gray-500 mt-2">
+                  {language === 'ar' 
+                    ? 'التسجيل مجاني ويتضمن قالب سيرة ذاتية واحد مجاناً'
+                    : 'Registration is free and includes one complimentary CV template'
+                  }
+                </p>
+              </div>
+            </div>
+            
+            <div className="mt-6 flex justify-center">
+              <LanguageSwitcher />
+            </div>
           </CardContent>
         </Card>
       </div>
