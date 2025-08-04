@@ -41,16 +41,31 @@ export function UserMenu() {
       return apiRequest('GET', '/api/logout');
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['/api/auth/user'] });
-      queryClient.removeQueries({ queryKey: ['/api/cvs'] });
+      // Clear all queries and cache
+      queryClient.clear();
       
       toast({
         title: language === 'ar' ? 'تم تسجيل الخروج' : 'Logged out',
         description: language === 'ar' ? 'تم تسجيل خروجك بنجاح' : 'You have been logged out successfully',
       });
 
-      // Navigate to landing page
-      window.location.href = '/';
+      // Force page reload to reset all state and show landing page
+      setTimeout(() => {
+        window.location.reload();
+      }, 500);
+    },
+    onError: () => {
+      // Even if logout fails, clear cache and redirect
+      queryClient.clear();
+      
+      toast({
+        title: language === 'ar' ? 'تم تسجيل الخروج' : 'Logged out',
+        description: language === 'ar' ? 'تم تسجيل خروجك من النظام' : 'You have been logged out',
+      });
+      
+      setTimeout(() => {
+        window.location.reload();
+      }, 500);
     }
   });
 

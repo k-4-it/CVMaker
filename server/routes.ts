@@ -35,6 +35,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post('/api/auth/register', registerUser);
   app.post('/api/auth/login', loginUser);
   app.post('/api/auth/logout', logoutUser);
+  app.get('/api/logout', logoutUser); // Support both POST and GET for logout
   app.get('/api/auth/user', getCurrentUser);
   
   // CV Routes
