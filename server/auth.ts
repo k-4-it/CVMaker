@@ -68,11 +68,19 @@ export async function registerUser(req: Request, res: Response) {
       password: hashedPassword,
       provider: 'local',
       firstName: '',
-      lastName: ''
+      lastName: '',
+      profileImageUrl: null,
+      providerId: null,
+      isPremium: false,
+      subscriptionId: null,
+      stripeCustomerId: null
     });
 
-    // Remove password from response
+    // Remove password from response and auto-login
     const { password: _, ...userResponse } = newUser;
+
+    // Store user in session for auto-login after registration
+    (req as any).session.user = userResponse;
 
     res.status(201).json({
       user: userResponse,

@@ -8,7 +8,7 @@ import { Link, useLocation } from 'wouter';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from '@/lib/queryClient';
 import { useToast } from '@/hooks/use-toast';
 import { LanguageSwitcher } from '@/components/language-switcher';
@@ -28,6 +28,7 @@ export default function Login() {
   const { toast } = useToast();
   const { language, direction } = useLanguage();
   const { t } = useTranslation(language);
+  const queryClient = useQueryClient();
 
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<LoginForm>({
     resolver: zodResolver(loginSchema),
@@ -42,11 +43,18 @@ export default function Login() {
       return apiRequest('POST', '/api/auth/login', data);
     },
     onSuccess: () => {
+      // Invalidate auth cache to refresh user state
+      queryClient.invalidateQueries({ queryKey: ['/api/auth/user'] });
+      
       toast({
         title: language === 'ar' ? 'تم تسجيل الدخول بنجاح!' : 'Login Successful!',
         description: language === 'ar' ? 'مرحباً بعودتك! يمكنك الآن إدارة سيرك الذاتية' : 'Welcome back! You can now manage your CVs',
       });
-      setLocation('/home');
+      
+      // Small delay to ensure cache is updated
+      setTimeout(() => {
+        setLocation('/home');
+      }, 100);
     },
     onError: (error: any) => {
       console.error('Login error:', error);

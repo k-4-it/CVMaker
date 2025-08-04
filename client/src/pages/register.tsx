@@ -9,7 +9,7 @@ import { Link, useLocation } from 'wouter';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from '@/lib/queryClient';
 import { useToast } from '@/hooks/use-toast';
 import { LanguageSwitcher } from '@/components/language-switcher';
@@ -43,6 +43,7 @@ export default function Register() {
   const { toast } = useToast();
   const { language, direction } = useLanguage();
   const { t } = useTranslation(language);
+  const queryClient = useQueryClient();
 
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<RegisterForm>({
     resolver: zodResolver(registerSchema),
@@ -60,11 +61,18 @@ export default function Register() {
       return apiRequest('POST', '/api/auth/register', registerData);
     },
     onSuccess: () => {
+      // Invalidate auth cache to refresh user state
+      queryClient.invalidateQueries({ queryKey: ['/api/auth/user'] });
+      
       toast({
         title: language === 'ar' ? 'تم التسجيل بنجاح!' : 'Registration Successful!',
         description: language === 'ar' ? 'مرحباً بك! يمكنك الآن إنشاء أول سيرة ذاتية مجاناً' : 'Welcome! You can now create your first CV for free',
       });
-      setLocation('/step-by-step');
+      
+      // Small delay to ensure cache is updated
+      setTimeout(() => {
+        setLocation('/home');
+      }, 100);
     },
     onError: (error: any) => {
       console.error('Registration error:', error);
