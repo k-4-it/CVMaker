@@ -45,56 +45,109 @@ export default function Landing() {
               </div>
             </div>
             
-            {/* للجوال - أزرار مبسطة */}
-            <div className="flex items-center gap-1 sm:gap-4">
+            {/* أزرار محسنة للجوال */}
+            <div className="flex items-center gap-1 sm:gap-2">
               <LanguageSwitcher />
-              <div className="hidden sm:flex items-center gap-2">
+              
+              {/* أزرار التسجيل - ظاهرة على الجوال */}
+              <div className="flex items-center gap-1 sm:gap-2">
                 <Link href="/login">
-                  <Button variant="outline" size="sm">
-                    {t('login')}
+                  <Button variant="outline" size="sm" className="text-xs sm:text-sm px-2 sm:px-3">
+                    {language === 'ar' ? 'دخول' : 'Login'}
                   </Button>
                 </Link>
                 <Link href="/register">
-                  <Button variant="outline" size="sm">
-                    {t('register')}
+                  <Button size="sm" className="text-xs sm:text-sm px-2 sm:px-3 bg-green-600 hover:bg-green-700">
+                    {language === 'ar' ? 'تسجيل' : 'Sign Up'}
                   </Button>
                 </Link>
               </div>
-              <Link href="/step-by-step">
-                <Button size="sm" className="text-sm">
-                  {t('startNow')}
-                  <ArrowLeft className={`h-3 w-3 sm:h-4 sm:w-4 ${direction === 'rtl' ? 'mr-1 sm:mr-2' : 'ml-1 sm:ml-2'}`} />
-                </Button>
-              </Link>
             </div>
           </div>
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="py-20 px-4">
+      {/* Hero Section محسن للجوال */}
+      <section className="py-8 sm:py-16 lg:py-20 px-2 sm:px-4">
         <div className="max-w-7xl mx-auto text-center">
           <div className="max-w-3xl mx-auto">
-            <h1 className="text-5xl font-bold text-gray-900 mb-6">
-              أنشئ سيرتك الذاتية 
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">
-                {" "}الاحترافية
-              </span>
+            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 sm:mb-6">
+              {language === 'ar' ? (
+                <>
+                  أنشئ سيرتك الذاتية 
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">
+                    {" "}الاحترافية
+                  </span>
+                </>
+              ) : (
+                <>
+                  Create Your 
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">
+                    {" "}Professional CV
+                  </span>
+                </>
+              )}
             </h1>
-            <p className="text-xl text-gray-600 mb-8 leading-relaxed">
-              منصة ذكية وحديثة لإنشاء السير الذاتية باللغة العربية مع قوالب متنوعة وميزات احترافية تساعدك في الحصول على الوظيفة المناسبة
+            <p className="text-sm sm:text-lg lg:text-xl text-gray-600 mb-6 sm:mb-8 leading-relaxed px-2">
+              {language === 'ar' 
+                ? 'منصة ذكية وحديثة لإنشاء السير الذاتية باللغة العربية مع قوالب متنوعة وميزات احترافية تساعدك في الحصول على الوظيفة المناسبة'
+                : 'Smart and modern platform for creating CVs in Arabic and English with diverse templates and professional features to help you get the right job'
+              }
             </p>
-            <div className="flex items-center justify-center gap-4">
-              <Link href="/step-by-step">
-                <Button size="lg" className="h-12 px-8">
-                  <Sparkles className="h-5 w-5 ml-2" />
-                  ابدأ إنشاء سيرتك الذاتية
+            
+            {/* أزرار الإجراءات محسنة للجوال */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 px-4">
+              <Link href="/step-by-step" className="w-full sm:w-auto">
+                <Button size="lg" className="w-full sm:w-auto h-11 sm:h-12 px-6 sm:px-8 text-sm sm:text-base">
+                  <Sparkles className="h-4 w-4 sm:h-5 sm:w-5 ml-2" />
+                  {language === 'ar' ? 'ابدأ إنشاء سيرتك الذاتية' : 'Start Creating Your CV'}
                 </Button>
               </Link>
-              <Button variant="outline" size="lg" className="h-12 px-8" onClick={handleLogin}>
-                <Shield className="h-5 w-5 ml-2" />
-                تسجيل الدخول
-              </Button>
+              
+              <div className="flex gap-2 w-full sm:w-auto">
+                <Link href="/login" className="flex-1 sm:flex-none">
+                  <Button variant="outline" size="lg" className="w-full h-11 sm:h-12 px-4 sm:px-6 text-sm sm:text-base">
+                    <Shield className="h-4 w-4 sm:h-5 sm:w-5 ml-2" />
+                    {language === 'ar' ? 'تسجيل الدخول' : 'Sign In'}
+                  </Button>
+                </Link>
+                <Link href="/register" className="flex-1 sm:flex-none">
+                  <Button variant="outline" size="lg" className="w-full h-11 sm:h-12 px-4 sm:px-6 text-sm sm:text-base bg-green-50 border-green-200 text-green-700 hover:bg-green-100">
+                    <Users className="h-4 w-4 sm:h-5 sm:w-5 ml-2" />
+                    {language === 'ar' ? 'إنشاء حساب' : 'Sign Up'}
+                  </Button>
+                </Link>
+              </div>
+            </div>
+            
+            {/* معلومات سريعة للجوال */}
+            <div className="mt-8 sm:mt-12 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto">
+              <div className="bg-white/60 backdrop-blur-sm rounded-lg p-3 sm:p-4 border border-gray-200">
+                <div className="text-green-600 text-base sm:text-lg font-bold">
+                  {language === 'ar' ? 'مجاني تماماً' : '100% Free'}
+                </div>
+                <div className="text-xs sm:text-sm text-gray-600">
+                  {language === 'ar' ? 'قالب واحد مجاني' : 'One free template'}
+                </div>
+              </div>
+              
+              <div className="bg-white/60 backdrop-blur-sm rounded-lg p-3 sm:p-4 border border-gray-200">
+                <div className="text-blue-600 text-base sm:text-lg font-bold">
+                  {language === 'ar' ? '6 قوالب' : '6 Templates'}
+                </div>
+                <div className="text-xs sm:text-sm text-gray-600">
+                  {language === 'ar' ? 'احترافية ومتنوعة' : 'Professional & diverse'}
+                </div>
+              </div>
+              
+              <div className="bg-white/60 backdrop-blur-sm rounded-lg p-3 sm:p-4 border border-gray-200">
+                <div className="text-purple-600 text-base sm:text-lg font-bold">
+                  {language === 'ar' ? 'دعم كامل' : 'Full Support'}
+                </div>
+                <div className="text-xs sm:text-sm text-gray-600">
+                  {language === 'ar' ? 'عربي وإنجليزي' : 'Arabic & English'}
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -356,6 +409,24 @@ export default function Landing() {
           </div>
         </div>
       </footer>
+
+      {/* زر تسجيل ثابت للجوال */}
+      <div className="fixed bottom-4 left-4 right-4 z-50 sm:hidden">
+        <div className="flex gap-2">
+          <Link href="/login" className="flex-1">
+            <Button variant="outline" className="w-full h-12 bg-white/90 backdrop-blur-sm border-2 border-blue-200 text-blue-700 hover:bg-blue-50">
+              <Shield className="h-4 w-4 mr-2" />
+              {language === 'ar' ? 'تسجيل الدخول' : 'Sign In'}
+            </Button>
+          </Link>
+          <Link href="/register" className="flex-1">
+            <Button className="w-full h-12 bg-green-600 hover:bg-green-700 shadow-lg">
+              <Users className="h-4 w-4 mr-2" />
+              {language === 'ar' ? 'إنشاء حساب' : 'Sign Up'}
+            </Button>
+          </Link>
+        </div>
+      </div>
     </div>
   );
 }

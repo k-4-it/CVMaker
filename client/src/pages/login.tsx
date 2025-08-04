@@ -77,9 +77,14 @@ export default function Login() {
               </div>
             </div>
             
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2 sm:gap-4">
               <LanguageSwitcher />
-              <Link href="/">
+              <Link href="/register" className="sm:hidden">
+                <Button size="sm" className="bg-green-600 hover:bg-green-700 text-xs px-2">
+                  {language === 'ar' ? 'تسجيل' : 'Sign Up'}
+                </Button>
+              </Link>
+              <Link href="/" className="hidden sm:block">
                 <Button variant="outline">
                   <ArrowLeft className={`h-4 w-4 ${direction === 'rtl' ? 'ml-2' : 'mr-2'}`} />
                   {language === 'ar' ? 'العودة للرئيسية' : 'Back to Home'}
