@@ -5,7 +5,6 @@ import { Check } from 'lucide-react';
 import ColorThemeSelector from './color-theme-selector';
 import { useLanguage } from '@/contexts/language-context';
 import { useTranslation } from '@/lib/i18n';
-import BubbleTemplateSystem from './bubble-template-system';
 
 interface TemplateGalleryProps {
   cvData: any;
@@ -142,7 +141,6 @@ export default function TemplateGallery({ cvData }: TemplateGalleryProps) {
   const { cvState, setSelectedTemplate, updateCVData } = cvData;
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedColorTheme, setSelectedColorTheme] = useState('blue');
-  const [showBubbleSystem, setShowBubbleSystem] = useState(true);
   const { language } = useLanguage();
   const { t } = useTranslation(language);
 
@@ -170,63 +168,12 @@ export default function TemplateGallery({ cvData }: TemplateGalleryProps) {
             cvState.selectedTemplate.includes('elegant'));
   };
 
-  const handleBubbleTemplateSelect = (template: any) => {
-    setSelectedTemplate(template.id);
-    updateCVData({ 
-      colorTheme: selectedColorTheme,
-      premium: template.premium,
-      requiresPurchase: template.requiresPurchase,
-      price: template.price
-    });
-  };
-
-  // Show Bubble Template System (الافتراضي والوحيد)
-  if (showBubbleSystem) {
-    return (
-      <div className="p-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="mb-6 flex items-center justify-between flex-wrap gap-4">
-            <div>
-              <h3 className="text-2xl font-bold text-gray-800 mb-2">
-                {language === 'ar' ? 'اختيار القالب' : 'Template Selection'}
-              </h3>
-              <p className="text-gray-600">
-                {language === 'ar' ? 'جميع القوالب المتاحة في عرض موحد' : 'All available templates in unified display'}
-              </p>
-            </div>
-            <Button
-              variant="outline"
-              onClick={() => setShowBubbleSystem(false)}
-              className="flex items-center gap-2"
-            >
-              <Check className="h-4 w-4" />
-              {language === 'ar' ? 'العرض التقليدي' : 'Classic View'}
-            </Button>
-          </div>
-          <BubbleTemplateSystem 
-            cvData={cvState} 
-            onSelectTemplate={handleBubbleTemplateSelect}
-          />
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="p-6">
       <div className="max-w-6xl mx-auto">
-        <div className="mb-6 flex items-center justify-between flex-wrap gap-4">
-          <div>
-            <h3 className="text-2xl font-bold text-gray-800 mb-2">{t('chooseTemplate')}</h3>
-            <p className="text-gray-600">{t('templateDescription')}</p>
-          </div>
-          <Button
-            onClick={() => setShowBubbleSystem(true)}
-            className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white flex items-center gap-2"
-          >
-            <Check className="h-4 w-4" />
-            {language === 'ar' ? 'عرض جميع القوالب' : 'Show All Templates'}
-          </Button>
+        <div className="mb-6">
+          <h3 className="text-2xl font-bold text-gray-800 mb-2">{t('chooseTemplate')}</h3>
+          <p className="text-gray-600">{t('templateDescription')}</p>
         </div>
 
         {/* Template Categories */}

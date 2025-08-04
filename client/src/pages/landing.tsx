@@ -17,7 +17,7 @@ import { Link } from "wouter";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { useLanguage } from "@/contexts/language-context";
 import { useTranslation } from "@/lib/i18n";
-
+import PricingSection from "@/components/pricing/pricing-section";
 
 export default function Landing() {
   const { language, direction } = useLanguage();
@@ -112,10 +112,10 @@ export default function Landing() {
               
               <div className="bg-white/60 backdrop-blur-sm rounded-lg p-3 sm:p-4 border border-gray-200">
                 <div className="text-blue-600 text-base sm:text-lg font-bold">
-                  {language === 'ar' ? '30 قالب' : '30 Templates'}
+                  {language === 'ar' ? '6 قوالب' : '6 Templates'}
                 </div>
                 <div className="text-xs sm:text-sm text-gray-600">
-                  {language === 'ar' ? 'احترافية ومتخصصة' : 'Professional & specialized'}
+                  {language === 'ar' ? 'احترافية ومتنوعة' : 'Professional & diverse'}
                 </div>
               </div>
               
@@ -220,95 +220,48 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Free Platform Section */}
-      <section className="py-20 bg-gradient-to-br from-green-50 to-blue-100">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="mb-8">
-            <h2 className="text-4xl font-extrabold text-gray-900 mb-4">
-              {language === 'ar' ? '🎉 منصة مجانية تماماً' : '🎉 Completely Free Platform'}
+      {/* Pricing Section */}
+      <PricingSection />
+
+      {/* Templates Preview */}
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+              {language === 'ar' ? 'قوالب احترافية متنوعة' : 'Diverse Professional Templates'}
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
               {language === 'ar' 
-                ? 'قالب واحد احترافي مع دعم كامل للعربية والإنجليزية - مجاني تماماً بلا حدود أو قيود'
-                : 'One professional template with full Arabic and English support - completely free with no limits or restrictions'
+                ? 'اختر من بين مجموعة واسعة من القوالب المصممة لتناسب مختلف التخصصات والمستويات المهنية'
+                : 'Choose from a wide range of templates designed to suit different specializations and professional levels'
               }
             </p>
           </div>
 
-          {/* Single Free Plan */}
-          <div className="max-w-md mx-auto">
-            <div className="bg-white rounded-2xl shadow-xl p-8 border-4 border-green-400">
-              <div className="text-center">
-                <div className="bg-green-100 p-4 rounded-full w-20 h-20 mx-auto mb-6 flex items-center justify-center">
-                  <FileText className="h-10 w-10 text-green-600" />
-                </div>
-                <h3 className="text-3xl font-bold text-gray-900 mb-4">
-                  {language === 'ar' ? 'مجاني تماماً' : 'Completely Free'}
-                </h3>
-                <div className="text-5xl font-bold text-green-600 mb-6">
-                  {language === 'ar' ? '0 ر.ع' : '0 OMR'}
-                </div>
-              </div>
-              
-              <ul className="space-y-4 mb-8">
-                <li className="flex items-center">
-                  <Star className="h-6 w-6 text-green-500 mr-3" />
-                  <span className="text-gray-700 text-lg">
-                    {language === 'ar' ? 'قالب احترافي واحد' : 'One professional template'}
-                  </span>
-                </li>
-                <li className="flex items-center">
-                  <Star className="h-6 w-6 text-green-500 mr-3" />
-                  <span className="text-gray-700 text-lg">
-                    {language === 'ar' ? 'دعم كامل للعربية والإنجليزية' : 'Full Arabic & English support'}
-                  </span>
-                </li>
-                <li className="flex items-center">
-                  <Star className="h-6 w-6 text-green-500 mr-3" />
-                  <span className="text-gray-700 text-lg">
-                    {language === 'ar' ? 'تصدير عالي الجودة' : 'High quality export'}
-                  </span>
-                </li>
-                <li className="flex items-center">
-                  <Star className="h-6 w-6 text-green-500 mr-3" />
-                  <span className="text-gray-700 text-lg">
-                    {language === 'ar' ? 'بلا حدود أو قيود' : 'No limits or restrictions'}
-                  </span>
-                </li>
-                <li className="flex items-center">
-                  <Star className="h-6 w-6 text-green-500 mr-3" />
-                  <span className="text-gray-700 text-lg">
-                    {language === 'ar' ? 'سهل الاستخدام' : 'Easy to use'}
-                  </span>
-                </li>
-              </ul>
-              
-              <Link href="/cv-builder">
-                <Button className="w-full bg-green-600 hover:bg-green-700 text-white text-lg py-3">
-                  {language === 'ar' ? 'ابدأ الآن مجاناً' : 'Start Now For Free'}
-                </Button>
-              </Link>
-            </div>
-          </div>
-
-          {/* Developer Info */}
-          <div className="mt-12 p-6 bg-white rounded-xl shadow-md">
-            <h3 className="text-xl font-bold text-gray-800 mb-2">
-              {language === 'ar' ? 'معلومات المطور' : 'Developer Information'}
-            </h3>
-            <div className="text-gray-600 space-y-1">
-              <p><strong>{language === 'ar' ? 'المطور:' : 'Developer:'}</strong> Khalid Al-Bahri</p>
-              <p><strong>{language === 'ar' ? 'الموقع:' : 'Location:'}</strong> OMAN - Muscat</p>
-              <p><strong>{language === 'ar' ? 'الدعم الفني:' : 'Technical Support:'}</strong> 93320777 - 77277708</p>
-              <p className="text-sm text-gray-500 mt-4">
-                © 2025 {language === 'ar' ? 'منشئ السير الذاتية. جميع الحقوق محفوظة' : 'CV Builder. All rights reserved'}
-              </p>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[
+              { name: language === 'ar' ? "كلاسيكي" : "Classic", desc: language === 'ar' ? "تصميم تقليدي وأنيق" : "Traditional and elegant design", color: "blue" },
+              { name: language === 'ar' ? "عصري" : "Modern", desc: language === 'ar' ? "أسلوب حديث ومبتكر" : "Modern and innovative style", color: "green" },
+              { name: language === 'ar' ? "إبداعي" : "Creative", desc: language === 'ar' ? "تصميم فني مميز" : "Distinctive artistic design", color: "purple" },
+              { name: language === 'ar' ? "مهني" : "Professional", desc: language === 'ar' ? "طابع رسمي وجاد" : "Formal and serious character", color: "indigo" },
+              { name: language === 'ar' ? "بسيط" : "Minimal", desc: language === 'ar' ? "تصميم واضح ومباشر" : "Clear and direct design", color: "gray" },
+              { name: language === 'ar' ? "أنيق" : "Elegant", desc: language === 'ar' ? "لمسة راقية وفاخرة" : "Sophisticated and luxurious touch", color: "pink" }
+            ].map((template, index) => (
+              <Card key={index} className="border-0 shadow-lg hover:shadow-xl transition-all hover:scale-105">
+                <CardHeader>
+                  <div className={`h-32 bg-gradient-to-br from-${template.color}-100 to-${template.color}-200 rounded-lg mb-4 flex items-center justify-center`}>
+                    <FileText className={`h-12 w-12 text-${template.color}-600`} />
+                  </div>
+                  <CardTitle className="text-center">{template.name}</CardTitle>
+                  <CardDescription className="text-center">
+                    {template.desc}
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+            ))}
           </div>
         </div>
       </section>
-
-
 
       {/* CTA Section */}
       <section className="py-20 bg-gradient-to-r from-blue-600 to-indigo-600 text-white">

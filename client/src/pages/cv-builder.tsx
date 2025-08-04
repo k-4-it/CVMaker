@@ -1,5 +1,5 @@
 import { useCVData } from '@/hooks/use-cv-data';
-
+import Sidebar from '@/components/cv-builder/sidebar';
 import TemplateGallery from '@/components/cv-builder/template-gallery';
 import PersonalInfoForm from '@/components/cv-builder/forms/personal-info-form';
 import ExperienceForm from '@/components/cv-builder/forms/experience-form';
@@ -9,7 +9,7 @@ import LanguagesForm from '@/components/cv-builder/forms/languages-form';
 import CVPreview from '@/components/cv-builder/cv-preview';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
-import { Sparkles } from 'lucide-react';
+import { Menu, Sparkles } from 'lucide-react';
 import { useState } from 'react';
 import AIOptimizerPanel from '@/components/ai-optimizer/ai-optimizer-panel';
 
@@ -26,7 +26,7 @@ const sectionTitles = {
 
 export default function CVBuilder() {
   const cvData = useCVData();
-
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [colorTheme, setColorTheme] = useState('blue');
   const [showAIOptimizer, setShowAIOptimizer] = useState(false);
 
@@ -64,7 +64,17 @@ export default function CVBuilder() {
   return (
     <div className="flex min-h-screen bg-secondary font-arabic">
       {/* Sidebar */}
-      {/* Sidebar removed - using bubble template system only */}
+      <div className={`${sidebarOpen ? 'block' : 'hidden'} lg:block fixed lg:relative z-20 w-80`}>
+        <Sidebar cvData={cvData} onClose={() => setSidebarOpen(false)} />
+      </div>
+
+      {/* Overlay for mobile */}
+      {sidebarOpen && (
+        <div 
+          className="fixed inset-0 bg-black bg-opacity-50 z-10 lg:hidden"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col">
@@ -72,7 +82,14 @@ export default function CVBuilder() {
         <div className="bg-white shadow-sm p-4 border-b border-gray-200">
           <div className="flex justify-between items-center">
             <div className="flex items-center gap-4">
-              {/* Mobile menu removed - using unified template system */}
+              <Button
+                variant="ghost" 
+                size="sm"
+                className="lg:hidden"
+                onClick={() => setSidebarOpen(true)}
+              >
+                <Menu className="h-5 w-5" />
+              </Button>
               <h2 className="text-lg font-semibold text-gray-800">
                 {showAIOptimizer ? sectionTitles.aiOptimizer : sectionTitles[cvData.cvState.currentSection]}
               </h2>
