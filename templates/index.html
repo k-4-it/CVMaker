@@ -1,236 +1,95 @@
 {% extends "base.html" %}
 
-{% block title %}منشئ السير الذاتية - إنشاء سيرة ذاتية احترافية في دقائق{% endblock %}
+{% block title %}Welcome to CV Builder{% endblock %}
 
 {% block content %}
-<!-- Hero Section -->
-<section class="py-5 mb-5">
-    <div class="container">
-        <div class="row align-items-center">
-            <div class="col-lg-6">
-                <div class="text-white">
-                    <h1 class="display-4 fw-bold mb-4">
-                        إنشاء سيرة ذاتية احترافية
-                        <span class="text-warning">في دقائق</span>
-                    </h1>
-                    <p class="lead mb-4">
-                        منصة ذكية وحديثة لإنشاء السير الذاتية باللغة العربية والإنجليزية مع قوالب متنوعة وميزات احترافية تساعدك في الحصول على الوظيفة المناسبة.
-                    </p>
-                    <div class="d-flex gap-3 flex-wrap">
-                        {% if current_user.is_authenticated %}
-                            <a href="{{ url_for('cv_builder') }}" class="btn btn-primary btn-lg">
-                                <i class="fas fa-plus me-2"></i>إنشاء سيرة ذاتية جديدة
-                            </a>
-                            <a href="{{ url_for('dashboard') }}" class="btn btn-outline-light btn-lg">
-                                <i class="fas fa-tachometer-alt me-2"></i>لوحة التحكم
-                            </a>
-                        {% else %}
-                            <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg">
-                                <i class="fas fa-user-plus me-2"></i>إنشاء حساب مجاني
-                            </a>
-                            <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg">
-                                <i class="fas fa-sign-in-alt me-2"></i>تسجيل الدخول
-                            </a>
-                        {% endif %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 text-center">
+            <!-- Hero Section -->
+            <div class="hero-section py-5">
+                <h1 class="display-3 fw-bold text-primary mb-4">
+                    <i class="fas fa-file-alt me-3"></i>
+                    Welcome to CV Builder
+                </h1>
+                <p class="lead text-muted mb-4">
+                    Create professional resumes with our easy-to-use CV builder platform. 
+                    Choose from beautiful templates and build your perfect CV in minutes.
+                </p>
+                
+                {% if not current_user.is_authenticated %}
+                <div class="d-flex justify-content-center gap-3 mb-5">
+                    <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-sign-in-alt me-2"></i>Get Started
+                    </a>
+                    <a href="#features" class="btn btn-outline-primary btn-lg">
+                        <i class="fas fa-info-circle me-2"></i>Learn More
+                    </a>
+                </div>
+                {% else %}
+                <div class="d-flex justify-content-center gap-3 mb-5">
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-tachometer-alt me-2"></i>Go to Dashboard
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+            
+            <!-- Features Section -->
+            <div id="features" class="row py-5">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="fas fa-palette fa-3x text-primary mb-3"></i>
+                            <h4 class="card-title">Beautiful Templates</h4>
+                            <p class="card-text">Choose from a variety of professionally designed templates that make your CV stand out.</p>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="col-lg-6">
-                <div class="text-center">
-                    <img src="https://via.placeholder.com/500x400/667eea/ffffff?text=CV+Builder" 
-                         alt="منشئ السير الذاتية" class="img-fluid rounded shadow-lg">
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Statistics Section -->
-<section class="py-5 bg-white">
-    <div class="container">
-        <div class="row text-center">
-            <div class="col-md-3 mb-4">
-                <div class="stats-card">
-                    <div class="stats-number">500+</div>
-                    <h5>سيرة ذاتية تم إنشاؤها</h5>
-                </div>
-            </div>
-            <div class="col-md-3 mb-4">
-                <div class="stats-card">
-                    <div class="stats-number">12</div>
-                    <h5>قالب احترافي</h5>
-                </div>
-            </div>
-            <div class="col-md-3 mb-4">
-                <div class="stats-card">
-                    <div class="stats-number">2</div>
-                    <h5>لغة مدعومة</h5>
-                </div>
-            </div>
-            <div class="col-md-3 mb-4">
-                <div class="stats-card">
-                    <div class="stats-number">24/7</div>
-                    <h5>دعم فني</h5>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Features Section -->
-<section class="py-5">
-    <div class="container">
-        <div class="text-center mb-5">
-            <h2 class="text-white fw-bold">لماذا تختار منصتنا؟</h2>
-            <p class="text-white-50">ميزات متقدمة لإنشاء سيرة ذاتية مميزة</p>
-        </div>
-        
-        <div class="row">
-            <div class="col-md-4 mb-4">
-                <div class="card h-100">
-                    <div class="card-body text-center">
-                        <div class="mb-3">
-                            <i class="fas fa-palette fa-3x text-primary"></i>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="fas fa-download fa-3x text-success mb-3"></i>
+                            <h4 class="card-title">PDF Export</h4>
+                            <p class="card-text">Export your CV as a high-quality PDF document ready for printing or digital sharing.</p>
                         </div>
-                        <h5>قوالب متنوعة</h5>
-                        <p>أكثر من 12 قالب احترافي مصمم خصيصاً للسوق العربي والعالمي</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="fas fa-mobile-alt fa-3x text-info mb-3"></i>
+                            <h4 class="card-title">Mobile Friendly</h4>
+                            <p class="card-text">Create and edit your CV on any device with our responsive design that works everywhere.</p>
+                        </div>
                     </div>
                 </div>
             </div>
             
-            <div class="col-md-4 mb-4">
-                <div class="card h-100">
-                    <div class="card-body text-center">
-                        <div class="mb-3">
-                            <i class="fas fa-language fa-3x text-primary"></i>
-                        </div>
-                        <h5>دعم ثنائي اللغة</h5>
-                        <p>إنشاء السير الذاتية باللغة العربية والإنجليزية مع دعم كامل لاتجاه النص</p>
+            <!-- Stats Section -->
+            <div class="row py-4">
+                <div class="col-md-4">
+                    <div class="stat-item text-center">
+                        <h2 class="display-4 fw-bold text-primary">1000+</h2>
+                        <p class="text-muted">CVs Created</p>
                     </div>
                 </div>
-            </div>
-            
-            <div class="col-md-4 mb-4">
-                <div class="card h-100">
-                    <div class="card-body text-center">
-                        <div class="mb-3">
-                            <i class="fas fa-robot fa-3x text-primary"></i>
-                        </div>
-                        <h5>ذكاء اصطناعي</h5>
-                        <p>تحسين المحتوى وتحليل المطابقة مع الوظائف باستخدام الذكاء الاصطناعي</p>
+                <div class="col-md-4">
+                    <div class="stat-item text-center">
+                        <h2 class="display-4 fw-bold text-success">15+</h2>
+                        <p class="text-muted">Templates Available</p>
                     </div>
                 </div>
-            </div>
-            
-            <div class="col-md-4 mb-4">
-                <div class="card h-100">
-                    <div class="card-body text-center">
-                        <div class="mb-3">
-                            <i class="fas fa-cloud fa-3x text-primary"></i>
-                        </div>
-                        <h5>حفظ سحابي</h5>
-                        <p>احفظ سيرتك الذاتية في السحابة وعدل عليها في أي وقت من أي جهاز</p>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="col-md-4 mb-4">
-                <div class="card h-100">
-                    <div class="card-body text-center">
-                        <div class="mb-3">
-                            <i class="fas fa-file-pdf fa-3x text-primary"></i>
-                        </div>
-                        <h5>تصدير متقدم</h5>
-                        <p>تصدير السيرة الذاتية بصيغة PDF عالية الجودة أو HTML للمشاركة الرقمية</p>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="col-md-4 mb-4">
-                <div class="card h-100">
-                    <div class="card-body text-center">
-                        <div class="mb-3">
-                            <i class="fas fa-headset fa-3x text-primary"></i>
-                        </div>
-                        <h5>دعم فني 24/7</h5>
-                        <p>فريق دعم متخصص متاح على مدار الساعة لمساعدتك في إنشاء سيرتك الذاتية</p>
+                <div class="col-md-4">
+                    <div class="stat-item text-center">
+                        <h2 class="display-4 fw-bold text-info">500+</h2>
+                        <p class="text-muted">Happy Users</p>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</section>
-
-<!-- Popular Templates Preview -->
-<section class="py-5 bg-white">
-    <div class="container">
-        <div class="text-center mb-5">
-            <h2 class="fw-bold">القوالب الأكثر شعبية</h2>
-            <p class="text-muted">اختر من بين قوالبنا المميزة والمصممة بعناية</p>
-        </div>
-        
-        <div class="row">
-            {% for template in templates[:3] %}
-            <div class="col-md-4 mb-4">
-                <div class="card template-card position-relative">
-                    {% if template.is_premium %}
-                        <div class="premium-badge">Premium</div>
-                    {% endif %}
-                    <img src="https://via.placeholder.com/300x400/667eea/ffffff?text={{ template.display_name_ar }}" 
-                         class="card-img-top" alt="{{ template.display_name_ar }}">
-                    <div class="card-body text-center">
-                        <h5 class="card-title">{{ template.display_name_ar }}</h5>
-                        <p class="card-text text-muted">{{ template.display_name_en }}</p>
-                        {% if template.is_premium %}
-                            <span class="badge bg-warning mb-2">{{ template.price }} ريال عماني</span>
-                        {% else %}
-                            <span class="badge bg-success mb-2">مجاني</span>
-                        {% endif %}
-                        <div class="d-flex justify-content-center align-items-center">
-                            <div class="text-warning me-2">
-                                {% for i in range(5) %}
-                                    <i class="fas fa-star"></i>
-                                {% endfor %}
-                            </div>
-                            <small class="text-muted">({{ template.usage_count }} استخدام)</small>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            {% endfor %}
-        </div>
-        
-        <div class="text-center">
-            <a href="{{ url_for('templates') }}" class="btn btn-outline-primary btn-lg">
-                <i class="fas fa-eye me-2"></i>عرض جميع القوالب
-            </a>
-        </div>
-    </div>
-</section>
-
-<!-- CTA Section -->
-<section class="py-5">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-8 mx-auto text-center">
-                <div class="card bg-primary text-white">
-                    <div class="card-body p-5">
-                        <h2 class="fw-bold mb-4">ابدأ في إنشاء سيرتك الذاتية الآن</h2>
-                        <p class="lead mb-4">
-                            انضم إلى آلاف المستخدمين الذين حصلوا على وظائف أحلامهم بفضل سيرهم الذاتية المميزة
-                        </p>
-                        {% if not current_user.is_authenticated %}
-                            <a href="{{ url_for('register') }}" class="btn btn-light btn-lg me-3">
-                                <i class="fas fa-user-plus me-2"></i>إنشاء حساب مجاني
-                            </a>
-                        {% endif %}
-                        <a href="{{ url_for('cv_builder') }}" class="btn btn-warning btn-lg">
-                            <i class="fas fa-rocket me-2"></i>ابدأ الآن
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+</div>
 {% endblock %}
