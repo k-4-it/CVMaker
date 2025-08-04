@@ -1,31 +1,28 @@
+import React, { useState } from 'react';
+import { useLanguage } from '@/contexts/language-context';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { 
   FileText, 
-  Crown, 
   Star,
   CheckCircle,
-  Lock,
   Sparkles,
   ArrowRight
 } from 'lucide-react';
-import { useLanguage } from '@/contexts/language-context';
-import { useState } from 'react';
 
+// نوع القالب الواحد المجاني
 interface Template {
   id: string;
   name: string;
   nameEn: string;
   description: string;
   descriptionEn: string;
-  category: 'free' | 'premium';
+  category: 'free';
   style: string;
   features: string[];
   featuresEn: string[];
-  price?: string;
-  priceEn?: string;
-  popularity?: string;
+  popularity: string;
   gradientFrom: string;
   gradientTo: string;
 }
@@ -65,26 +62,14 @@ const BubbleTemplateSystem = ({ cvData, onSelectTemplate }: any) => {
   };
 
   const handleTemplateSelect = (template: Template) => {
-    if (template.category === 'free') {
-      // توجيه مباشر للإنشاء للقوالب المجانية
-      onSelectTemplate({
-        id: template.id,
-        name: template.name,
-        category: template.category,
-        premium: false,
-        directCreate: true
-      });
-    } else {
-      // توجيه للإنشاء مع علامة أنه مدفوع (سيتم السؤال عن الشراء قبل التحميل/الحفظ)
-      onSelectTemplate({
-        id: template.id,
-        name: template.name,
-        category: template.category,
-        premium: true,
-        price: template.price,
-        requiresPurchase: true
-      });
-    }
+    // قالب واحد مجاني فقط
+    onSelectTemplate({
+      id: template.id,
+      name: template.name,
+      category: 'free',
+      premium: false,
+      directCreate: true
+    });
   };
 
   return (
@@ -92,78 +77,51 @@ const BubbleTemplateSystem = ({ cvData, onSelectTemplate }: any) => {
       {/* Header */}
       <div className="text-center mb-8">
         <h2 className="text-3xl font-bold text-gray-900 mb-4">
-          {language === 'ar' ? 'جميع القوالب المتاحة' : 'All Available Templates'}
+          {language === 'ar' ? 'منشئ السيرة الذاتية المجاني' : 'Free Resume Builder'}
         </h2>
         <p className="text-gray-600 max-w-3xl mx-auto text-lg">
           {language === 'ar' 
-            ? '30 قالب احترافي في عرض موحد - القوالب المجانية تأخذك مباشرة للإنشاء، والمدفوعة تتطلب الشراء قبل التحميل'
-            : '30 professional templates in unified display - Free templates take you directly to creation, premium ones require purchase before download'
+            ? 'قالب احترافي واحد مجاني تماماً مع دعم كامل للعربية والإنجليزية'
+            : 'One completely free professional template with full Arabic and English support'
           }
         </p>
         
-        {/* Stats */}
-        <div className="flex justify-center gap-6 mt-6">
-          <div className="bg-green-100 px-4 py-2 rounded-full">
-            <span className="text-green-800 font-semibold">
-              {language === 'ar' ? '6 قوالب مجانية' : '6 Free Templates'}
-            </span>
-          </div>
-          <div className="bg-yellow-100 px-4 py-2 rounded-full">
-            <span className="text-yellow-800 font-semibold">
-              {language === 'ar' ? '24 قالب مدفوع' : '24 Premium Templates'}
+        {/* Free Badge */}
+        <div className="flex justify-center mt-6">
+          <div className="bg-green-100 px-6 py-3 rounded-full border-2 border-green-300">
+            <span className="text-green-800 font-bold text-lg">
+              {language === 'ar' ? '🎉 مجاني تماماً - بلا حدود' : '🎉 Completely Free - No Limits'}
             </span>
           </div>
         </div>
       </div>
 
-      {/* Templates Grid - Bubble Style */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {allTemplates.map((template) => (
-          <Card 
-            key={template.id} 
-            className={`relative transition-all duration-300 hover:scale-105 hover:shadow-2xl cursor-pointer border-2 overflow-hidden group ${
-              template.category === 'free' 
-                ? 'border-green-200 hover:border-green-400' 
-                : 'border-yellow-200 hover:border-yellow-400'
-            }`}
-          >
-            {/* Badge */}
-            <Badge className={`absolute -top-2 -right-2 z-10 ${
-              template.category === 'free' 
-                ? 'bg-green-500 text-white' 
-                : 'bg-yellow-500 text-black'
-            }`}>
-              {template.category === 'free' ? (
-                <>
-                  <CheckCircle className="h-3 w-3 mr-1" />
-                  {language === 'ar' ? 'مجاني' : 'Free'}
-                </>
-              ) : (
-                <>
-                  <Crown className="h-3 w-3 mr-1" />
-                  {language === 'ar' ? template.price : template.priceEn}
-                </>
-              )}
+      {/* Single Template Display */}
+      <div className="flex justify-center">
+        {(() => {
+          const template = singleTemplate;
+          return (
+            <Card 
+              key={template.id} 
+              className="relative transition-all duration-300 hover:scale-105 hover:shadow-2xl cursor-pointer border-2 overflow-hidden group border-green-200 hover:border-green-400 max-w-md w-full"
+            >
+            {/* Free Badge */}
+            <Badge className="absolute -top-2 -right-2 z-10 bg-green-500 text-white">
+              <CheckCircle className="h-3 w-3 mr-1" />
+              {language === 'ar' ? 'مجاني' : 'Free'}
             </Badge>
 
             {/* Popularity Badge */}
-            {template.popularity && (
-              <Badge className="absolute top-2 left-2 bg-blue-500 text-white text-xs z-10">
-                <Star className="h-3 w-3 mr-1" />
-                {template.popularity}
-              </Badge>
-            )}
+            <Badge className="absolute top-2 left-2 bg-blue-500 text-white text-xs z-10">
+              <Star className="h-3 w-3 mr-1" />
+              {template.popularity}
+            </Badge>
 
             <CardHeader className="pb-3" onClick={() => handleTemplateSelect(template)}>
               {/* Template Preview Bubble */}
               <div className={`h-48 bg-gradient-to-br from-${template.gradientFrom} to-${template.gradientTo} rounded-2xl mb-4 flex items-center justify-center relative overflow-hidden shadow-lg`}>
                 <div className="absolute inset-0 bg-white/10 backdrop-blur-sm"></div>
                 <FileText className="h-20 w-20 text-white z-10 drop-shadow-lg" />
-                
-                {/* Lock Icon for Premium */}
-                {template.category === 'premium' && (
-                  <Lock className="absolute top-3 right-3 h-5 w-5 text-white/80 z-10" />
-                )}
 
                 {/* Floating Elements */}
                 <div className="absolute top-4 left-4 w-3 h-3 bg-white/30 rounded-full animate-pulse"></div>
@@ -171,9 +129,7 @@ const BubbleTemplateSystem = ({ cvData, onSelectTemplate }: any) => {
                 <div className="absolute top-1/2 left-2 w-1 h-1 bg-white/50 rounded-full"></div>
               </div>
 
-              <CardTitle className={`text-lg font-bold text-center ${
-                template.category === 'free' ? 'text-green-900' : 'text-yellow-900'
-              }`}>
+              <CardTitle className="text-lg font-bold text-center text-green-900">
                 {language === 'ar' ? template.name : template.nameEn}
               </CardTitle>
               
@@ -185,21 +141,15 @@ const BubbleTemplateSystem = ({ cvData, onSelectTemplate }: any) => {
             <CardContent className="pt-0">
               <div className="space-y-3">
                 {/* Style Badge */}
-                <Badge variant="outline" className={`w-full justify-center ${
-                  template.category === 'free' 
-                    ? 'border-green-300 text-green-700' 
-                    : 'border-yellow-300 text-yellow-700'
-                }`}>
+                <Badge variant="outline" className="w-full justify-center border-green-300 text-green-700">
                   {template.style}
                 </Badge>
 
                 {/* Features */}
                 <div className="space-y-1">
-                  {(language === 'ar' ? template.features : template.featuresEn).slice(0, 2).map((feature, index) => (
+                  {(language === 'ar' ? template.features : template.featuresEn).slice(0, 3).map((feature: string, index: number) => (
                     <div key={index} className="flex items-center gap-2 text-xs text-gray-600">
-                      <Star className={`h-3 w-3 ${
-                        template.category === 'free' ? 'text-green-500' : 'text-yellow-500'
-                      }`} />
+                      <Star className="h-3 w-3 text-green-500" />
                       {feature}
                     </div>
                   ))}
@@ -208,63 +158,38 @@ const BubbleTemplateSystem = ({ cvData, onSelectTemplate }: any) => {
                 {/* Action Button */}
                 <Button 
                   onClick={() => handleTemplateSelect(template)}
-                  className={`w-full transition-all duration-300 ${
-                    template.category === 'free'
-                      ? 'bg-green-600 hover:bg-green-700 text-white'
-                      : 'bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 text-white'
-                  }`}
+                  className="w-full transition-all duration-300 bg-green-600 hover:bg-green-700 text-white"
                 >
-                  {template.category === 'free' ? (
-                    <>
-                      <CheckCircle className="h-4 w-4 mr-2" />
-                      {language === 'ar' ? 'إنشاء مجاناً' : 'Create Free'}
-                      <ArrowRight className="h-4 w-4 ml-2" />
-                    </>
-                  ) : (
-                    <>
-                      <Crown className="h-4 w-4 mr-2" />
-                      {language === 'ar' ? 'إنشاء واشتري' : 'Create & Buy'}
-                      <ArrowRight className="h-4 w-4 ml-2" />
-                    </>
-                  )}
+                  <CheckCircle className="h-4 w-4 mr-2" />
+                  {language === 'ar' ? 'إنشاء مجاناً' : 'Create Free'}
+                  <ArrowRight className="h-4 w-4 ml-2" />
                 </Button>
               </div>
             </CardContent>
-          </Card>
-        ))}
+            </Card>
+          );
+        })()}
       </div>
 
       {/* Bottom Notice */}
-      <div className="bg-gradient-to-r from-blue-50 to-purple-50 border border-blue-200 rounded-xl p-6 text-center mt-12">
+      <div className="bg-gradient-to-r from-green-50 to-blue-50 border border-green-200 rounded-xl p-6 text-center mt-12">
         <div className="flex items-center justify-center gap-4 mb-4">
           <CheckCircle className="h-8 w-8 text-green-600" />
-          <Crown className="h-8 w-8 text-yellow-600" />
+          <Sparkles className="h-8 w-8 text-blue-600" />
         </div>
         <h3 className="text-xl font-bold text-gray-900 mb-2">
-          {language === 'ar' ? 'كيف يعمل النظام؟' : 'How Does the System Work?'}
+          {language === 'ar' ? 'منصة مجانية تماماً' : 'Completely Free Platform'}
         </h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+        <div className="max-w-2xl mx-auto">
           <div className="bg-green-50 p-4 rounded-lg">
             <CheckCircle className="h-6 w-6 text-green-600 mx-auto mb-2" />
             <h4 className="font-semibold text-green-900 mb-2">
-              {language === 'ar' ? 'القوالب المجانية' : 'Free Templates'}
+              {language === 'ar' ? 'قالب واحد احترافي' : 'One Professional Template'}
             </h4>
             <p className="text-green-800 text-sm">
               {language === 'ar' 
-                ? 'اضغط على القالب المجاني واذهب مباشرة لإنشاء سيرتك الذاتية وتحميلها'
-                : 'Click on free template and go directly to create and download your CV'
-              }
-            </p>
-          </div>
-          <div className="bg-yellow-50 p-4 rounded-lg">
-            <Crown className="h-6 w-6 text-yellow-600 mx-auto mb-2" />
-            <h4 className="font-semibold text-yellow-900 mb-2">
-              {language === 'ar' ? 'القوالب المدفوعة' : 'Premium Templates'}
-            </h4>
-            <p className="text-yellow-800 text-sm">
-              {language === 'ar' 
-                ? 'اضغط على القالب المدفوع وأنشئ سيرتك، ثم ادفع قبل التحميل أو الحفظ'
-                : 'Click on premium template and create your CV, then pay before download or save'
+                ? 'قالب واحد احترافي متكامل مع دعم كامل للعربية والإنجليزية - مجاني تماماً بلا حدود'
+                : 'One comprehensive professional template with full Arabic and English support - completely free with no limits'
               }
             </p>
           </div>

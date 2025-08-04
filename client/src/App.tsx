@@ -15,7 +15,7 @@ import Register from "@/pages/register";
 import Login from "@/pages/login";
 import ForgotPassword from "@/pages/forgot-password";
 import ResetPassword from "@/pages/reset-password";
-import Payment from "@/pages/payment";
+
 import Profile from "@/pages/profile";
 import Footer from "@/components/layout/footer";
 import { TopNavigation } from "@/components/top-navigation";
@@ -50,7 +50,6 @@ function Router() {
           <Route path="/profile" component={Profile} />
 
           <Route path="/cv-builder" component={CVBuilder} />
-          <Route path="/payment" component={Payment} />
           <Route component={Home} />
         </>
       ) : (

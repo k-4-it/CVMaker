@@ -17,7 +17,7 @@ import { Link } from "wouter";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { useLanguage } from "@/contexts/language-context";
 import { useTranslation } from "@/lib/i18n";
-import PricingSection from "@/components/pricing/pricing-section";
+
 
 export default function Landing() {
   const { language, direction } = useLanguage();
@@ -220,8 +220,93 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Pricing Section */}
-      <PricingSection />
+      {/* Free Platform Section */}
+      <section className="py-20 bg-gradient-to-br from-green-50 to-blue-100">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="mb-8">
+            <h2 className="text-4xl font-extrabold text-gray-900 mb-4">
+              {language === 'ar' ? '🎉 منصة مجانية تماماً' : '🎉 Completely Free Platform'}
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              {language === 'ar' 
+                ? 'قالب واحد احترافي مع دعم كامل للعربية والإنجليزية - مجاني تماماً بلا حدود أو قيود'
+                : 'One professional template with full Arabic and English support - completely free with no limits or restrictions'
+              }
+            </p>
+          </div>
+
+          {/* Single Free Plan */}
+          <div className="max-w-md mx-auto">
+            <div className="bg-white rounded-2xl shadow-xl p-8 border-4 border-green-400">
+              <div className="text-center">
+                <div className="bg-green-100 p-4 rounded-full w-20 h-20 mx-auto mb-6 flex items-center justify-center">
+                  <FileText className="h-10 w-10 text-green-600" />
+                </div>
+                <h3 className="text-3xl font-bold text-gray-900 mb-4">
+                  {language === 'ar' ? 'مجاني تماماً' : 'Completely Free'}
+                </h3>
+                <div className="text-5xl font-bold text-green-600 mb-6">
+                  {language === 'ar' ? '0 ر.ع' : '0 OMR'}
+                </div>
+              </div>
+              
+              <ul className="space-y-4 mb-8">
+                <li className="flex items-center">
+                  <Star className="h-6 w-6 text-green-500 mr-3" />
+                  <span className="text-gray-700 text-lg">
+                    {language === 'ar' ? 'قالب احترافي واحد' : 'One professional template'}
+                  </span>
+                </li>
+                <li className="flex items-center">
+                  <Star className="h-6 w-6 text-green-500 mr-3" />
+                  <span className="text-gray-700 text-lg">
+                    {language === 'ar' ? 'دعم كامل للعربية والإنجليزية' : 'Full Arabic & English support'}
+                  </span>
+                </li>
+                <li className="flex items-center">
+                  <Star className="h-6 w-6 text-green-500 mr-3" />
+                  <span className="text-gray-700 text-lg">
+                    {language === 'ar' ? 'تصدير عالي الجودة' : 'High quality export'}
+                  </span>
+                </li>
+                <li className="flex items-center">
+                  <Star className="h-6 w-6 text-green-500 mr-3" />
+                  <span className="text-gray-700 text-lg">
+                    {language === 'ar' ? 'بلا حدود أو قيود' : 'No limits or restrictions'}
+                  </span>
+                </li>
+                <li className="flex items-center">
+                  <Star className="h-6 w-6 text-green-500 mr-3" />
+                  <span className="text-gray-700 text-lg">
+                    {language === 'ar' ? 'سهل الاستخدام' : 'Easy to use'}
+                  </span>
+                </li>
+              </ul>
+              
+              <Link href="/cv-builder">
+                <Button className="w-full bg-green-600 hover:bg-green-700 text-white text-lg py-3">
+                  {language === 'ar' ? 'ابدأ الآن مجاناً' : 'Start Now For Free'}
+                </Button>
+              </Link>
+            </div>
+          </div>
+
+          {/* Developer Info */}
+          <div className="mt-12 p-6 bg-white rounded-xl shadow-md">
+            <h3 className="text-xl font-bold text-gray-800 mb-2">
+              {language === 'ar' ? 'معلومات المطور' : 'Developer Information'}
+            </h3>
+            <div className="text-gray-600 space-y-1">
+              <p><strong>{language === 'ar' ? 'المطور:' : 'Developer:'}</strong> Khalid Al-Bahri</p>
+              <p><strong>{language === 'ar' ? 'الموقع:' : 'Location:'}</strong> OMAN - Muscat</p>
+              <p><strong>{language === 'ar' ? 'الدعم الفني:' : 'Technical Support:'}</strong> 93320777 - 77277708</p>
+              <p className="text-sm text-gray-500 mt-4">
+                © 2025 {language === 'ar' ? 'منشئ السير الذاتية. جميع الحقوق محفوظة' : 'CV Builder. All rights reserved'}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
 
 
