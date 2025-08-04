@@ -12,6 +12,7 @@ Professional CV/Resume creation platform built with Flask and Python, designed w
 
 Preferred communication style: Simple, everyday language.
 Navigation preference: No top navigation bar - user requested complete removal of header navigation containing login/register and language buttons.
+Footer preference: No footer - user requested complete removal of footer section.
 
 # System Architecture
 
