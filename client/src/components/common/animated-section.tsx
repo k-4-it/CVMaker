@@ -1,88 +1,47 @@
-import { useEffect, useRef, useState } from 'react';
+import { useIntersectionObserver } from '@/hooks/use-intersection-observer';
 import { cn } from '@/lib/utils';
 
 interface AnimatedSectionProps {
   children: React.ReactNode;
-  className?: string;
-  animation?: 'fadeIn' | 'slideUp' | 'slideLeft' | 'slideRight' | 'scale' | 'bounce';
+  animation?: 'fadeIn' | 'slideUp' | 'slideDown' | 'slideLeft' | 'slideRight' | 'scaleIn' | 'bounceIn';
   delay?: number;
-  duration?: number;
+  className?: string;
 }
 
 export function AnimatedSection({ 
   children, 
-  className, 
-  animation = 'fadeIn',
+  animation = 'fadeIn', 
   delay = 0,
-  duration = 600
+  className 
 }: AnimatedSectionProps) {
-  const [isVisible, setIsVisible] = useState(false);
-  const elementRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => {
-            setIsVisible(true);
-          }, delay);
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    if (elementRef.current) {
-      observer.observe(elementRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, [delay]);
+  const { elementRef, isIntersecting } = useIntersectionObserver({
+    threshold: 0.1,
+    triggerOnce: true
+  });
 
   const getAnimationClass = () => {
-    const baseClasses = 'transition-all ease-out';
-    const durationClass = `duration-[${duration}ms]`;
-    
-    if (!isVisible) {
-      switch (animation) {
-        case 'fadeIn':
-          return `${baseClasses} ${durationClass} opacity-0`;
-        case 'slideUp':
-          return `${baseClasses} ${durationClass} opacity-0 translate-y-8`;
-        case 'slideLeft':
-          return `${baseClasses} ${durationClass} opacity-0 -translate-x-8`;
-        case 'slideRight':
-          return `${baseClasses} ${durationClass} opacity-0 translate-x-8`;
-        case 'scale':
-          return `${baseClasses} ${durationClass} opacity-0 scale-95`;
-        case 'bounce':
-          return `${baseClasses} ${durationClass} opacity-0 scale-95`;
-        default:
-          return `${baseClasses} ${durationClass} opacity-0`;
-      }
-    }
+    const animations = {
+      fadeIn: 'opacity-100',
+      slideUp: 'animate-slide-in-up',
+      slideDown: 'animate-slide-in-down',
+      slideLeft: 'animate-slide-in-left',
+      slideRight: 'animate-slide-in-right',
+      scaleIn: 'animate-scale-in',
+      bounceIn: 'animate-bounce-in'
+    };
 
-    switch (animation) {
-      case 'fadeIn':
-        return `${baseClasses} ${durationClass} opacity-100`;
-      case 'slideUp':
-        return `${baseClasses} ${durationClass} opacity-100 translate-y-0`;
-      case 'slideLeft':
-        return `${baseClasses} ${durationClass} opacity-100 translate-x-0`;
-      case 'slideRight':
-        return `${baseClasses} ${durationClass} opacity-100 translate-x-0`;
-      case 'scale':
-        return `${baseClasses} ${durationClass} opacity-100 scale-100`;
-      case 'bounce':
-        return `${baseClasses} ${durationClass} opacity-100 scale-100 animate-bounce`;
-      default:
-        return `${baseClasses} ${durationClass} opacity-100`;
-    }
+    return isIntersecting ? animations[animation] : 'opacity-0';
   };
 
   return (
-    <div 
+    <div
       ref={elementRef}
-      className={cn(getAnimationClass(), className)}
+      className={cn(
+        'transition-all duration-700',
+        getAnimationClass(),
+        className
+      )}
+      style={{ animationDelay: `${delay}ms` }}
     >
       {children}
     </div>

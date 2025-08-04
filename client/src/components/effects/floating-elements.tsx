@@ -56,7 +56,8 @@ export function FloatingElements() {
           >
             <IconComponent 
               size={element.size}
-              className={`${element.color} opacity-${Math.floor(element.opacity * 100)}`}
+              className={`${element.color}`}
+              style={{ opacity: element.opacity }}
             />
           </div>
         );
