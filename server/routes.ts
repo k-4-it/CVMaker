@@ -11,6 +11,7 @@ import { sendEmail, generatePasswordResetEmail } from "./email";
 import { forgotPasswordSchema, resetPasswordSchema } from "@shared/schema";
 import { nanoid } from "nanoid";
 import bcrypt from "bcrypt";
+import { optimizeResumeSection, generateJobMatchScore, generateKeywords } from "./openai";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Session Configuration
@@ -330,6 +331,106 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error exporting CV as HTML:", error);
       res.status(500).json({ error: "فشل في تصدير السيرة الذاتية" });
+    }
+  });
+
+  // AI Optimization Routes
+  
+  // Optimize resume section
+  app.post("/api/ai/optimize-section", async (req, res) => {
+    try {
+      if (!process.env.OPENAI_API_KEY) {
+        return res.status(503).json({ 
+          error: "خدمة التحسين بالذكاء الاصطناعي غير متاحة حالياً. يرجى المحاولة لاحقاً." 
+        });
+      }
+
+      const { section, content, jobTitle, industry, language } = req.body;
+      
+      if (!section || !content) {
+        return res.status(400).json({ 
+          error: "القسم والمحتوى مطلوبان" 
+        });
+      }
+
+      const suggestions = await optimizeResumeSection({
+        section,
+        content,
+        jobTitle,
+        industry,
+        language: language || 'ar'
+      });
+
+      res.json({ suggestions });
+    } catch (error) {
+      console.error("Error optimizing section:", error);
+      res.status(500).json({ 
+        error: "فشل في تحسين القسم. يرجى التحقق من مفتاح OpenAI API أو المحاولة لاحقاً." 
+      });
+    }
+  });
+
+  // Job match analysis
+  app.post("/api/ai/job-match", async (req, res) => {
+    try {
+      if (!process.env.OPENAI_API_KEY) {
+        return res.status(503).json({ 
+          error: "خدمة التحليل بالذكاء الاصطناعي غير متاحة حالياً. يرجى المحاولة لاحقاً." 
+        });
+      }
+
+      const { cvContent, jobDescription, language } = req.body;
+      
+      if (!cvContent || !jobDescription) {
+        return res.status(400).json({ 
+          error: "محتوى السيرة الذاتية ووصف الوظيفة مطلوبان" 
+        });
+      }
+
+      const analysis = await generateJobMatchScore(
+        cvContent, 
+        jobDescription, 
+        language || 'ar'
+      );
+
+      res.json(analysis);
+    } catch (error) {
+      console.error("Error analyzing job match:", error);
+      res.status(500).json({ 
+        error: "فشل في تحليل التوافق الوظيفي. يرجى التحقق من مفتاح OpenAI API أو المحاولة لاحقاً." 
+      });
+    }
+  });
+
+  // Generate keywords
+  app.post("/api/ai/keywords", async (req, res) => {
+    try {
+      if (!process.env.OPENAI_API_KEY) {
+        return res.status(503).json({ 
+          error: "خدمة توليد الكلمات المفتاحية غير متاحة حالياً. يرجى المحاولة لاحقاً." 
+        });
+      }
+
+      const { jobTitle, industry, language } = req.body;
+      
+      if (!jobTitle || !industry) {
+        return res.status(400).json({ 
+          error: "المسمى الوظيفي والمجال مطلوبان" 
+        });
+      }
+
+      const keywords = await generateKeywords(
+        jobTitle, 
+        industry, 
+        language || 'ar'
+      );
+
+      res.json({ keywords });
+    } catch (error) {
+      console.error("Error generating keywords:", error);
+      res.status(500).json({ 
+        error: "فشل في توليد الكلمات المفتاحية. يرجى التحقق من مفتاح OpenAI API أو المحاولة لاحقاً." 
+      });
     }
   });
 

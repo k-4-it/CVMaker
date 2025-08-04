@@ -9,8 +9,9 @@ import LanguagesForm from '@/components/cv-builder/forms/languages-form';
 import CVPreview from '@/components/cv-builder/cv-preview';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
-import { Menu } from 'lucide-react';
+import { Menu, Sparkles } from 'lucide-react';
 import { useState } from 'react';
+import AIOptimizerPanel from '@/components/ai-optimizer/ai-optimizer-panel';
 
 const sectionTitles = {
   templates: 'اختيار القالب',
@@ -20,14 +21,26 @@ const sectionTitles = {
   skills: 'المهارات والكفاءات',
   languages: 'اللغات',
   preview: 'معاينة السيرة الذاتية',
+  aiOptimizer: 'محسن الذكاء الاصطناعي',
 };
 
 export default function CVBuilder() {
   const cvData = useCVData();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [colorTheme, setColorTheme] = useState('blue');
+  const [showAIOptimizer, setShowAIOptimizer] = useState(false);
 
   const renderCurrentSection = () => {
+    if (showAIOptimizer) {
+      return <AIOptimizerPanel 
+        cvData={cvData} 
+        onUpdateSection={(section, content) => {
+          // Handle section updates from AI optimizer
+          console.log(`Updating ${section} with:`, content);
+        }} 
+      />;
+    }
+
     switch (cvData.cvState.currentSection) {
       case 'templates':
         return <TemplateGallery cvData={cvData} />;
@@ -78,10 +91,19 @@ export default function CVBuilder() {
                 <Menu className="h-5 w-5" />
               </Button>
               <h2 className="text-lg font-semibold text-gray-800">
-                {sectionTitles[cvData.cvState.currentSection]}
+                {showAIOptimizer ? sectionTitles.aiOptimizer : sectionTitles[cvData.cvState.currentSection]}
               </h2>
             </div>
             <div className="flex items-center gap-3">
+              <Button
+                variant={showAIOptimizer ? "default" : "outline"}
+                size="sm"
+                onClick={() => setShowAIOptimizer(!showAIOptimizer)}
+                className="gap-2"
+              >
+                <Sparkles className="h-4 w-4" />
+                {showAIOptimizer ? 'إخفاء الذكاء الاصطناعي' : 'الذكاء الاصطناعي'}
+              </Button>
               <Select value={colorTheme} onValueChange={setColorTheme}>
                 <SelectTrigger className="w-32">
                   <SelectValue />
