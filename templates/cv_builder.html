@@ -1,0 +1,446 @@
+{% extends "base.html" %}
+
+{% block title %}منشئ السير الذاتية - إنشاء سيرة ذاتية احترافية{% endblock %}
+
+{% block extra_css %}
+<style>
+.cv-builder-container {
+    min-height: 80vh;
+}
+
+.form-section {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.cv-preview {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    min-height: 500px;
+    padding: 30px;
+}
+
+.template-selector .template-card {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.template-selector .template-card.active {
+    border-color: var(--primary-color);
+    transform: translateY(-5px);
+}
+
+.color-picker {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.color-option {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.color-option.active {
+    border-color: #333;
+    transform: scale(1.1);
+}
+
+.floating-toolbar {
+    position: fixed;
+    top: 50%;
+    left: 20px;
+    transform: translateY(-50%);
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    padding: 20px;
+    z-index: 1000;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4 cv-builder-container">
+    <div class="row">
+        <!-- Sidebar - Form Sections -->
+        <div class="col-md-4">
+            <!-- Header -->
+            <div class="form-section p-4 mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="fw-bold mb-0">
+                        <i class="fas fa-edit me-2"></i>
+                        {% if cv %}تعديل السيرة الذاتية{% else %}إنشاء سيرة ذاتية جديدة{% endif %}
+                    </h4>
+                    <div class="btn-group" role="group">
+                        <button type="button" class="btn btn-outline-primary btn-sm" id="saveBtn">
+                            <i class="fas fa-save me-1"></i>حفظ
+                        </button>
+                        <button type="button" class="btn btn-outline-success btn-sm" id="previewBtn">
+                            <i class="fas fa-eye me-1"></i>معاينة
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- CV Title -->
+                <div class="mb-3">
+                    <label for="cvTitle" class="form-label">عنوان السيرة الذاتية</label>
+                    <input type="text" class="form-control" id="cvTitle" 
+                           value="{% if cv %}{{ cv.title }}{% else %}سيرة ذاتية جديدة{% endif %}"
+                           placeholder="أدخل عنوان السيرة الذاتية">
+                </div>
+
+                <!-- Language Selection -->
+                <div class="mb-3">
+                    <label class="form-label">اللغة</label>
+                    <div class="btn-group w-100" role="group">
+                        <input type="radio" class="btn-check" name="language" id="arabicLang" value="ar" 
+                               {% if not cv or cv.language == 'ar' %}checked{% endif %}>
+                        <label class="btn btn-outline-primary" for="arabicLang">العربية</label>
+                        
+                        <input type="radio" class="btn-check" name="language" id="englishLang" value="en"
+                               {% if cv and cv.language == 'en' %}checked{% endif %}>
+                        <label class="btn btn-outline-primary" for="englishLang">English</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Template Selection -->
+            <div class="form-section p-4 mb-3">
+                <h5 class="fw-bold mb-3">
+                    <i class="fas fa-palette me-2"></i>اختيار القالب
+                </h5>
+                <div class="template-selector">
+                    <div class="row">
+                        {% for template in templates[:6] %}
+                        <div class="col-6 mb-3">
+                            <div class="template-card card h-100 {% if cv and cv.template_name == template.name %}active{% endif %}" 
+                                 data-template="{{ template.name }}">
+                                <img src="https://via.placeholder.com/150x200/{{ loop.index0 * 100 + 200 }}/ffffff?text={{ template.display_name_ar }}" 
+                                     class="card-img-top" alt="{{ template.display_name_ar }}">
+                                <div class="card-body p-2">
+                                    <h6 class="card-title text-center mb-1">{{ template.display_name_ar }}</h6>
+                                    {% if template.is_premium %}
+                                        <div class="text-center">
+                                            <span class="badge bg-warning">Premium</span>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Color Theme Selection -->
+            <div class="form-section p-4 mb-3">
+                <h5 class="fw-bold mb-3">
+                    <i class="fas fa-fill-drip me-2"></i>اللون المميز
+                </h5>
+                <div class="color-picker">
+                    <div class="color-option {% if not cv or cv.color_theme == 'blue' %}active{% endif %}" 
+                         style="background: #3b82f6;" data-color="blue"></div>
+                    <div class="color-option {% if cv and cv.color_theme == 'green' %}active{% endif %}" 
+                         style="background: #10b981;" data-color="green"></div>
+                    <div class="color-option {% if cv and cv.color_theme == 'purple' %}active{% endif %}" 
+                         style="background: #8b5cf6;" data-color="purple"></div>
+                    <div class="color-option {% if cv and cv.color_theme == 'red' %}active{% endif %}" 
+                         style="background: #ef4444;" data-color="red"></div>
+                    <div class="color-option {% if cv and cv.color_theme == 'orange' %}active{% endif %}" 
+                         style="background: #f97316;" data-color="orange"></div>
+                    <div class="color-option {% if cv and cv.color_theme == 'pink' %}active{% endif %}" 
+                         style="background: #ec4899;" data-color="pink"></div>
+                    <div class="color-option {% if cv and cv.color_theme == 'indigo' %}active{% endif %}" 
+                         style="background: #6366f1;" data-color="indigo"></div>
+                    <div class="color-option {% if cv and cv.color_theme == 'gray' %}active{% endif %}" 
+                         style="background: #6b7280;" data-color="gray"></div>
+                </div>
+            </div>
+
+            <!-- Personal Information Form -->
+            <div class="form-section p-4">
+                <h5 class="fw-bold mb-3">
+                    <i class="fas fa-user me-2"></i>المعلومات الشخصية
+                </h5>
+                <form id="cvForm">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="firstName" class="form-label">الاسم الأول</label>
+                            <input type="text" class="form-control" id="firstName" name="firstName">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="lastName" class="form-label">الاسم الأخير</label>
+                            <input type="text" class="form-control" id="lastName" name="lastName">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="jobTitle" class="form-label">المسمى الوظيفي</label>
+                        <input type="text" class="form-control" id="jobTitle" name="jobTitle" 
+                               placeholder="مطور ويب، محاسب، مهندس...">
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label">البريد الإلكتروني</label>
+                            <input type="email" class="form-control" id="email" name="email">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="phone" class="form-label">رقم الهاتف</label>
+                            <input type="tel" class="form-control" id="phone" name="phone">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="address" class="form-label">العنوان</label>
+                        <textarea class="form-control" id="address" name="address" rows="2"></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="summary" class="form-label">نبذة مختصرة</label>
+                        <textarea class="form-control" id="summary" name="summary" rows="3" 
+                                  placeholder="اكتب نبذة مختصرة عن خبراتك ومهاراتك..."></textarea>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Main Content - CV Preview -->
+        <div class="col-md-8">
+            <div class="cv-preview" id="cvPreview">
+                <div class="text-center py-5">
+                    <i class="fas fa-file-alt fa-3x text-muted mb-3"></i>
+                    <h4 class="text-muted">معاينة السيرة الذاتية</h4>
+                    <p class="text-muted">املأ النموذج لرؤية المعاينة</p>
+                </div>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="text-center mt-4">
+                <button type="button" class="btn btn-success btn-lg me-3" id="exportPdfBtn">
+                    <i class="fas fa-file-pdf me-2"></i>تصدير PDF
+                </button>
+                <button type="button" class="btn btn-primary btn-lg me-3" id="savePublishBtn">
+                    <i class="fas fa-cloud me-2"></i>حفظ ونشر
+                </button>
+                <button type="button" class="btn btn-outline-secondary btn-lg" id="shareBtn">
+                    <i class="fas fa-share me-2"></i>مشاركة
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Floating Toolbar -->
+<div class="floating-toolbar d-none d-lg-block">
+    <div class="text-center mb-3">
+        <button type="button" class="btn btn-primary btn-sm w-100 mb-2" id="addExperienceBtn">
+            <i class="fas fa-briefcase me-1"></i>خبرة
+        </button>
+        <button type="button" class="btn btn-info btn-sm w-100 mb-2" id="addEducationBtn">
+            <i class="fas fa-graduation-cap me-1"></i>تعليم
+        </button>
+        <button type="button" class="btn btn-warning btn-sm w-100 mb-2" id="addSkillBtn">
+            <i class="fas fa-cogs me-1"></i>مهارة
+        </button>
+        <button type="button" class="btn btn-success btn-sm w-100" id="aiOptimizeBtn">
+            <i class="fas fa-robot me-1"></i>AI
+        </button>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// CV Builder JavaScript
+let currentTemplate = '{% if cv %}{{ cv.template_name }}{% else %}classic{% endif %}';
+let currentColor = '{% if cv %}{{ cv.color_theme }}{% else %}blue{% endif %}';
+let currentLanguage = '{% if cv %}{{ cv.language }}{% else %}ar{% endif %}';
+let cvId = {% if cv %}{{ cv.id }}{% else %}null{% endif %};
+
+// Template Selection
+document.querySelectorAll('.template-card').forEach(card => {
+    card.addEventListener('click', function() {
+        document.querySelectorAll('.template-card').forEach(c => c.classList.remove('active'));
+        this.classList.add('active');
+        currentTemplate = this.dataset.template;
+        updatePreview();
+    });
+});
+
+// Color Selection
+document.querySelectorAll('.color-option').forEach(color => {
+    color.addEventListener('click', function() {
+        document.querySelectorAll('.color-option').forEach(c => c.classList.remove('active'));
+        this.classList.add('active');
+        currentColor = this.dataset.color;
+        updatePreview();
+    });
+});
+
+// Language Selection
+document.querySelectorAll('input[name="language"]').forEach(lang => {
+    lang.addEventListener('change', function() {
+        currentLanguage = this.value;
+        updatePreview();
+        updateFormLabels();
+    });
+});
+
+// Form Input Handlers
+document.querySelectorAll('#cvForm input, #cvForm textarea').forEach(input => {
+    input.addEventListener('input', updatePreview);
+});
+
+// Update Form Labels based on language
+function updateFormLabels() {
+    const isArabic = currentLanguage === 'ar';
+    // Update form labels and placeholders based on language
+    // This would be expanded with full translations
+}
+
+// Update CV Preview
+function updatePreview() {
+    const formData = new FormData(document.getElementById('cvForm'));
+    const cvData = Object.fromEntries(formData.entries());
+    
+    // Add additional data
+    cvData.template = currentTemplate;
+    cvData.color = currentColor;
+    cvData.language = currentLanguage;
+    cvData.title = document.getElementById('cvTitle').value;
+    
+    // Generate preview HTML based on template and data
+    const previewHtml = generatePreviewHTML(cvData);
+    document.getElementById('cvPreview').innerHTML = previewHtml;
+}
+
+// Generate Preview HTML
+function generatePreviewHTML(data) {
+    if (!data.firstName && !data.lastName && !data.jobTitle) {
+        return `
+            <div class="text-center py-5">
+                <i class="fas fa-file-alt fa-3x text-muted mb-3"></i>
+                <h4 class="text-muted">معاينة السيرة الذاتية</h4>
+                <p class="text-muted">املأ النموذج لرؤية المعاينة</p>
+            </div>
+        `;
+    }
+    
+    const colorMap = {
+        blue: '#3b82f6',
+        green: '#10b981',
+        purple: '#8b5cf6',
+        red: '#ef4444',
+        orange: '#f97316',
+        pink: '#ec4899',
+        indigo: '#6366f1',
+        gray: '#6b7280'
+    };
+    
+    const primaryColor = colorMap[data.color] || '#3b82f6';
+    
+    return `
+        <div class="cv-preview-content" style="font-family: 'Tajawal', sans-serif; color: #333;">
+            <div class="header" style="background: ${primaryColor}; color: white; padding: 30px; border-radius: 10px 10px 0 0;">
+                <h1 style="margin: 0; font-size: 2.5rem; font-weight: bold;">
+                    ${data.firstName || ''} ${data.lastName || ''}
+                </h1>
+                <h2 style="margin: 10px 0 0 0; font-size: 1.5rem; opacity: 0.9;">
+                    ${data.jobTitle || ''}
+                </h2>
+            </div>
+            
+            <div class="content" style="padding: 30px;">
+                <div class="row" style="display: flex; gap: 30px;">
+                    <div class="col-left" style="flex: 1;">
+                        <div class="contact-info" style="margin-bottom: 30px;">
+                            <h3 style="color: ${primaryColor}; border-bottom: 2px solid ${primaryColor}; padding-bottom: 5px;">
+                                معلومات التواصل
+                            </h3>
+                            ${data.email ? `<p><i class="fas fa-envelope" style="color: ${primaryColor}; margin-left: 10px;"></i>${data.email}</p>` : ''}
+                            ${data.phone ? `<p><i class="fas fa-phone" style="color: ${primaryColor}; margin-left: 10px;"></i>${data.phone}</p>` : ''}
+                            ${data.address ? `<p><i class="fas fa-map-marker-alt" style="color: ${primaryColor}; margin-left: 10px;"></i>${data.address}</p>` : ''}
+                        </div>
+                    </div>
+                    
+                    <div class="col-right" style="flex: 2;">
+                        ${data.summary ? `
+                        <div class="summary" style="margin-bottom: 30px;">
+                            <h3 style="color: ${primaryColor}; border-bottom: 2px solid ${primaryColor}; padding-bottom: 5px;">
+                                نبذة مختصرة
+                            </h3>
+                            <p style="line-height: 1.6;">${data.summary}</p>
+                        </div>
+                        ` : ''}
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+// Save CV
+document.getElementById('saveBtn').addEventListener('click', async function() {
+    const formData = new FormData(document.getElementById('cvForm'));
+    const cvData = Object.fromEntries(formData.entries());
+    
+    const saveData = {
+        cv_id: cvId,
+        title: document.getElementById('cvTitle').value,
+        template_name: currentTemplate,
+        color_theme: currentColor,
+        language: currentLanguage,
+        cv_data: cvData
+    };
+    
+    try {
+        const response = await fetch('/api/save-cv', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(saveData)
+        });
+        
+        const result = await response.json();
+        if (result.success) {
+            cvId = result.cv_id;
+            showNotification('تم حفظ السيرة الذاتية بنجاح', 'success');
+        }
+    } catch (error) {
+        showNotification('حدث خطأ في حفظ السيرة الذاتية', 'error');
+    }
+});
+
+// Show notification
+function showNotification(message, type) {
+    const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+    const notification = `
+        <div class="alert ${alertClass} alert-dismissible fade show position-fixed" 
+             style="top: 20px; right: 20px; z-index: 9999;" role="alert">
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    `;
+    document.body.insertAdjacentHTML('beforeend', notification);
+    
+    // Auto remove after 3 seconds
+    setTimeout(() => {
+        document.querySelector('.alert').remove();
+    }, 3000);
+}
+
+// Initialize preview
+updatePreview();
+</script>
+{% endblock %}

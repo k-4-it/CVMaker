@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}تسجيل الدخول - منشئ السير الذاتية{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-4">
+            <div class="card">
+                <div class="card-body p-4">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-sign-in-alt fa-3x text-primary mb-3"></i>
+                        <h2 class="fw-bold">تسجيل الدخول</h2>
+                        <p class="text-muted">مرحباً بك مرة أخرى</p>
+                    </div>
+
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label for="email_or_username" class="form-label">البريد الإلكتروني أو اسم المستخدم</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-user"></i>
+                                </span>
+                                <input type="text" class="form-control" id="email_or_username" 
+                                       name="email_or_username" required 
+                                       placeholder="أدخل بريدك الإلكتروني أو اسم المستخدم">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">كلمة المرور</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-lock"></i>
+                                </span>
+                                <input type="password" class="form-control" id="password" 
+                                       name="password" required placeholder="أدخل كلمة المرور">
+                                <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                    <i class="fas fa-eye" id="toggleIcon"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="remember">
+                            <label class="form-check-label" for="remember">
+                                تذكرني
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 mb-3">
+                            <i class="fas fa-sign-in-alt me-2"></i>تسجيل الدخول
+                        </button>
+
+                        <div class="text-center">
+                            <a href="#" class="text-decoration-none text-muted">نسيت كلمة المرور؟</a>
+                        </div>
+                    </form>
+
+                    <hr class="my-4">
+
+                    <div class="text-center">
+                        <p class="text-muted mb-2">لا تملك حساباً؟</p>
+                        <a href="{{ url_for('register') }}" class="btn btn-outline-primary w-100">
+                            <i class="fas fa-user-plus me-2"></i>إنشاء حساب جديد
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="card mt-4">
+                <div class="card-body text-center">
+                    <h5 class="mb-3">انضم إلى مجتمعنا</h5>
+                    <div class="row">
+                        <div class="col-4">
+                            <div class="fw-bold text-primary">500+</div>
+                            <small class="text-muted">مستخدم</small>
+                        </div>
+                        <div class="col-4">
+                            <div class="fw-bold text-success">1200+</div>
+                            <small class="text-muted">سيرة ذاتية</small>
+                        </div>
+                        <div class="col-4">
+                            <div class="fw-bold text-warning">12</div>
+                            <small class="text-muted">قالب</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('togglePassword').addEventListener('click', function() {
+    const passwordField = document.getElementById('password');
+    const toggleIcon = document.getElementById('toggleIcon');
+    
+    if (passwordField.type === 'password') {
+        passwordField.type = 'text';
+        toggleIcon.classList.remove('fa-eye');
+        toggleIcon.classList.add('fa-eye-slash');
+    } else {
+        passwordField.type = 'password';
+        toggleIcon.classList.remove('fa-eye-slash');
+        toggleIcon.classList.add('fa-eye');
+    }
+});
+</script>
+{% endblock %}

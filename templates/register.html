@@ -1,0 +1,237 @@
+{% extends "base.html" %}
+
+{% block title %}إنشاء حساب - منشئ السير الذاتية{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card">
+                <div class="card-body p-4">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-user-plus fa-3x text-primary mb-3"></i>
+                        <h2 class="fw-bold">إنشاء حساب جديد</h2>
+                        <p class="text-muted">ابدأ رحلتك نحو السيرة الذاتية المثالية</p>
+                    </div>
+
+                    <form method="POST" id="registerForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="username" class="form-label">اسم المستخدم</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-user"></i>
+                                    </span>
+                                    <input type="text" class="form-control" id="username" 
+                                           name="username" required 
+                                           placeholder="اختر اسم المستخدم">
+                                </div>
+                                <div class="form-text">يجب أن يكون فريداً ولا يحتوي على مسافات</div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">البريد الإلكتروني</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-envelope"></i>
+                                    </span>
+                                    <input type="email" class="form-control" id="email" 
+                                           name="email" required 
+                                           placeholder="name@example.com">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">كلمة المرور</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-lock"></i>
+                                </span>
+                                <input type="password" class="form-control" id="password" 
+                                       name="password" required 
+                                       placeholder="أدخل كلمة مرور قوية">
+                                <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                    <i class="fas fa-eye" id="toggleIcon"></i>
+                                </button>
+                            </div>
+                            <div class="form-text">
+                                <div id="passwordHelp">
+                                    <small class="text-muted">كلمة المرور يجب أن تحتوي على:</small>
+                                    <ul class="small text-muted mb-0">
+                                        <li id="length">8 أحرف على الأقل</li>
+                                        <li id="number">رقم واحد على الأقل</li>
+                                        <li id="letter">حرف واحد على الأقل</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="confirm_password" class="form-label">تأكيد كلمة المرور</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-lock"></i>
+                                </span>
+                                <input type="password" class="form-control" id="confirm_password" 
+                                       name="confirm_password" required 
+                                       placeholder="أعد إدخال كلمة المرور">
+                            </div>
+                            <div id="passwordMatch" class="form-text"></div>
+                        </div>
+
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="terms" required>
+                            <label class="form-check-label" for="terms">
+                                أوافق على <a href="#" class="text-decoration-none">شروط الاستخدام</a> 
+                                و <a href="#" class="text-decoration-none">سياسة الخصوصية</a>
+                            </label>
+                        </div>
+
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="newsletter">
+                            <label class="form-check-label" for="newsletter">
+                                أرغب في استلام النشرة الإخبارية والعروض الخاصة
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 mb-3" id="submitBtn">
+                            <i class="fas fa-user-plus me-2"></i>إنشاء الحساب
+                        </button>
+                    </form>
+
+                    <hr class="my-4">
+
+                    <div class="text-center">
+                        <p class="text-muted mb-2">تملك حساباً بالفعل؟</p>
+                        <a href="{{ url_for('login') }}" class="btn btn-outline-primary w-100">
+                            <i class="fas fa-sign-in-alt me-2"></i>تسجيل الدخول
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Preview -->
+            <div class="card mt-4">
+                <div class="card-body">
+                    <h5 class="text-center mb-3">ماذا ستحصل عليه؟</h5>
+                    <div class="row text-center">
+                        <div class="col-md-4 mb-2">
+                            <i class="fas fa-palette text-primary me-2"></i>
+                            <small>قوالب مجانية</small>
+                        </div>
+                        <div class="col-md-4 mb-2">
+                            <i class="fas fa-cloud text-success me-2"></i>
+                            <small>حفظ سحابي</small>
+                        </div>
+                        <div class="col-md-4 mb-2">
+                            <i class="fas fa-file-pdf text-danger me-2"></i>
+                            <small>تصدير PDF</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Toggle password visibility
+document.getElementById('togglePassword').addEventListener('click', function() {
+    const passwordField = document.getElementById('password');
+    const toggleIcon = document.getElementById('toggleIcon');
+    
+    if (passwordField.type === 'password') {
+        passwordField.type = 'text';
+        toggleIcon.classList.remove('fa-eye');
+        toggleIcon.classList.add('fa-eye-slash');
+    } else {
+        passwordField.type = 'password';
+        toggleIcon.classList.remove('fa-eye-slash');
+        toggleIcon.classList.add('fa-eye');
+    }
+});
+
+// Password validation
+function validatePassword() {
+    const password = document.getElementById('password').value;
+    const lengthCheck = document.getElementById('length');
+    const numberCheck = document.getElementById('number');
+    const letterCheck = document.getElementById('letter');
+    
+    // Length check
+    if (password.length >= 8) {
+        lengthCheck.classList.remove('text-muted');
+        lengthCheck.classList.add('text-success');
+        lengthCheck.innerHTML = '<i class="fas fa-check me-1"></i>8 أحرف على الأقل';
+    } else {
+        lengthCheck.classList.remove('text-success');
+        lengthCheck.classList.add('text-muted');
+        lengthCheck.innerHTML = '8 أحرف على الأقل';
+    }
+    
+    // Number check
+    if (/\d/.test(password)) {
+        numberCheck.classList.remove('text-muted');
+        numberCheck.classList.add('text-success');
+        numberCheck.innerHTML = '<i class="fas fa-check me-1"></i>رقم واحد على الأقل';
+    } else {
+        numberCheck.classList.remove('text-success');
+        numberCheck.classList.add('text-muted');
+        numberCheck.innerHTML = 'رقم واحد على الأقل';
+    }
+    
+    // Letter check
+    if (/[a-zA-Z]/.test(password)) {
+        letterCheck.classList.remove('text-muted');
+        letterCheck.classList.add('text-success');
+        letterCheck.innerHTML = '<i class="fas fa-check me-1"></i>حرف واحد على الأقل';
+    } else {
+        letterCheck.classList.remove('text-success');
+        letterCheck.classList.add('text-muted');
+        letterCheck.innerHTML = 'حرف واحد على الأقل';
+    }
+}
+
+// Password confirmation check
+function checkPasswordMatch() {
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirm_password').value;
+    const matchDiv = document.getElementById('passwordMatch');
+    
+    if (confirmPassword === '') {
+        matchDiv.innerHTML = '';
+        return;
+    }
+    
+    if (password === confirmPassword) {
+        matchDiv.innerHTML = '<small class="text-success"><i class="fas fa-check me-1"></i>كلمات المرور متطابقة</small>';
+    } else {
+        matchDiv.innerHTML = '<small class="text-danger"><i class="fas fa-times me-1"></i>كلمات المرور غير متطابقة</small>';
+    }
+}
+
+document.getElementById('password').addEventListener('input', validatePassword);
+document.getElementById('confirm_password').addEventListener('input', checkPasswordMatch);
+
+// Form validation
+document.getElementById('registerForm').addEventListener('submit', function(e) {
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirm_password').value;
+    
+    if (password !== confirmPassword) {
+        e.preventDefault();
+        alert('كلمات المرور غير متطابقة');
+        return false;
+    }
+    
+    if (password.length < 8 || !/\d/.test(password) || !/[a-zA-Z]/.test(password)) {
+        e.preventDefault();
+        alert('كلمة المرور لا تتوافق مع المتطلبات');
+        return false;
+    }
+});
+</script>
+{% endblock %}

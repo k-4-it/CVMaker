@@ -35,7 +35,7 @@ export function AnimatedSection({
 
   return (
     <div
-      ref={elementRef}
+      ref={elementRef as React.RefObject<HTMLDivElement>}
       className={cn(
         'transition-all duration-700',
         getAnimationClass(),

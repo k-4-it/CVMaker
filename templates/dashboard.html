@@ -1,0 +1,261 @@
+{% extends "base.html" %}
+
+{% block title %}لوحة التحكم - منشئ السير الذاتية{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Welcome Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h2 class="fw-bold mb-2">
+                                <i class="fas fa-tachometer-alt me-2"></i>
+                                مرحباً، {{ current_user.username }}!
+                            </h2>
+                            <p class="mb-0">إدارة سيرك الذاتية وتطوير ملفك المهني</p>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <div class="badge bg-{{ 'warning' if current_user.is_premium else 'light' }} fs-6 p-2">
+                                {{ stats.account_type }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-file-alt fa-2x text-primary mb-3"></i>
+                    <h3 class="fw-bold text-primary">{{ stats.total_cvs }}</h3>
+                    <p class="text-muted mb-0">سيرة ذاتية</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-crown fa-2x text-warning mb-3"></i>
+                    <h3 class="fw-bold text-warning">{{ stats.premium_templates }}</h3>
+                    <p class="text-muted mb-0">قالب مميز</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-download fa-2x text-success mb-3"></i>
+                    <h3 class="fw-bold text-success">{{ cvs|length * 3 }}</h3>
+                    <p class="text-muted mb-0">مرة تحميل</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Quick Actions -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-bolt me-2"></i>إجراءات سريعة
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="{{ url_for('cv_builder') }}" class="btn btn-primary">
+                            <i class="fas fa-plus me-2"></i>إنشاء سيرة ذاتية جديدة
+                        </a>
+                        <a href="{{ url_for('templates') }}" class="btn btn-outline-primary">
+                            <i class="fas fa-palette me-2"></i>تصفح القوالب
+                        </a>
+                        <a href="{{ url_for('pricing') }}" class="btn btn-outline-warning">
+                            <i class="fas fa-crown me-2"></i>ترقية الحساب
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- My CVs -->
+        <div class="col-md-8 mb-4">
+            <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-folder me-2"></i>سيرتي الذاتية
+                    </h5>
+                    {% if cvs %}
+                    <small class="text-muted">{{ cvs|length }} سيرة ذاتية</small>
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    {% if cvs %}
+                        <div class="row">
+                            {% for cv in cvs %}
+                            <div class="col-md-6 mb-3">
+                                <div class="card border">
+                                    <div class="card-body p-3">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <h6 class="fw-bold mb-1">{{ cv.title }}</h6>
+                                            <div class="dropdown">
+                                                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" 
+                                                        data-bs-toggle="dropdown">
+                                                    <i class="fas fa-ellipsis-v"></i>
+                                                </button>
+                                                <ul class="dropdown-menu">
+                                                    <li><a class="dropdown-item" href="{{ url_for('cv_builder', cv_id=cv.id) }}">
+                                                        <i class="fas fa-edit me-2"></i>تعديل
+                                                    </a></li>
+                                                    <li><a class="dropdown-item" href="#">
+                                                        <i class="fas fa-download me-2"></i>تحميل PDF
+                                                    </a></li>
+                                                    <li><a class="dropdown-item" href="#">
+                                                        <i class="fas fa-share me-2"></i>مشاركة
+                                                    </a></li>
+                                                    <li><hr class="dropdown-divider"></li>
+                                                    <li><a class="dropdown-item text-danger" href="#">
+                                                        <i class="fas fa-trash me-2"></i>حذف
+                                                    </a></li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <div class="row small text-muted">
+                                            <div class="col-6">
+                                                <i class="fas fa-palette me-1"></i>{{ cv.template_name }}
+                                            </div>
+                                            <div class="col-6">
+                                                <i class="fas fa-language me-1"></i>{{ 'عربي' if cv.language == 'ar' else 'English' }}
+                                            </div>
+                                        </div>
+                                        <div class="row small text-muted mt-1">
+                                            <div class="col-12">
+                                                <i class="fas fa-clock me-1"></i>آخر تحديث: {{ cv.updated_at.strftime('%Y-%m-%d') }}
+                                            </div>
+                                        </div>
+                                        <div class="mt-2">
+                                            <span class="badge bg-{{ cv.color_theme }} text-white">{{ cv.color_theme }}</span>
+                                            {% if cv.is_public %}
+                                                <span class="badge bg-success">عام</span>
+                                            {% else %}
+                                                <span class="badge bg-secondary">خاص</span>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="fas fa-file-alt fa-3x text-muted mb-3"></i>
+                            <h5 class="text-muted">لا توجد سير ذاتية حتى الآن</h5>
+                            <p class="text-muted">ابدأ في إنشاء سيرتك الذاتية الأولى</p>
+                            <a href="{{ url_for('cv_builder') }}" class="btn btn-primary">
+                                <i class="fas fa-plus me-2"></i>إنشاء سيرة ذاتية جديدة
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity & Tips -->
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-clock me-2"></i>النشاط الأخير
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="timeline">
+                        {% if cvs %}
+                            {% for cv in cvs[:3] %}
+                            <div class="timeline-item">
+                                <div class="timeline-marker bg-primary"></div>
+                                <div class="timeline-content">
+                                    <h6 class="fw-bold">{{ cv.title }}</h6>
+                                    <small class="text-muted">{{ cv.updated_at.strftime('%Y-%m-%d %H:%M') }}</small>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <p class="text-muted text-center">لا يوجد نشاط حتى الآن</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-lightbulb me-2"></i>نصائح مفيدة
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <h6><i class="fas fa-star me-2"></i>نصيحة اليوم</h6>
+                        <p class="mb-0">استخدم الكلمات المفتاحية من إعلان الوظيفة في سيرتك الذاتية لزيادة فرص القبول.</p>
+                    </div>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success me-2"></i>
+                            احرص على تحديث سيرتك الذاتية بانتظام
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success me-2"></i>
+                            استخدم قالباً مناسباً لمجال عملك
+                        </li>
+                        <li class="mb-0">
+                            <i class="fas fa-check text-success me-2"></i>
+                            اجعل سيرتك الذاتية في صفحة واحدة
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.timeline {
+    position: relative;
+    padding-left: 30px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.timeline-marker {
+    position: absolute;
+    left: -38px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: -32px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #dee2e6;
+}
+</style>
+{% endblock %}
