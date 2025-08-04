@@ -83,7 +83,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
 
       if (!emailSent) {
-        return res.status(500).json({ error: "فشل في إرسال البريد الإلكتروني" });
+        console.error("Email sending failed - check SendGrid configuration");
+        return res.status(500).json({ 
+          error: "فشل في إرسال البريد الإلكتروني. يرجى التحقق من إعدادات SendGrid أو التواصل مع الدعم الفني." 
+        });
       }
 
       res.json({ message: "تم إرسال رابط استعادة كلمة المرور إلى بريدك الإلكتروني" });

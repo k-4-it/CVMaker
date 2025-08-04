@@ -18,7 +18,7 @@ export async function sendEmail(params: EmailParams): Promise<boolean> {
   try {
     await mailService.send({
       to: params.to,
-      from: 'khalid.albahri@gmail.com', // Replace with your verified sender email
+      from: 'noreply@your-domain.com', // Replace with your verified sender email in SendGrid
       subject: params.subject,
       html: params.html,
       text: params.text,

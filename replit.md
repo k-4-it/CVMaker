@@ -110,3 +110,12 @@ The architecture follows a monorepo structure with shared schemas between client
 - **Performance**: Streamlined codebase by removing unused routes and components
 - **Type Safety**: All shared schemas properly synchronized between client and server
 - **Error Handling**: Comprehensive Arabic/English error messages throughout the application
+
+### Email-Based Password Recovery System (August 2025)
+- **Database Enhancement**: Added password_reset_tokens table with secure token management
+- **Email Integration**: Complete SendGrid email service with professional bilingual templates
+- **Security Features**: 1-hour token expiration, one-time use tokens, secure BCrypt password hashing
+- **User Interface**: Dedicated forgot-password and reset-password pages with Arabic/English support
+- **API Endpoints**: Three secure endpoints for password recovery flow validation
+- **User Experience**: Seamless integration with login page including "Forgot Password?" link
+- **Error Handling**: Comprehensive validation and security-focused error messages
