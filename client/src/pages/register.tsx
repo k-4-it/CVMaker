@@ -17,10 +17,8 @@ import { useLanguage } from '@/contexts/language-context';
 import { useTranslation } from '@/lib/i18n';
 
 const registerSchema = z.object({
-  firstName: z.string().min(2, 'الاسم الأول مطلوب'),
-  lastName: z.string().min(2, 'اسم العائلة مطلوب'),
-  email: z.string().email('البريد الإلكتروني غير صحيح'),
   username: z.string().min(3, 'اسم المستخدم يجب أن يكون 3 أحرف على الأقل'),
+  email: z.string().email('البريد الإلكتروني غير صحيح'),
   password: z.string().min(6, 'كلمة المرور يجب أن تكون 6 أحرف على الأقل'),
   confirmPassword: z.string()
 }).refine((data) => data.password === data.confirmPassword, {
@@ -38,13 +36,11 @@ export default function Register() {
   const { language, direction } = useLanguage();
   const { t } = useTranslation(language);
 
-  const form = useForm<RegisterForm>({
+  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<RegisterForm>({
     resolver: zodResolver(registerSchema),
     defaultValues: {
-      firstName: '',
-      lastName: '',
-      email: '',
       username: '',
+      email: '',
       password: '',
       confirmPassword: ''
     }
@@ -57,10 +53,10 @@ export default function Register() {
     },
     onSuccess: () => {
       toast({
-        title: language === 'ar' ? 'تم التسجيل بنجاح' : 'Registration Successful',
-        description: language === 'ar' ? 'يمكنك الآن تسجيل الدخول' : 'You can now log in',
+        title: language === 'ar' ? 'تم التسجيل بنجاح!' : 'Registration Successful!',
+        description: language === 'ar' ? 'مرحباً بك! يمكنك الآن إنشاء أول سيرة ذاتية مجاناً' : 'Welcome! You can now create your first CV for free',
       });
-      setLocation('/login');
+      setLocation('/step-by-step');
     },
     onError: (error: any) => {
       toast({
@@ -104,159 +100,167 @@ export default function Register() {
         </div>
       </header>
 
-      {/* Registration Form */}
-      <div className="flex items-center justify-center py-12 px-4">
-        <Card className="w-full max-w-md">
-          <CardHeader className="text-center">
-            <CardTitle className="text-2xl">
-              {language === 'ar' ? 'إنشاء حساب جديد' : 'Create New Account'}
-            </CardTitle>
-            <CardDescription>
-              {language === 'ar' ? 'سجل مجاناً وابدأ في إنشاء سيرتك الذاتية' : 'Register for free and start creating your CV'}
+      {/* Registration Form محسن للجوال */}
+      <div className="flex items-center justify-center py-6 sm:py-12 px-2 sm:px-4">
+        <Card className="w-full max-w-md shadow-xl border-0">
+          <CardHeader className="space-y-2 pb-4">
+            <div className="flex items-center justify-center mb-4">
+              <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
+                <FileText className="h-7 w-7 text-white" />
+              </div>
+            </div>
+            <CardTitle className="text-xl sm:text-2xl text-center font-bold">{t('register')}</CardTitle>
+            <CardDescription className="text-center text-sm sm:text-base">
+              {language === 'ar' 
+                ? 'أنشئ حساباً مجانياً واحصل على قالب مجاني لسيرتك الذاتية'
+                : 'Create a free account and get a free CV template'
+              }
             </CardDescription>
           </CardHeader>
-          <CardContent>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="firstName">
-                    {language === 'ar' ? 'الاسم الأول' : 'First Name'}
-                  </Label>
-                  <Input
-                    id="firstName"
-                    {...form.register('firstName')}
-                    placeholder={language === 'ar' ? 'أدخل اسمك الأول' : 'Enter your first name'}
-                  />
-                  {form.formState.errors.firstName && (
-                    <p className="text-sm text-red-600">{form.formState.errors.firstName.message}</p>
-                  )}
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="lastName">
-                    {language === 'ar' ? 'اسم العائلة' : 'Last Name'}
-                  </Label>
-                  <Input
-                    id="lastName"
-                    {...form.register('lastName')}
-                    placeholder={language === 'ar' ? 'أدخل اسم عائلتك' : 'Enter your last name'}
-                  />
-                  {form.formState.errors.lastName && (
-                    <p className="text-sm text-red-600">{form.formState.errors.lastName.message}</p>
-                  )}
-                </div>
-              </div>
+          <CardContent className="px-4 sm:px-6">
+            {/* مميزات التسجيل المجاني */}
+            <div className="bg-green-50 border border-green-200 rounded-lg p-3 mb-4">
+              <h4 className="font-semibold text-green-800 text-sm mb-2">
+                {language === 'ar' ? '✨ مميزات التسجيل المجاني:' : '✨ Free Registration Benefits:'}
+              </h4>
+              <ul className="text-xs text-green-700 space-y-1">
+                <li>• {language === 'ar' ? 'قالب سيرة ذاتية مجاني واحد' : 'One free CV template'}</li>
+                <li>• {language === 'ar' ? 'حفظ البيانات والتعديل لاحقاً' : 'Save data and edit later'}</li>
+                <li>• {language === 'ar' ? 'دعم كامل للعربية والإنجليزية' : 'Full Arabic & English support'}</li>
+                <li>• {language === 'ar' ? 'قوالب إضافية بـ 3 ريال فقط' : 'Additional templates for only 3 OMR'}</li>
+              </ul>
+            </div>
 
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="email">
-                  {language === 'ar' ? 'البريد الإلكتروني' : 'Email'}
-                </Label>
+                <Label htmlFor="username" className="text-sm font-medium">{t('username')}</Label>
+                <Input
+                  id="username"
+                  placeholder={language === 'ar' ? 'اسم المستخدم (بالإنجليزية)' : 'Username (English only)'}
+                  className="h-10"
+                  {...register('username')}
+                />
+                {errors.username && (
+                  <p className="text-xs text-red-600">{errors.username.message}</p>
+                )}
+              </div>
+              
+              <div className="space-y-2">
+                <Label htmlFor="email" className="text-sm font-medium">{t('email')}</Label>
                 <Input
                   id="email"
                   type="email"
-                  {...form.register('email')}
-                  placeholder={language === 'ar' ? 'أدخل بريدك الإلكتروني' : 'Enter your email'}
+                  placeholder={language === 'ar' ? 'البريد الإلكتروني' : 'Email address'}
+                  className="h-10"
+                  {...register('email')}
                 />
-                {form.formState.errors.email && (
-                  <p className="text-sm text-red-600">{form.formState.errors.email.message}</p>
+                {errors.email && (
+                  <p className="text-xs text-red-600">{errors.email.message}</p>
                 )}
               </div>
-
+              
               <div className="space-y-2">
-                <Label htmlFor="username">
-                  {language === 'ar' ? 'اسم المستخدم' : 'Username'}
-                </Label>
-                <Input
-                  id="username"
-                  {...form.register('username')}
-                  placeholder={language === 'ar' ? 'اختر اسم مستخدم' : 'Choose a username'}
-                />
-                {form.formState.errors.username && (
-                  <p className="text-sm text-red-600">{form.formState.errors.username.message}</p>
-                )}
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="password">
-                  {language === 'ar' ? 'كلمة المرور' : 'Password'}
-                </Label>
+                <Label htmlFor="password" className="text-sm font-medium">{t('password')}</Label>
                 <div className="relative">
                   <Input
                     id="password"
                     type={showPassword ? 'text' : 'password'}
-                    {...form.register('password')}
-                    placeholder={language === 'ar' ? 'أدخل كلمة المرور' : 'Enter your password'}
+                    placeholder={language === 'ar' ? 'كلمة المرور (6 أحرف على الأقل)' : 'Password (min 6 characters)'}
+                    className="h-10 pr-10"
+                    {...register('password')}
                   />
                   <Button
                     type="button"
                     variant="ghost"
                     size="sm"
-                    className="absolute left-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                    className="absolute right-0 top-0 h-full px-3 hover:bg-transparent"
                     onClick={() => setShowPassword(!showPassword)}
                   >
-                    {showPassword ? (
-                      <EyeOff className="h-4 w-4" />
-                    ) : (
-                      <Eye className="h-4 w-4" />
-                    )}
+                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </Button>
                 </div>
-                {form.formState.errors.password && (
-                  <p className="text-sm text-red-600">{form.formState.errors.password.message}</p>
+                {errors.password && (
+                  <p className="text-xs text-red-600">{errors.password.message}</p>
                 )}
               </div>
-
+              
               <div className="space-y-2">
-                <Label htmlFor="confirmPassword">
+                <Label htmlFor="confirmPassword" className="text-sm font-medium">
                   {language === 'ar' ? 'تأكيد كلمة المرور' : 'Confirm Password'}
                 </Label>
                 <div className="relative">
                   <Input
                     id="confirmPassword"
                     type={showConfirmPassword ? 'text' : 'password'}
-                    {...form.register('confirmPassword')}
-                    placeholder={language === 'ar' ? 'أعد إدخال كلمة المرور' : 'Re-enter your password'}
+                    placeholder={language === 'ar' ? 'أعد إدخال كلمة المرور' : 'Re-enter password'}
+                    className="h-10 pr-10"
+                    {...register('confirmPassword')}
                   />
                   <Button
                     type="button"
                     variant="ghost"
                     size="sm"
-                    className="absolute left-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                    className="absolute right-0 top-0 h-full px-3 hover:bg-transparent"
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                   >
-                    {showConfirmPassword ? (
-                      <EyeOff className="h-4 w-4" />
-                    ) : (
-                      <Eye className="h-4 w-4" />
-                    )}
+                    {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </Button>
                 </div>
-                {form.formState.errors.confirmPassword && (
-                  <p className="text-sm text-red-600">{form.formState.errors.confirmPassword.message}</p>
+                {errors.confirmPassword && (
+                  <p className="text-xs text-red-600">{errors.confirmPassword.message}</p>
                 )}
               </div>
-
-              <Button 
-                type="submit" 
-                className="w-full" 
-                disabled={registerMutation.isPending}
-              >
-                {registerMutation.isPending ? (
+              
+              {/* شروط الاستخدام */}
+              <div className="bg-gray-50 border rounded-lg p-3">
+                <p className="text-xs text-gray-600 leading-relaxed">
+                  {language === 'ar' 
+                    ? 'بالتسجيل، أوافق على شروط الاستخدام وسياسة الخصوصية. التسجيل مجاني ويمكنك إنشاء سيرة ذاتية واحدة مجاناً.'
+                    : 'By registering, I agree to the Terms of Service and Privacy Policy. Registration is free and includes one complimentary CV.'
+                  }
+                </p>
+              </div>
+              
+              <Button type="submit" className="w-full h-11 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700" disabled={isSubmitting}>
+                {isSubmitting ? (
                   <>
                     <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-                    {language === 'ar' ? 'جاري التسجيل...' : 'Registering...'}
+                    {language === 'ar' ? 'جاري التسجيل...' : 'Creating Account...'}
                   </>
                 ) : (
-                  language === 'ar' ? 'إنشاء الحساب' : 'Create Account'
+                  <>
+                    <FileText className="h-4 w-4 mr-2" />
+                    {language === 'ar' ? 'تسجيل مجاني' : 'Free Registration'}
+                  </>
                 )}
               </Button>
-
-              <div className="text-center text-sm text-gray-600">
-                {language === 'ar' ? 'لديك حساب بالفعل؟' : 'Already have an account?'}{' '}
-                <Link href="/login" className="text-blue-600 hover:underline">
-                  {language === 'ar' ? 'تسجيل الدخول' : 'Sign In'}
+            </form>
+            
+            <div className="mt-6 text-center">
+              <div className="flex items-center justify-center gap-2 text-xs text-gray-500 mb-3">
+                <span className="bg-green-100 text-green-700 px-2 py-1 rounded-full">
+                  ✓ {language === 'ar' ? 'مجاني 100%' : '100% Free'}
+                </span>
+                <span className="bg-blue-100 text-blue-700 px-2 py-1 rounded-full">
+                  ✓ {language === 'ar' ? 'بدون اشتراك' : 'No Subscription'}
+                </span>
+              </div>
+              
+              <div className="border-t pt-4">
+                <span className="text-sm text-gray-600">
+                  {language === 'ar' ? 'لديك حساب بالفعل؟' : 'Already have an account?'}
+                </span>{' '}
+                <Link href="/login">
+                  <Button variant="link" className="p-0 h-auto text-blue-600 font-semibold">
+                    {t('login')}
+                  </Button>
                 </Link>
               </div>
-            </form>
+            </div>
+            
+            <div className="mt-4 flex justify-center">
+              <LanguageSwitcher />
+            </div>
           </CardContent>
         </Card>
       </div>
