@@ -142,3 +142,13 @@ The architecture follows a monorepo structure with shared schemas between client
 - **Professional Scoring**: Confidence scores and improvement categorization (grammar, impact, keywords, structure, clarity)
 - **Template Integration**: AI optimizer integrated directly into CV builder workflow
 - **User Experience**: Toggle-able AI panel with comprehensive tabs for different optimization tools
+
+### Enhanced Landing Page Pricing (August 2025)
+- **Professional Pricing Section**: Complete redesign of pricing display with 4 distinct plans
+- **Plan Variety**: Free, Monthly Subscription (2-4 OMR), Individual Template Purchase (0.8-2 OMR), Professional Writing Service (8-20 OMR)
+- **Interactive Design**: Hover effects, popular plan highlighting, and professional card layouts
+- **Feature Comparison**: Detailed feature lists for each pricing tier with check icons and descriptions
+- **Bilingual Support**: Full Arabic/English pricing information with proper RTL/LTR text direction
+- **Contact Integration**: Developer contact information (93320777 - 77277708) and location (Oman, Muscat)
+- **Visual Enhancement**: Professional icons, gradients, badges, and responsive grid layout
+- **Call-to-Action**: Direct links to registration, payment, and CV builder pages from pricing cards

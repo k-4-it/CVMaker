@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>خطة التسعير - CV Builder</title>
+  <style>
+    body {
+      font-family: "Tahoma", sans-serif;
+      background-color: #f5f7fa;
+      text-align: center;
+      margin: 0;
+      padding: 30px;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    .pricing-container {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .plan {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 20px;
+      width: 250px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+    .plan:hover {
+      transform: translateY(-5px);
+    }
+    .plan h2 {
+      margin-top: 0;
+      color: #2563eb;
+    }
+    .price {
+      font-size: 24px;
+      color: #1e40af;
+      margin: 15px 0;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      text-align: right;
+    }
+    ul li {
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .btn {
+      background-color: #2563eb;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 15px;
+      transition: background 0.3s;
+    }
+    .btn:hover {
+      background-color: #1e40af;
+    }
+    .popular {
+      background-color: #f0f7ff;
+      border: 2px solid #2563eb;
+    }
+  </style>
+</head>
+<body>
+
+<h1>💼 خطط التسعير - CV Builder</h1>
+<div class="pricing-container">
+  <!-- خطة مجانية -->
+  <div class="plan">
+    <h2>مجاني</h2>
+    <p class="price">0 ر.ع</p>
+    <ul>
+      <li>قالب واحد أساسي</li>
+      <li>تنزيل PDF بسيط</li>
+      <li>واجهة عربية/إنجليزية</li>
+    </ul>
+    <a href="#" class="btn">ابدأ مجانًا</a>
+  </div>
+
+  <!-- اشتراك شهري -->
+  <div class="plan popular">
+    <h2>اشتراك شهري</h2>
+    <p class="price">2 – 4 ر.ع / شهر</p>
+    <ul>
+      <li>الوصول لجميع القوالب</li>
+      <li>ألوان وتصميمات غير محدودة</li>
+      <li>تنزيل PDF احترافي</li>
+    </ul>
+    <a href="#" class="btn">اشترك الآن</a>
+  </div>
+
+  <!-- بيع قوالب منفصلة -->
+  <div class="plan">
+    <h2>شراء قالب منفصل</h2>
+    <p class="price">0.8 – 2 ر.ع</p>
+    <ul>
+      <li>شراء قالب CV واحد</li>
+      <li>دفع لمرة واحدة</li>
+      <li>تخصيص الألوان</li>
+    </ul>
+    <a href="#" class="btn">شراء الآن</a>
+  </div>
+
+  <!-- خدمة كتابة سيرة -->
+  <div class="plan">
+    <h2>خدمة كتابة سيرة</h2>
+    <p class="price">8 – 20 ر.ع</p>
+    <ul>
+      <li>كتابة سيرة ذاتية احترافية</li>
+      <li>تحسين اللغة والمهارات</li>
+      <li>استشارة مهنية</li>
+    </ul>
+    <a href="#" class="btn">اطلب الخدمة</a>
+  </div>
+</div>
+
+</body>
+</html>

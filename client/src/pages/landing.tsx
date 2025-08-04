@@ -17,6 +17,7 @@ import { Link } from "wouter";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { useLanguage } from "@/contexts/language-context";
 import { useTranslation } from "@/lib/i18n";
+import PricingSection from "@/components/pricing/pricing-section";
 
 export default function Landing() {
   const { language, direction } = useLanguage();
@@ -219,15 +220,21 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* Pricing Section */}
+      <PricingSection />
+
       {/* Templates Preview */}
       <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold text-gray-900 mb-4">
-              قوالب احترافية متنوعة
+              {language === 'ar' ? 'قوالب احترافية متنوعة' : 'Diverse Professional Templates'}
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              اختر من بين مجموعة واسعة من القوالب المصممة لتناسب مختلف التخصصات والمستويات المهنية
+              {language === 'ar' 
+                ? 'اختر من بين مجموعة واسعة من القوالب المصممة لتناسب مختلف التخصصات والمستويات المهنية'
+                : 'Choose from a wide range of templates designed to suit different specializations and professional levels'
+              }
             </p>
           </div>
 
@@ -260,16 +267,19 @@ export default function Landing() {
       <section className="py-20 bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
         <div className="max-w-4xl mx-auto text-center px-4">
           <h2 className="text-4xl font-bold mb-6">
-            ابدأ رحلتك المهنية اليوم
+            {language === 'ar' ? 'ابدأ رحلتك المهنية اليوم' : 'Start Your Career Journey Today'}
           </h2>
           <p className="text-xl mb-8 opacity-90">
-            انضم إلى آلاف المستخدمين الذين حصلوا على وظائف أحلامهم باستخدام منصتنا
+            {language === 'ar' 
+              ? 'انضم إلى آلاف المستخدمين الذين حصلوا على وظائف أحلامهم باستخدام منصتنا'
+              : 'Join thousands of users who got their dream jobs using our platform'
+            }
           </p>
           <div className="flex items-center justify-center gap-4">
-            <Link href="/step-by-step">
+            <Link href="/cv-builder">
               <Button size="lg" variant="secondary" className="h-12 px-8">
                 <Sparkles className="h-5 w-5 ml-2" />
-                أنشئ سيرتك الذاتية مجاناً
+                {language === 'ar' ? 'أنشئ سيرتك الذاتية مجاناً' : 'Create Your CV for Free'}
               </Button>
             </Link>
           </div>
