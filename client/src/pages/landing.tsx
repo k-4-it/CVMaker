@@ -223,45 +223,7 @@ export default function Landing() {
       {/* Pricing Section */}
       <PricingSection />
 
-      {/* Templates Preview */}
-      <section className="py-20 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">
-              {language === 'ar' ? 'قوالب احترافية متنوعة' : 'Diverse Professional Templates'}
-            </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              {language === 'ar' 
-                ? 'اختر من بين مجموعة واسعة من القوالب المصممة لتناسب مختلف التخصصات والمستويات المهنية'
-                : 'Choose from a wide range of templates designed to suit different specializations and professional levels'
-              }
-            </p>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[
-              { name: language === 'ar' ? "كلاسيكي" : "Classic", desc: language === 'ar' ? "تصميم تقليدي وأنيق" : "Traditional and elegant design", color: "blue" },
-              { name: language === 'ar' ? "عصري" : "Modern", desc: language === 'ar' ? "أسلوب حديث ومبتكر" : "Modern and innovative style", color: "green" },
-              { name: language === 'ar' ? "إبداعي" : "Creative", desc: language === 'ar' ? "تصميم فني مميز" : "Distinctive artistic design", color: "purple" },
-              { name: language === 'ar' ? "مهني" : "Professional", desc: language === 'ar' ? "طابع رسمي وجاد" : "Formal and serious character", color: "indigo" },
-              { name: language === 'ar' ? "بسيط" : "Minimal", desc: language === 'ar' ? "تصميم واضح ومباشر" : "Clear and direct design", color: "gray" },
-              { name: language === 'ar' ? "أنيق" : "Elegant", desc: language === 'ar' ? "لمسة راقية وفاخرة" : "Sophisticated and luxurious touch", color: "pink" }
-            ].map((template, index) => (
-              <Card key={index} className="border-0 shadow-lg hover:shadow-xl transition-all hover:scale-105">
-                <CardHeader>
-                  <div className={`h-32 bg-gradient-to-br from-${template.color}-100 to-${template.color}-200 rounded-lg mb-4 flex items-center justify-center`}>
-                    <FileText className={`h-12 w-12 text-${template.color}-600`} />
-                  </div>
-                  <CardTitle className="text-center">{template.name}</CardTitle>
-                  <CardDescription className="text-center">
-                    {template.desc}
-                  </CardDescription>
-                </CardHeader>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* CTA Section */}
       <section className="py-20 bg-gradient-to-r from-blue-600 to-indigo-600 text-white">

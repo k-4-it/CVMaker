@@ -162,3 +162,13 @@ The architecture follows a monorepo structure with shared schemas between client
 - **Pricing Integration**: Free basic templates, premium templates with advanced customization for paid users
 - **Toggle System**: Easy switch between basic (6 templates) and advanced (30 templates) systems
 - **Professional Categories**: Organized by career specialization with appropriate icons and descriptions
+
+### Organized Template System & Landing Page Cleanup (August 2025)
+- **Landing Page Cleanup**: Removed template preview section from main landing page for cleaner design
+- **Organized Template List**: Created new organized template system with clear separation between free (6) and premium (24) templates
+- **Three View Modes**: Classic gallery view, organized list view (default), and advanced customization system
+- **Premium Showcase**: Dedicated premium templates section with detailed features and upgrade prompts
+- **Free Templates Section**: 6 basic templates clearly marked as free with green indicators
+- **Template Categories**: Organized premium templates by specialization (Executive, Creative, Technical, Academic, Entrepreneurial)
+- **Pricing Integration**: Clear pricing display (2-4 OMR monthly or 0.8-2 OMR per template) within template selection
+- **User Experience**: Intuitive switching between different template view systems with clear navigation
