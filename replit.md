@@ -2,11 +2,9 @@
 
 Professional CV/Resume creation platform built with Flask and Python, designed with clean architecture and modern web technologies. The platform provides an intuitive interface for creating, editing, and exporting professional resumes with various templates and customization options.
 
-**Developer Information (2025):**
-- Developer: Khalid Al-Bahri
-- Location: OMAN - Muscat  
-- Technical Support: 93320777 - 77277708
-- Copyright: © 2025 منشئ السير الذاتية. جميع الحقوق محفوظة
+**Application Information (2025):**
+- Application: Web Platform
+- Copyright: © 2025 All rights reserved
 
 # User Preferences
 

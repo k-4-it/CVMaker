@@ -54,10 +54,7 @@ def dashboard():
     """User dashboard"""
     return render_template('dashboard.html')
 
-@app.route('/cv-builder')
-def cv_builder():
-    """CV Builder page - accessible without login"""
-    return render_template('cv_builder.html')
+
 
 @app.route('/logout')
 @login_required
