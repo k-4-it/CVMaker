@@ -123,8 +123,15 @@ export class DatabaseStorage implements IStorage {
     return user;
   }
 
-  async verifyPassword(username: string, password: string): Promise<User | null> {
-    const user = await this.getUserByUsername(username);
+  async verifyPassword(usernameOrEmail: string, password: string): Promise<User | null> {
+    // Try to find user by username first
+    let user = await this.getUserByUsername(usernameOrEmail);
+    
+    // If not found, try to find by email
+    if (!user && usernameOrEmail.includes('@')) {
+      user = await this.getUserByEmail(usernameOrEmail);
+    }
+    
     if (!user || !user.password) {
       return null;
     }

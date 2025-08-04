@@ -16,7 +16,7 @@ import { useLanguage } from '@/contexts/language-context';
 import { useTranslation } from '@/lib/i18n';
 
 const loginSchema = z.object({
-  username: z.string().min(1, 'اسم المستخدم مطلوب'),
+  username: z.string().min(1, 'اسم المستخدم أو البريد الإلكتروني مطلوب'),
   password: z.string().min(1, 'كلمة المرور مطلوبة')
 });
 
@@ -60,7 +60,7 @@ export default function Login() {
       console.error('Login error:', error);
       toast({
         title: language === 'ar' ? 'خطأ في تسجيل الدخول' : 'Login Error',
-        description: error.message || (language === 'ar' ? 'اسم المستخدم أو كلمة المرور غير صحيحة' : 'Invalid username or password'),
+        description: error.message || (language === 'ar' ? 'اسم المستخدم أو البريد الإلكتروني أو كلمة المرور غير صحيحة' : 'Invalid username/email or password'),
         variant: 'destructive',
       });
     }
@@ -154,11 +154,11 @@ export default function Login() {
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="username" className="text-sm font-medium">
-                  {language === 'ar' ? 'اسم المستخدم' : 'Username'}
+                  {language === 'ar' ? 'اسم المستخدم' : 'Username or Email'}
                 </Label>
                 <Input
                   id="username"
-                  placeholder={language === 'ar' ? 'اسم المستخدم' : 'Username'}
+                  placeholder={language === 'ar' ? 'اسم المستخدم أو البريد الإلكتروني' : 'Username or email address'}
                   className="h-10"
                   {...register('username')}
                 />

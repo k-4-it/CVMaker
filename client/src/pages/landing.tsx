@@ -28,44 +28,7 @@ export default function Landing() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100" dir={direction}>
-      {/* Header محسن للجوال */}
-      <header className="bg-white/90 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-2 sm:px-4 py-2 sm:py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 sm:gap-3">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center">
-                <FileText className="h-4 w-4 sm:h-6 sm:w-6 text-white" />
-              </div>
-              <div className="hidden sm:block">
-                <h1 className="text-lg sm:text-xl font-bold text-gray-800">{t('appTitle')}</h1>
-                <p className="text-xs sm:text-sm text-gray-600">{t('appSubtitle')}</p>
-              </div>
-              <div className="block sm:hidden">
-                <h1 className="text-base font-bold text-gray-800">{t('appTitle')}</h1>
-              </div>
-            </div>
-            
-            {/* أزرار محسنة للجوال */}
-            <div className="flex items-center gap-1 sm:gap-2">
-              <LanguageSwitcher />
-              
-              {/* أزرار التسجيل - ظاهرة على الجوال */}
-              <div className="flex items-center gap-1 sm:gap-2">
-                <Link href="/login">
-                  <Button variant="outline" size="sm" className="text-xs sm:text-sm px-2 sm:px-3">
-                    {language === 'ar' ? 'دخول' : 'Login'}
-                  </Button>
-                </Link>
-                <Link href="/register">
-                  <Button size="sm" className="text-xs sm:text-sm px-2 sm:px-3 bg-green-600 hover:bg-green-700">
-                    {language === 'ar' ? 'تسجيل' : 'Sign Up'}
-                  </Button>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </header>
+
 
       {/* Hero Section محسن للجوال */}
       <section className="py-8 sm:py-16 lg:py-20 px-2 sm:px-4">
@@ -112,9 +75,9 @@ export default function Landing() {
                   </Button>
                 </Link>
                 <Link href="/register" className="flex-1 sm:flex-none">
-                  <Button variant="outline" size="lg" className="w-full h-11 sm:h-12 px-4 sm:px-6 text-sm sm:text-base bg-green-50 border-green-200 text-green-700 hover:bg-green-100">
+                  <Button size="lg" className="w-full h-11 sm:h-12 px-4 sm:px-6 text-sm sm:text-base bg-blue-600 hover:bg-blue-700 text-white">
                     <Users className="h-4 w-4 sm:h-5 sm:w-5 ml-2" />
-                    {language === 'ar' ? 'إنشاء حساب' : 'Sign Up'}
+                    {language === 'ar' ? 'تسجيل مجاني' : 'Free Registration'}
                   </Button>
                 </Link>
               </div>
