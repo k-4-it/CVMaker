@@ -7,6 +7,10 @@ import { insertCVSchema } from "@shared/schema";
 import { z } from "zod";
 import { fromZodError } from "zod-validation-error";
 import { registerUser, loginUser, logoutUser, getCurrentUser, requireAuth } from "./auth";
+import { sendEmail, generatePasswordResetEmail } from "./email";
+import { forgotPasswordSchema, resetPasswordSchema } from "@shared/schema";
+import { nanoid } from "nanoid";
+import bcrypt from "bcrypt";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Session Configuration
@@ -37,6 +41,127 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post('/api/auth/logout', logoutUser);
   app.get('/api/logout', logoutUser); // Support both POST and GET for logout
   app.get('/api/auth/user', getCurrentUser);
+
+  // Password Reset Routes
+  app.post('/api/auth/forgot-password', async (req, res) => {
+    try {
+      const result = forgotPasswordSchema.safeParse(req.body);
+      if (!result.success) {
+        const validationError = fromZodError(result.error);
+        return res.status(400).json({ error: validationError.message });
+      }
+
+      const { email } = result.data;
+      const user = await storage.getUserByEmail(email);
+      
+      if (!user) {
+        // Don't reveal if email exists or not for security
+        return res.json({ message: "إذا كان البريد الإلكتروني موجود، سيتم إرسال رابط الاستعادة" });
+      }
+
+      // Generate reset token
+      const token = nanoid(32);
+      const expiresAt = new Date(Date.now() + 60 * 60 * 1000); // 1 hour from now
+
+      await storage.createPasswordResetToken({
+        userId: user.id,
+        token,
+        email,
+        expiresAt,
+        used: false,
+      });
+
+      // Send email
+      const resetUrl = `${req.protocol}://${req.get('host')}/reset-password?token=${token}`;
+      const emailContent = generatePasswordResetEmail(resetUrl, 'ar');
+      
+      const emailSent = await sendEmail({
+        to: email,
+        subject: emailContent.subject,
+        html: emailContent.html,
+        text: emailContent.text,
+      });
+
+      if (!emailSent) {
+        return res.status(500).json({ error: "فشل في إرسال البريد الإلكتروني" });
+      }
+
+      res.json({ message: "تم إرسال رابط استعادة كلمة المرور إلى بريدك الإلكتروني" });
+    } catch (error) {
+      console.error("Error in forgot password:", error);
+      res.status(500).json({ error: "حدث خطأ في الخادم" });
+    }
+  });
+
+  app.post('/api/auth/validate-reset-token', async (req, res) => {
+    try {
+      const { token } = req.body;
+      if (!token) {
+        return res.status(400).json({ error: "الرمز مطلوب" });
+      }
+
+      const resetToken = await storage.getPasswordResetToken(token);
+      if (!resetToken) {
+        return res.status(400).json({ error: "رمز غير صالح" });
+      }
+
+      if (resetToken.used) {
+        return res.status(400).json({ error: "تم استخدام هذا الرمز من قبل" });
+      }
+
+      if (new Date() > resetToken.expiresAt) {
+        return res.status(400).json({ error: "انتهت صلاحية الرمز" });
+      }
+
+      res.json({ message: "الرمز صالح" });
+    } catch (error) {
+      console.error("Error validating reset token:", error);
+      res.status(500).json({ error: "حدث خطأ في الخادم" });
+    }
+  });
+
+  app.post('/api/auth/reset-password', async (req, res) => {
+    try {
+      const result = resetPasswordSchema.safeParse(req.body);
+      if (!result.success) {
+        const validationError = fromZodError(result.error);
+        return res.status(400).json({ error: validationError.message });
+      }
+
+      const { token, newPassword } = result.data;
+      
+      const resetToken = await storage.getPasswordResetToken(token);
+      if (!resetToken) {
+        return res.status(400).json({ error: "رمز غير صالح" });
+      }
+
+      if (resetToken.used) {
+        return res.status(400).json({ error: "تم استخدام هذا الرمز من قبل" });
+      }
+
+      if (new Date() > resetToken.expiresAt) {
+        return res.status(400).json({ error: "انتهت صلاحية الرمز" });
+      }
+
+      // Hash the new password
+      const saltRounds = 12;
+      const hashedPassword = await bcrypt.hash(newPassword, saltRounds);
+
+      // Update user password
+      await storage.updateUserPassword(resetToken.userId, hashedPassword);
+      
+      // Mark token as used
+      await storage.markPasswordResetTokenUsed(token);
+
+      // Clean up expired tokens
+      await storage.cleanupExpiredTokens();
+
+      res.json({ message: "تم تغيير كلمة المرور بنجاح" });
+    } catch (error) {
+      console.error("Error resetting password:", error);
+      res.status(500).json({ error: "حدث خطأ في الخادم" });
+    }
+  });
   
   // CV Routes
   

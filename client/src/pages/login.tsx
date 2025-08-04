@@ -209,15 +209,24 @@ export default function Login() {
               </Button>
             </form>
             
-            <div className="mt-6 text-center">
-              <p className="text-sm text-gray-600">
-                {language === 'ar' ? 'ليس لديك حساب؟' : "Don't have an account?"}{' '}
-                <Link href="/register">
-                  <Button variant="link" className="h-auto p-0 text-blue-600 hover:text-blue-700">
-                    {language === 'ar' ? 'تسجيل مجاني' : 'Free Registration'}
+            <div className="mt-6 text-center space-y-3">
+              <div>
+                <Link href="/forgot-password">
+                  <Button variant="link" className="h-auto p-0 text-orange-600 hover:text-orange-700 text-sm">
+                    {language === 'ar' ? 'نسيت كلمة المرور؟' : 'Forgot Password?'}
                   </Button>
                 </Link>
-              </p>
+              </div>
+              <div>
+                <p className="text-sm text-gray-600">
+                  {language === 'ar' ? 'ليس لديك حساب؟' : "Don't have an account?"}{' '}
+                  <Link href="/register">
+                    <Button variant="link" className="h-auto p-0 text-blue-600 hover:text-blue-700">
+                      {language === 'ar' ? 'تسجيل مجاني' : 'Free Registration'}
+                    </Button>
+                  </Link>
+                </p>
+              </div>
             </div>
           </CardContent>
         </Card>

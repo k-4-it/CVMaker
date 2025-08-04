@@ -118,8 +118,8 @@ export const loginSchema = z.object({
   password: z.string().min(1, "كلمة المرور مطلوبة"),
 });
 
-// Upsert schemas for auth
-export const upsertUserSchema = insertUserSchema.partial().required({ id: true });
+// Upsert schemas for auth (no validation needed for id field)
+export const upsertUserSchema = insertUserSchema.partial();
 
 // Types for TypeScript
 export type User = typeof users.$inferSelect;
@@ -215,3 +215,32 @@ export interface CVData {
   colorTheme: string;
   language: 'ar' | 'en';
 }
+
+// Password Reset Tokens table
+export const passwordResetTokens = pgTable("password_reset_tokens", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  token: varchar("token").notNull().unique(),
+  email: varchar("email").notNull(),
+  expiresAt: timestamp("expires_at").notNull(),
+  used: boolean("used").notNull().default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertPasswordResetTokenSchema = createInsertSchema(passwordResetTokens);
+export type InsertPasswordResetToken = z.infer<typeof insertPasswordResetTokenSchema>;
+export type PasswordResetToken = typeof passwordResetTokens.$inferSelect;
+
+// Password reset schemas
+export const forgotPasswordSchema = z.object({
+  email: z.string().email("البريد الإلكتروني غير صحيح"),
+});
+
+export const resetPasswordSchema = z.object({
+  token: z.string().min(1, "الرمز مطلوب"),
+  newPassword: z.string().min(8, "كلمة المرور يجب أن تكون 8 أحرف على الأقل"),
+  confirmPassword: z.string().min(1, "تأكيد كلمة المرور مطلوب"),
+}).refine((data) => data.newPassword === data.confirmPassword, {
+  message: "كلمات المرور غير متطابقة",
+  path: ["confirmPassword"],
+});

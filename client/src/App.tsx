@@ -12,6 +12,8 @@ import CVBuilder from "@/pages/cv-builder";
 import NotFound from "@/pages/not-found";
 import Register from "@/pages/register";
 import Login from "@/pages/login";
+import ForgotPassword from "@/pages/forgot-password";
+import ResetPassword from "@/pages/reset-password";
 import Payment from "@/pages/payment";
 import Profile from "@/pages/profile";
 import Footer from "@/components/layout/footer";
@@ -36,6 +38,8 @@ function Router() {
       {/* Public routes */}
       <Route path="/register" component={Register} />
       <Route path="/login" component={Login} />
+      <Route path="/forgot-password" component={ForgotPassword} />
+      <Route path="/reset-password" component={ResetPassword} />
       
       {/* Authenticated routes */}
       {isAuthenticated ? (
