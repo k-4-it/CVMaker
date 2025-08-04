@@ -1,7 +1,38 @@
 // CV Builder Main JavaScript
 
+// Language switching functionality
+function switchLanguage(lang) {
+    const currentLangElement = document.getElementById('current-language');
+    const htmlElement = document.documentElement;
+    
+    if (lang === 'ar') {
+        currentLangElement.textContent = 'العربية';
+        htmlElement.setAttribute('lang', 'ar');
+        htmlElement.setAttribute('dir', 'rtl');
+        // Store language preference
+        localStorage.setItem('language', 'ar');
+        CVBuilder.showNotification('تم تغيير اللغة إلى العربية', 'success');
+    } else {
+        currentLangElement.textContent = 'English';
+        htmlElement.setAttribute('lang', 'en');
+        htmlElement.setAttribute('dir', 'ltr');
+        // Store language preference
+        localStorage.setItem('language', 'en');
+        CVBuilder.showNotification('Language changed to English', 'success');
+    }
+}
+
+// Initialize language on page load
+function initializeLanguage() {
+    const savedLanguage = localStorage.getItem('language') || 'en';
+    switchLanguage(savedLanguage);
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     console.log('CV Builder initialized');
+    
+    // Initialize language
+    initializeLanguage();
     
     // Initialize tooltips if Bootstrap is available
     if (typeof bootstrap !== 'undefined') {

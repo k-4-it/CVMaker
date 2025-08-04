@@ -15,6 +15,39 @@ body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: #f8f9fa;
     line-height: 1.6;
+    transition: all 0.3s ease;
+}
+
+/* RTL Support */
+[dir="rtl"] {
+    font-family: 'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+[dir="rtl"] .navbar-nav {
+    direction: rtl;
+}
+
+[dir="rtl"] .me-2,
+[dir="rtl"] .me-1,
+[dir="rtl"] .me-3 {
+    margin-left: 0.5rem !important;
+    margin-right: 0 !important;
+}
+
+[dir="rtl"] .ms-2,
+[dir="rtl"] .ms-1,
+[dir="rtl"] .ms-3 {
+    margin-right: 0.5rem !important;
+    margin-left: 0 !important;
+}
+
+[dir="rtl"] .text-md-end {
+    text-align: right !important;
+}
+
+[dir="rtl"] .dropdown-menu {
+    right: 0;
+    left: auto;
 }
 
 /* Header Styles */
