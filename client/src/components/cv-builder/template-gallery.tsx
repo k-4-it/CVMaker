@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { TemplateType } from '@/types/cv';
 import { Button } from '@/components/ui/button';
-import { Check } from 'lucide-react';
+import { Check, Zap } from 'lucide-react';
 import ColorThemeSelector from './color-theme-selector';
 import { useLanguage } from '@/contexts/language-context';
 import { useTranslation } from '@/lib/i18n';
+import AdvancedTemplateSystem from './advanced-template-system';
 
 interface TemplateGalleryProps {
   cvData: any;
@@ -141,6 +142,7 @@ export default function TemplateGallery({ cvData }: TemplateGalleryProps) {
   const { cvState, setSelectedTemplate, updateCVData } = cvData;
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedColorTheme, setSelectedColorTheme] = useState('blue');
+  const [showAdvancedSystem, setShowAdvancedSystem] = useState(false);
   const { language } = useLanguage();
   const { t } = useTranslation(language);
 
@@ -168,12 +170,62 @@ export default function TemplateGallery({ cvData }: TemplateGalleryProps) {
             cvState.selectedTemplate.includes('elegant'));
   };
 
+  const handleAdvancedTemplateSelect = (template: any) => {
+    setSelectedTemplate(template.id);
+    if (template.customization) {
+      updateCVData({ 
+        colorTheme: template.customization.color,
+        customization: template.customization
+      });
+    }
+  };
+
+  // Show Advanced Template System
+  if (showAdvancedSystem) {
+    return (
+      <div className="p-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="mb-6 flex items-center justify-between">
+            <div>
+              <h3 className="text-2xl font-bold text-gray-800 mb-2">
+                {language === 'ar' ? 'نظام القوالب المتقدم' : 'Advanced Template System'}
+              </h3>
+              <p className="text-gray-600">
+                {language === 'ar' ? '30 قالب احترافي مع خيارات تخصيص متقدمة' : '30 professional templates with advanced customization'}
+              </p>
+            </div>
+            <Button
+              variant="outline"
+              onClick={() => setShowAdvancedSystem(false)}
+              className="flex items-center gap-2"
+            >
+              {language === 'ar' ? 'العودة للأساسي' : 'Back to Basic'}
+            </Button>
+          </div>
+          <AdvancedTemplateSystem 
+            cvData={cvState} 
+            onSelectTemplate={handleAdvancedTemplateSelect}
+          />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="p-6">
       <div className="max-w-6xl mx-auto">
-        <div className="mb-6">
-          <h3 className="text-2xl font-bold text-gray-800 mb-2">{t('chooseTemplate')}</h3>
-          <p className="text-gray-600">{t('templateDescription')}</p>
+        <div className="mb-6 flex items-center justify-between">
+          <div>
+            <h3 className="text-2xl font-bold text-gray-800 mb-2">{t('chooseTemplate')}</h3>
+            <p className="text-gray-600">{t('templateDescription')}</p>
+          </div>
+          <Button
+            onClick={() => setShowAdvancedSystem(true)}
+            className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white flex items-center gap-2"
+          >
+            <Zap className="h-4 w-4" />
+            {language === 'ar' ? '30 قالب متقدم' : '30 Advanced Templates'}
+          </Button>
         </div>
 
         {/* Template Categories */}

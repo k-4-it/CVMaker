@@ -152,3 +152,13 @@ The architecture follows a monorepo structure with shared schemas between client
 - **Contact Integration**: Developer contact information (93320777 - 77277708) and location (Oman, Muscat)
 - **Visual Enhancement**: Professional icons, gradients, badges, and responsive grid layout
 - **Call-to-Action**: Direct links to registration, payment, and CV builder pages from pricing cards
+
+### 30 Professional Templates System (August 2025)
+- **Template Expansion**: Expanded from 6 to 30 professional templates across 6 categories
+- **Category Organization**: Professional & Business (5), Creative & Artistic (5), Technical & Programming (5), Academic & Research (5), Luxury & Elegant (5), Startup & Entrepreneurial (5)
+- **Premium Customization**: Advanced color themes (20+ colors), professional fonts (17+ fonts), spacing and corner radius controls
+- **Template Specialization**: Tailored templates for specific roles (Executive, Designer, Developer, Professor, Entrepreneur, etc.)
+- **Advanced Features**: Template customization system with color schemes, font families, layout controls
+- **Pricing Integration**: Free basic templates, premium templates with advanced customization for paid users
+- **Toggle System**: Easy switch between basic (6 templates) and advanced (30 templates) systems
+- **Professional Categories**: Organized by career specialization with appropriate icons and descriptions

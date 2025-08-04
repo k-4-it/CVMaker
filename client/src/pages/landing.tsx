@@ -112,10 +112,10 @@ export default function Landing() {
               
               <div className="bg-white/60 backdrop-blur-sm rounded-lg p-3 sm:p-4 border border-gray-200">
                 <div className="text-blue-600 text-base sm:text-lg font-bold">
-                  {language === 'ar' ? '6 قوالب' : '6 Templates'}
+                  {language === 'ar' ? '30 قالب' : '30 Templates'}
                 </div>
                 <div className="text-xs sm:text-sm text-gray-600">
-                  {language === 'ar' ? 'احترافية ومتنوعة' : 'Professional & diverse'}
+                  {language === 'ar' ? 'احترافية ومتخصصة' : 'Professional & specialized'}
                 </div>
               </div>
               
