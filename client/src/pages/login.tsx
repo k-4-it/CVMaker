@@ -29,7 +29,7 @@ export default function Login() {
   const { language, direction } = useLanguage();
   const { t } = useTranslation(language);
 
-  const form = useForm<LoginForm>({
+  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<LoginForm>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
       username: '',
@@ -43,12 +43,13 @@ export default function Login() {
     },
     onSuccess: () => {
       toast({
-        title: language === 'ar' ? 'تم تسجيل الدخول بنجاح' : 'Login Successful',
-        description: language === 'ar' ? 'مرحباً بك مرة أخرى' : 'Welcome back',
+        title: language === 'ar' ? 'تم تسجيل الدخول بنجاح!' : 'Login Successful!',
+        description: language === 'ar' ? 'مرحباً بعودتك! يمكنك الآن إدارة سيرك الذاتية' : 'Welcome back! You can now manage your CVs',
       });
-      setLocation('/');
+      setLocation('/home');
     },
     onError: (error: any) => {
+      console.error('Login error:', error);
       toast({
         title: language === 'ar' ? 'خطأ في تسجيل الدخول' : 'Login Error',
         description: error.message || (language === 'ar' ? 'اسم المستخدم أو كلمة المرور غير صحيحة' : 'Invalid username or password'),
@@ -63,31 +64,45 @@ export default function Login() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100" dir={direction}>
-      {/* Header */}
+      {/* Header محسن للجوال */}
       <header className="bg-white/90 backdrop-blur-sm border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 py-4">
+        <div className="max-w-7xl mx-auto px-2 sm:px-4 py-3 sm:py-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center">
-                <FileText className="h-6 w-6 text-white" />
-              </div>
-              <div>
-                <h1 className="text-xl font-bold text-gray-800">{t('appTitle')}</h1>
-                <p className="text-sm text-gray-600">{t('appSubtitle')}</p>
-              </div>
-            </div>
-            
             <div className="flex items-center gap-2 sm:gap-4">
-              <LanguageSwitcher />
-              <Link href="/register" className="sm:hidden">
-                <Button size="sm" className="bg-green-600 hover:bg-green-700 text-xs px-2">
-                  {language === 'ar' ? 'تسجيل' : 'Sign Up'}
+              <Link href="/">
+                <Button variant="ghost" size="sm" className="flex items-center gap-1 sm:gap-2">
+                  <ArrowLeft className="h-4 w-4" />
+                  <span className="hidden sm:inline">
+                    {language === 'ar' ? 'العودة للرئيسية' : 'Back to Home'}
+                  </span>
                 </Button>
               </Link>
-              <Link href="/" className="hidden sm:block">
-                <Button variant="outline">
-                  <ArrowLeft className={`h-4 w-4 ${direction === 'rtl' ? 'ml-2' : 'mr-2'}`} />
-                  {language === 'ar' ? 'العودة للرئيسية' : 'Back to Home'}
+              
+              <div className="flex items-center gap-2">
+                <div className="w-8 sm:w-10 h-8 sm:h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center">
+                  <FileText className="h-4 sm:h-6 w-4 sm:w-6 text-white" />
+                </div>
+                <div>
+                  <h1 className="text-lg sm:text-xl font-bold text-gray-800">
+                    {language === 'ar' ? 'منشئ السير الذاتية' : 'CV Builder'}
+                  </h1>
+                  <p className="text-xs sm:text-sm text-gray-600">
+                    {language === 'ar' ? 'تسجيل الدخول' : 'Login'}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <LanguageSwitcher />
+              <Link href="/register">
+                <Button variant="outline" size="sm">
+                  <span className="hidden sm:inline">
+                    {language === 'ar' ? 'تسجيل جديد' : 'Register'}
+                  </span>
+                  <span className="sm:hidden">
+                    {language === 'ar' ? 'جديد' : 'New'}
+                  </span>
                 </Button>
               </Link>
             </div>
@@ -95,50 +110,55 @@ export default function Login() {
         </div>
       </header>
 
-      {/* Login Form محسن للجوال مع زر التسجيل */}
+      {/* Login Form محسن للجوال */}
       <div className="flex items-center justify-center py-6 sm:py-12 px-2 sm:px-4">
         <Card className="w-full max-w-md shadow-xl border-0">
           <CardHeader className="space-y-2 pb-4">
             <div className="flex items-center justify-center mb-4">
-              <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
+              <div className="w-12 h-12 bg-gradient-to-br from-green-600 to-teal-600 rounded-xl flex items-center justify-center shadow-lg">
                 <FileText className="h-7 w-7 text-white" />
               </div>
             </div>
             <CardTitle className="text-xl sm:text-2xl text-center font-bold">
-              {language === 'ar' ? 'تسجيل الدخول' : 'Sign In'}
+              {language === 'ar' ? 'تسجيل الدخول' : 'Login'}
             </CardTitle>
             <CardDescription className="text-center text-sm sm:text-base">
-              {language === 'ar' ? 'ادخل إلى حسابك لإدارة سيرتك الذاتية' : 'Sign in to your account to manage your CV'}
+              {language === 'ar' 
+                ? 'سجل دخولك لإدارة سيرك الذاتية الاحترافية'
+                : 'Login to manage your professional CVs'
+              }
             </CardDescription>
           </CardHeader>
-          
           <CardContent className="px-4 sm:px-6">
-            {/* معلومات الدخول */}
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-4">
-              <p className="text-xs text-blue-700 text-center">
-                {language === 'ar' 
-                  ? 'سجل دخولك لإنشاء سير ذاتية إضافية وحفظ تقدمك'
-                  : 'Sign in to create additional CVs and save your progress'
-                }
-              </p>
+            {/* مميزات تسجيل الدخول */}
+            <div className="bg-green-50 border border-green-200 rounded-lg p-3 mb-4">
+              <h4 className="font-semibold text-green-800 text-sm mb-2">
+                {language === 'ar' ? '✨ بعد تسجيل الدخول:' : '✨ After Login:'}
+              </h4>
+              <ul className="text-xs text-green-700 space-y-1">
+                <li>• {language === 'ar' ? 'إدارة سيرك الذاتية المحفوظة' : 'Manage your saved CVs'}</li>
+                <li>• {language === 'ar' ? 'الوصول لجميع القوالب' : 'Access all templates'}</li>
+                <li>• {language === 'ar' ? 'حفظ التعديلات تلقائياً' : 'Auto-save changes'}</li>
+                <li>• {language === 'ar' ? 'تصدير PDF عالي الجودة' : 'Export high-quality PDF'}</li>
+              </ul>
             </div>
 
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="username" className="text-sm font-medium">
                   {language === 'ar' ? 'اسم المستخدم' : 'Username'}
                 </Label>
                 <Input
                   id="username"
-                  {...form.register('username')}
-                  placeholder={language === 'ar' ? 'أدخل اسم المستخدم' : 'Enter your username'}
+                  placeholder={language === 'ar' ? 'اسم المستخدم' : 'Username'}
                   className="h-10"
+                  {...register('username')}
                 />
-                {form.formState.errors.username && (
-                  <p className="text-xs text-red-600">{form.formState.errors.username.message}</p>
+                {errors.username && (
+                  <p className="text-xs text-red-600">{errors.username.message}</p>
                 )}
               </div>
-
+              
               <div className="space-y-2">
                 <Label htmlFor="password" className="text-sm font-medium">
                   {language === 'ar' ? 'كلمة المرور' : 'Password'}
@@ -147,9 +167,9 @@ export default function Login() {
                   <Input
                     id="password"
                     type={showPassword ? 'text' : 'password'}
-                    {...form.register('password')}
-                    placeholder={language === 'ar' ? 'أدخل كلمة المرور' : 'Enter your password'}
+                    placeholder={language === 'ar' ? 'كلمة المرور' : 'Password'}
                     className="h-10 pr-10"
+                    {...register('password')}
                   />
                   <Button
                     type="button"
@@ -161,70 +181,51 @@ export default function Login() {
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </Button>
                 </div>
-                {form.formState.errors.password && (
-                  <p className="text-xs text-red-600">{form.formState.errors.password.message}</p>
+                {errors.password && (
+                  <p className="text-xs text-red-600">{errors.password.message}</p>
                 )}
               </div>
-
-              <Button 
-                type="submit" 
-                className="w-full h-11 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700" 
-                disabled={loginMutation.isPending}
-              >
-                {loginMutation.isPending ? (
+              
+              <Button type="submit" className="w-full h-11 bg-gradient-to-r from-green-600 to-teal-600 hover:from-green-700 hover:to-teal-700" disabled={isSubmitting}>
+                {isSubmitting ? (
                   <>
                     <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-                    {language === 'ar' ? 'جاري تسجيل الدخول...' : 'Signing in...'}
+                    {language === 'ar' ? 'جاري تسجيل الدخول...' : 'Logging in...'}
                   </>
                 ) : (
                   <>
                     <FileText className="h-4 w-4 mr-2" />
-                    {language === 'ar' ? 'تسجيل الدخول' : 'Sign In'}
+                    {language === 'ar' ? 'تسجيل الدخول' : 'Login'}
                   </>
                 )}
               </Button>
             </form>
             
-            {/* قسم إنشاء حساب جديد مع زر بارز */}
-            <div className="mt-6">
-              <div className="relative">
-                <div className="absolute inset-0 flex items-center">
-                  <span className="w-full border-t border-gray-300" />
-                </div>
-                <div className="relative flex justify-center text-xs uppercase">
-                  <span className="bg-white px-2 text-gray-500">
-                    {language === 'ar' ? 'أو' : 'OR'}
-                  </span>
-                </div>
-              </div>
-              
-              <div className="mt-4 text-center">
-                <p className="text-sm text-gray-600 mb-3">
-                  {language === 'ar' ? 'ليس لديك حساب؟' : "Don't have an account?"}
-                </p>
-                
-                <Link href="/register" className="w-full block">
-                  <Button variant="outline" className="w-full h-11 border-2 border-green-200 bg-green-50 hover:bg-green-100 text-green-700 hover:text-green-800">
-                    <FileText className="h-4 w-4 mr-2" />
-                    {language === 'ar' ? 'إنشاء حساب مجاني' : 'Create Free Account'}
+            <div className="mt-6 text-center">
+              <p className="text-sm text-gray-600">
+                {language === 'ar' ? 'ليس لديك حساب؟' : "Don't have an account?"}{' '}
+                <Link href="/register">
+                  <Button variant="link" className="h-auto p-0 text-blue-600 hover:text-blue-700">
+                    {language === 'ar' ? 'تسجيل مجاني' : 'Free Registration'}
                   </Button>
                 </Link>
-                
-                <p className="text-xs text-gray-500 mt-2">
-                  {language === 'ar' 
-                    ? 'التسجيل مجاني ويتضمن قالب سيرة ذاتية واحد مجاناً'
-                    : 'Registration is free and includes one complimentary CV template'
-                  }
-                </p>
-              </div>
-            </div>
-            
-            <div className="mt-6 flex justify-center">
-              <LanguageSwitcher />
+              </p>
             </div>
           </CardContent>
         </Card>
       </div>
+
+      {/* Footer */}
+      <footer className="mt-auto py-4 bg-white/50 border-t border-gray-200">
+        <div className="max-w-7xl mx-auto px-4 text-center">
+          <p className="text-xs text-gray-500">
+            © 2025 {language === 'ar' ? 'منشئ السير الذاتية' : 'CV Builder'}. {language === 'ar' ? 'جميع الحقوق محفوظة' : 'All rights reserved'}.
+          </p>
+          <p className="text-xs text-gray-400 mt-1">
+            {language === 'ar' ? 'المطور: خالد البحري - عُمان، مسقط | الدعم الفني: 93320777 - 77277708' : 'Developer: Khalid Al-Bahri - Oman, Muscat | Support: 93320777 - 77277708'}
+          </p>
+        </div>
+      </footer>
     </div>
   );
 }

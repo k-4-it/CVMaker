@@ -1,13 +1,16 @@
-import { useState } from 'react';
+import { useQuery } from "@tanstack/react-query";
 
 export function useAuth() {
-  // للتطوير - نسمح بالدخول بدون مصادقة
-  const [isLoading] = useState(false);
-  const [isAuthenticated] = useState(false); // مؤقتاً نسمح بالدخول بدون تسجيل
+  const { data: user, isLoading, error } = useQuery({
+    queryKey: ["/api/auth/user"],
+    retry: false,
+    staleTime: 5 * 60 * 1000, // 5 minutes
+  });
 
   return {
-    user: null,
+    user,
     isLoading,
-    isAuthenticated,
+    isAuthenticated: !!user && !error,
+    error,
   };
 }

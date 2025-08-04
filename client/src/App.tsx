@@ -13,6 +13,7 @@ import NotFound from "@/pages/not-found";
 import Register from "@/pages/register";
 import Login from "@/pages/login";
 import Payment from "@/pages/payment";
+import Profile from "@/pages/profile";
 import Footer from "@/components/layout/footer";
 
 function Router() {
@@ -38,6 +39,7 @@ function Router() {
       <Route path="/cv-builder" component={CVBuilder} />
       <Route path="/payment" component={Payment} />
       {isAuthenticated && <Route path="/home" component={Home} />}
+      {isAuthenticated && <Route path="/profile" component={Profile} />}
       <Route component={NotFound} />
     </Switch>
   );

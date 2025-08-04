@@ -17,9 +17,17 @@ import { useLanguage } from '@/contexts/language-context';
 import { useTranslation } from '@/lib/i18n';
 
 const registerSchema = z.object({
-  username: z.string().min(3, 'اسم المستخدم يجب أن يكون 3 أحرف على الأقل'),
+  username: z.string()
+    .min(3, 'اسم المستخدم يجب أن يكون 3 أحرف على الأقل')
+    .max(20, 'اسم المستخدم لا يجب أن يتجاوز 20 حرف')
+    .regex(/^[a-zA-Z0-9_]+$/, 'اسم المستخدم يجب أن يحتوي على أحرف وأرقام فقط'),
   email: z.string().email('البريد الإلكتروني غير صحيح'),
-  password: z.string().min(6, 'كلمة المرور يجب أن تكون 6 أحرف على الأقل'),
+  password: z.string()
+    .min(8, 'كلمة المرور يجب أن تكون 8 أحرف على الأقل')
+    .regex(/[A-Z]/, 'كلمة المرور يجب أن تحتوي على حرف كبير واحد على الأقل')
+    .regex(/[a-z]/, 'كلمة المرور يجب أن تحتوي على حرف صغير واحد على الأقل')
+    .regex(/[0-9]/, 'كلمة المرور يجب أن تحتوي على رقم واحد على الأقل')
+    .regex(/[@,.!-]/, 'كلمة المرور يجب أن تحتوي على رمز خاص واحد على الأقل (@,.!-)'),
   confirmPassword: z.string()
 }).refine((data) => data.password === data.confirmPassword, {
   message: 'كلمة المرور غير متطابقة',
@@ -59,11 +67,28 @@ export default function Register() {
       setLocation('/step-by-step');
     },
     onError: (error: any) => {
-      toast({
-        title: language === 'ar' ? 'خطأ في التسجيل' : 'Registration Error',
-        description: error.message || (language === 'ar' ? 'حدث خطأ أثناء التسجيل' : 'An error occurred during registration'),
-        variant: 'destructive',
-      });
+      console.error('Registration error:', error);
+      
+      // Handle specific field errors
+      if (error.message && error.message.includes('اسم المستخدم موجود بالفعل')) {
+        toast({
+          title: language === 'ar' ? 'خطأ في التسجيل' : 'Registration Error',
+          description: language === 'ar' ? 'اسم المستخدم موجود بالفعل، يرجى اختيار اسم آخر' : 'Username already exists, please choose another',
+          variant: 'destructive',
+        });
+      } else if (error.message && error.message.includes('البريد الإلكتروني مسجل بالفعل')) {
+        toast({
+          title: language === 'ar' ? 'خطأ في التسجيل' : 'Registration Error',
+          description: language === 'ar' ? 'البريد الإلكتروني مسجل بالفعل، يرجى استخدام بريد آخر' : 'Email already registered, please use another',
+          variant: 'destructive',
+        });
+      } else {
+        toast({
+          title: language === 'ar' ? 'خطأ في التسجيل' : 'Registration Error',
+          description: error.message || (language === 'ar' ? 'حدث خطأ أثناء التسجيل' : 'An error occurred during registration'),
+          variant: 'destructive',
+        });
+      }
     }
   });
 
@@ -165,13 +190,26 @@ export default function Register() {
               
               <div className="space-y-2">
                 <Label htmlFor="password" className="text-sm font-medium">
-                  {language === 'ar' ? 'كلمة المرور' : 'Password'}
+                  {language === 'ar' ? 'كلمة المرور الآمنة' : 'Secure Password'}
                 </Label>
+                {/* شرح متطلبات كلمة المرور */}
+                <div className="bg-blue-50 border border-blue-200 rounded-lg p-2 mb-2">
+                  <p className="text-xs text-blue-700 font-medium mb-1">
+                    {language === 'ar' ? 'يجب أن تحتوي كلمة المرور على:' : 'Password must contain:'}
+                  </p>
+                  <ul className="text-xs text-blue-600 space-y-0.5">
+                    <li>• {language === 'ar' ? '8 أحرف على الأقل' : 'At least 8 characters'}</li>
+                    <li>• {language === 'ar' ? 'حرف كبير (A)' : 'Uppercase letter (A)'}</li>
+                    <li>• {language === 'ar' ? 'حرف صغير (a)' : 'Lowercase letter (a)'}</li>
+                    <li>• {language === 'ar' ? 'رقم (1,2,3)' : 'Number (1,2,3)'}</li>
+                    <li>• {language === 'ar' ? 'رمز خاص (@,.!-)' : 'Special character (@,.!-)'}</li>
+                  </ul>
+                </div>
                 <div className="relative">
                   <Input
                     id="password"
                     type={showPassword ? 'text' : 'password'}
-                    placeholder={language === 'ar' ? 'كلمة المرور (6 أحرف على الأقل)' : 'Password (min 6 characters)'}
+                    placeholder={language === 'ar' ? 'مثال: Aa@123-abc' : 'Example: Aa@123-abc'}
                     className="h-10 pr-10"
                     {...register('password')}
                   />
