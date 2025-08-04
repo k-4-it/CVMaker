@@ -13,13 +13,18 @@ import {
   Eye,
   Calendar,
   Sparkles,
-  TrendingUp
+  TrendingUp,
+  LogOut,
+  User
 } from "lucide-react";
 import { Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
+import { useLanguage } from '@/contexts/language-context';
+import { LanguageSwitcher } from '@/components/language-switcher';
 
 export default function Home() {
   const { user, isAuthenticated } = useAuth();
+  const { language, direction } = useLanguage();
   const [selectedCV, setSelectedCV] = useState<string | null>(null);
 
   // Fetch user's CVs
@@ -53,7 +58,7 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100" dir="rtl">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100" dir={direction}>
       {/* القائمة الجانبية الذكية */}
       <SmartSidebar
         currentTemplate="classic"
@@ -64,76 +69,96 @@ export default function Home() {
         onDelete={handleDelete}
       />
 
-      {/* Header */}
+      {/* Header محسن للجوال */}
       <header className="bg-white/90 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-4 py-4">
+        <div className="max-w-7xl mx-auto px-2 sm:px-4 py-3 sm:py-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center">
-                <FileText className="h-6 w-6 text-white" />
+            <div className="flex items-center gap-2 sm:gap-4">
+              <div className="w-8 sm:w-10 h-8 sm:h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center">
+                <FileText className="h-4 sm:h-6 w-4 sm:w-6 text-white" />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-gray-800">
-                  مرحباً، {user?.firstName || 'مستخدم'}
+                <h1 className="text-lg sm:text-xl font-bold text-gray-800">
+                  {language === 'ar' 
+                    ? `مرحباً، ${(user as any)?.firstName || 'مستخدم'}` 
+                    : `Welcome, ${(user as any)?.firstName || 'User'}`
+                  }
                 </h1>
-                <p className="text-sm text-gray-600">إدارة سيرك الذاتية الاحترافية</p>
+                <p className="text-xs sm:text-sm text-gray-600">
+                  {language === 'ar' ? 'إدارة سيرك الذاتية الاحترافية' : 'Manage your professional CV'}
+                </p>
               </div>
             </div>
 
-            <Link href="/step-by-step">
-              <Button className="gap-2">
-                <Plus className="h-4 w-4" />
-                إنشاء سيرة ذاتية جديدة
+            <div className="flex items-center gap-2">
+              <LanguageSwitcher />
+              <Link href="/step-by-step">
+                <Button className="gap-2 text-xs sm:text-sm px-2 sm:px-4">
+                  <Plus className="h-3 sm:h-4 w-3 sm:w-4" />
+                  <span className="hidden sm:inline">
+                    {language === 'ar' ? 'إنشاء سيرة ذاتية جديدة' : 'Create New CV'}
+                  </span>
+                  <span className="sm:hidden">
+                    {language === 'ar' ? 'جديد' : 'New'}
+                  </span>
+                </Button>
+              </Link>
+              <Button 
+                variant="outline" 
+                size="sm"
+                onClick={() => window.location.href = '/api/logout'}
+              >
+                <LogOut className="h-3 sm:h-4 w-3 sm:w-4" />
               </Button>
-            </Link>
+            </div>
           </div>
         </div>
       </header>
 
       <div className="max-w-7xl mx-auto px-4 py-8">
-        {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        {/* Stats Cards محسنة للجوال */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
           <Card className="border-0 shadow-lg">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-gray-600">
-                إجمالي السير الذاتية
+              <CardTitle className="text-xs sm:text-sm font-medium text-gray-600">
+                {language === 'ar' ? 'إجمالي السير الذاتية' : 'Total CVs'}
               </CardTitle>
               <FileText className="h-4 w-4 text-blue-600" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-gray-900">{cvs.length}</div>
+              <div className="text-2xl font-bold text-gray-900">{(cvs as any[]).length || 0}</div>
               <p className="text-xs text-gray-500">
-                +2 هذا الشهر
+                {language === 'ar' ? '+2 هذا الشهر' : '+2 this month'}
               </p>
             </CardContent>
           </Card>
 
           <Card className="border-0 shadow-lg">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-gray-600">
-                المشاهدات
+              <CardTitle className="text-xs sm:text-sm font-medium text-gray-600">
+                {language === 'ar' ? 'المشاهدات' : 'Views'}
               </CardTitle>
               <Eye className="h-4 w-4 text-green-600" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold text-gray-900">156</div>
               <p className="text-xs text-gray-500">
-                +12% من الأسبوع الماضي
+                {language === 'ar' ? '+12% من الأسبوع الماضي' : '+12% from last week'}
               </p>
             </CardContent>
           </Card>
 
-          <Card className="border-0 shadow-lg">
+          <Card className="border-0 shadow-lg sm:col-span-2 lg:col-span-1">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-gray-600">
-                التحميلات
+              <CardTitle className="text-xs sm:text-sm font-medium text-gray-600">
+                {language === 'ar' ? 'التحميلات' : 'Downloads'}
               </CardTitle>
               <Download className="h-4 w-4 text-purple-600" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold text-gray-900">23</div>
               <p className="text-xs text-gray-500">
-                +5 هذا الأسبوع
+                {language === 'ar' ? '+5 هذا الأسبوع' : '+5 this week'}
               </p>
             </CardContent>
           </Card>
@@ -147,10 +172,10 @@ export default function Home() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <FileText className="h-5 w-5 text-blue-600" />
-                  سيرك الذاتية
+                  {language === 'ar' ? 'سيرك الذاتية' : 'Your CVs'}
                 </CardTitle>
                 <CardDescription>
-                  إدارة وتحرير سيرك الذاتية المحفوظة
+                  {language === 'ar' ? 'إدارة وتحرير سيرك الذاتية المحفوظة' : 'Manage and edit your saved CVs'}
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -162,25 +187,25 @@ export default function Home() {
                       </div>
                     ))}
                   </div>
-                ) : cvs.length === 0 ? (
+                ) : (cvs as any[]).length === 0 ? (
                   <div className="text-center py-12">
                     <FileText className="h-12 w-12 text-gray-300 mx-auto mb-4" />
                     <h3 className="text-lg font-medium text-gray-900 mb-2">
-                      لا توجد سير ذاتية حتى الآن
+                      {language === 'ar' ? 'لا توجد سير ذاتية حتى الآن' : 'No CVs yet'}
                     </h3>
                     <p className="text-gray-500 mb-6">
-                      ابدأ بإنشاء سيرتك الذاتية الأولى الآن
+                      {language === 'ar' ? 'ابدأ بإنشاء سيرتك الذاتية الأولى الآن' : 'Start creating your first CV now'}
                     </p>
                     <Link href="/step-by-step">
                       <Button>
                         <Plus className="h-4 w-4 ml-2" />
-                        إنشاء سيرة ذاتية
+                        {language === 'ar' ? 'إنشاء سيرة ذاتية' : 'Create CV'}
                       </Button>
                     </Link>
                   </div>
                 ) : (
                   <div className="space-y-4">
-                    {cvs.map((cv: any) => (
+                    {(cvs as any[]).map((cv: any) => (
                       <Card key={cv.id} className="border border-gray-200 hover:border-blue-300 transition-colors">
                         <CardContent className="p-4">
                           <div className="flex items-center justify-between">
