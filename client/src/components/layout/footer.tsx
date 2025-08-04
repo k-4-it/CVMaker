@@ -24,22 +24,8 @@ export default function Footer() {
               </div>
             </div>
             
-            {/* معلومات المطور */}
-            <div className="text-center lg:text-right">
-              <div className="bg-gradient-to-r from-blue-600/10 to-indigo-600/10 rounded-lg p-4 border border-blue-500/20">
-                <h5 className="font-semibold text-blue-400 mb-1">
-                  {language === 'ar' ? 'خالد البحري - 2025' : 'Khalid Al-Bahri - 2025'}
-                </h5>
-                <div className="text-xs text-gray-400 space-y-1">
-                  <p className="flex items-center justify-center lg:justify-end">
-                    <Globe className="h-3 w-3 mr-2" />
-                    {t('location')}
-                  </p>
-                  <p className="text-blue-400 font-mono">
-                    {language === 'ar' ? 'الدعم: ' : 'Support: '}93320777 - 77277708
-                  </p>
-                </div>
-              </div>
+            {/* معلومات المطور - مخفية لتجنب التكرار */}
+            <div className="hidden">
             </div>
           </div>
           

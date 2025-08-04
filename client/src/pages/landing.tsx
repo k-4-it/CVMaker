@@ -307,19 +307,16 @@ export default function Landing() {
                 </ul>
               </div>
               
-              {/* معلومات المطور */}
+              {/* معلومات تقنية */}
               <div>
                 <h4 className="text-lg font-semibold mb-6 text-white">
-                  {language === 'ar' ? 'معلومات المطور' : 'Developer Info'}
+                  {language === 'ar' ? 'معلومات تقنية' : 'Technical Info'}
                 </h4>
                 <div className="space-y-4">
                   <div className="bg-gradient-to-r from-blue-600/10 to-indigo-600/10 rounded-lg p-4 border border-blue-500/20">
                     <h5 className="font-semibold text-blue-400 mb-2">
-                      {language === 'ar' ? 'خالد البحري' : 'Khalid Al-Bahri'}
-                    </h5>
-                    <p className="text-gray-300 text-sm mb-2">
                       {language === 'ar' ? 'مطور ومصمم تطبيقات' : 'Developer & App Designer'}
-                    </p>
+                    </h5>
                     <div className="text-xs text-gray-400 space-y-1">
                       <p className="flex items-center">
                         <Globe className="h-3 w-3 mr-2" />
