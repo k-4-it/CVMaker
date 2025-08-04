@@ -68,10 +68,61 @@ const templates: Template[] = [
     popularity: 'فاخر ومميز',
     imageUrl: 'https://images.unsplash.com/photo-1542626991-cbc4e32524cc?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=500',
   },
+  
+  // القوالب المتقدمة الجديدة
+  {
+    id: 'executive-pro',
+    name: 'المدير التنفيذي',
+    category: 'advanced',
+    description: 'قالب متطور للمناصب الإدارية العليا والمدراء التنفيذيين',
+    popularity: 'متقدم - تنفيذي',
+    imageUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=500',
+  },
+  {
+    id: 'creative-artist',
+    name: 'الفنان المبدع',
+    category: 'advanced',
+    description: 'قالب إبداعي للمصممين والفنانين والمبدعين',
+    popularity: 'متقدم - إبداعي',
+    imageUrl: 'https://images.unsplash.com/photo-1533749047139-189de3cf06d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=500',
+  },
+  {
+    id: 'tech-innovator',
+    name: 'المبتكر التقني',
+    category: 'advanced',
+    description: 'قالب متقدم للمطورين والمهندسين والتقنيين',
+    popularity: 'متقدم - تقني',
+    imageUrl: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=500',
+  },
+  {
+    id: 'luxury-premium',
+    name: 'الفخامة المطلقة',
+    category: 'advanced',
+    description: 'قالب فاخر للمناصب الرفيعة والشخصيات المتميزة',
+    popularity: 'متقدم - فاخر',
+    imageUrl: 'https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=500',
+  },
+  {
+    id: 'startup-founder',
+    name: 'مؤسس الشركات',
+    category: 'advanced',
+    description: 'قالب ديناميكي لمؤسسي الشركات والمشاريع الناشئة',
+    popularity: 'متقدم - ريادي',
+    imageUrl: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=500',
+  },
+  {
+    id: 'academic-scholar',
+    name: 'الباحث الأكاديمي',
+    category: 'advanced',
+    description: 'قالب متخصص للأكاديميين والباحثين والدكاترة',
+    popularity: 'متقدم - أكاديمي',
+    imageUrl: 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=500',
+  },
 ];
 
 const categories = [
   { id: 'all', name: 'جميع القوالب' },
+  { id: 'advanced', name: 'القوالب المتقدمة' },
   { id: 'classic', name: 'كلاسيكي' },
   { id: 'modern', name: 'عصري' },
   { id: 'creative', name: 'إبداعي' },

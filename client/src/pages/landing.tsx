@@ -30,55 +30,70 @@ export default function Landing() {
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100" dir={direction}>
 
 
-      {/* Hero Section محسن للجوال */}
-      <section className="py-8 sm:py-16 lg:py-20 px-2 sm:px-4">
-        <div className="max-w-7xl mx-auto text-center">
-          <div className="max-w-3xl mx-auto">
-            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 sm:mb-6">
+      {/* Hero Section - محسن بالكامل للأجهزة المختلفة */}
+      <section className="relative py-12 sm:py-16 md:py-20 lg:py-24 xl:py-28 px-3 sm:px-4 md:px-6 lg:px-8 overflow-hidden">
+        {/* Background decorations */}
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-50/80 via-indigo-50/60 to-purple-50/40"></div>
+        <div className="absolute top-0 left-0 w-72 h-72 bg-blue-200/30 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+        <div className="absolute bottom-0 right-0 w-96 h-96 bg-indigo-200/20 rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
+        
+        <div className="relative max-w-7xl mx-auto text-center">
+          <div className="max-w-4xl mx-auto">
+            {/* Main headline with responsive typography */}
+            <h1 className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold text-gray-900 mb-6 sm:mb-8 md:mb-10 leading-tight tracking-tight">
               {language === 'ar' ? (
                 <>
-                  أنشئ سيرتك الذاتية 
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">
-                    {" "}الاحترافية
+                  <span className="block mb-2 sm:mb-3">أنشئ سيرتك الذاتية</span>
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 animate-pulse">
+                    الاحترافية
                   </span>
                 </>
               ) : (
                 <>
-                  Create Your 
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">
-                    {" "}Professional CV
+                  <span className="block mb-2 sm:mb-3">Create Your</span>
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 animate-pulse">
+                    Professional CV
                   </span>
                 </>
               )}
             </h1>
-            <p className="text-sm sm:text-lg lg:text-xl text-gray-600 mb-6 sm:mb-8 leading-relaxed px-2">
+            
+            {/* Subtitle with improved readability */}
+            <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-600 mb-8 sm:mb-10 md:mb-12 leading-relaxed max-w-3xl mx-auto px-2 sm:px-4">
               {language === 'ar' 
-                ? 'منصة ذكية وحديثة لإنشاء السير الذاتية باللغة العربية مع قوالب متنوعة وميزات احترافية تساعدك في الحصول على الوظيفة المناسبة'
+                ? 'منصة ذكية وحديثة لإنشاء السير الذاتية باللغة العربية والإنجليزية مع قوالب متنوعة وميزات احترافية تساعدك في الحصول على الوظيفة المناسبة'
                 : 'Smart and modern platform for creating CVs in Arabic and English with diverse templates and professional features to help you get the right job'
               }
             </p>
             
-            {/* أزرار الإجراءات محسنة للجوال */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 px-4">
-              <Link href="/step-by-step" className="w-full sm:w-auto">
-                <Button size="lg" className="w-full sm:w-auto h-11 sm:h-12 px-6 sm:px-8 text-sm sm:text-base">
-                  <Sparkles className="h-4 w-4 sm:h-5 sm:w-5 ml-2" />
-                  {language === 'ar' ? 'ابدأ إنشاء سيرتك الذاتية' : 'Start Creating Your CV'}
-                </Button>
+            {/* أزرار الإجراءات - محسنة بالكامل */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 md:gap-8 px-2 sm:px-4">
+              <Link href="/cv-builder" className="w-full sm:w-auto">
+                <button className="group relative w-full sm:w-auto bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-700 hover:via-indigo-700 hover:to-purple-700 text-white px-8 sm:px-10 md:px-12 py-4 sm:py-5 rounded-2xl font-bold text-lg sm:text-xl transition-all duration-300 transform hover:scale-105 hover:shadow-2xl active:scale-95">
+                  <div className="absolute inset-0 bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400 rounded-2xl blur opacity-20 group-hover:opacity-40 transition-opacity"></div>
+                  <div className="flex items-center justify-center gap-3 relative z-10">
+                    <Sparkles className="h-6 w-6 sm:h-7 sm:w-7 animate-pulse" />
+                    <span>{language === 'ar' ? 'ابدأ إنشاء سيرتك الذاتية' : 'Start Creating Your CV'}</span>
+                  </div>
+                </button>
               </Link>
               
-              <div className="flex gap-2 w-full sm:w-auto">
+              <div className="flex gap-3 sm:gap-4 w-full sm:w-auto">
                 <Link href="/login" className="flex-1 sm:flex-none">
-                  <Button variant="outline" size="lg" className="w-full h-11 sm:h-12 px-4 sm:px-6 text-sm sm:text-base">
-                    <Shield className="h-4 w-4 sm:h-5 sm:w-5 ml-2" />
-                    {language === 'ar' ? 'تسجيل الدخول' : 'Sign In'}
-                  </Button>
+                  <button className="w-full sm:w-auto bg-white/80 backdrop-blur-sm hover:bg-white text-gray-800 border-2 border-gray-200 hover:border-gray-300 px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-semibold text-base sm:text-lg transition-all duration-200 hover:shadow-lg">
+                    <div className="flex items-center justify-center gap-2">
+                      <Shield className="h-5 w-5" />
+                      <span>{language === 'ar' ? 'تسجيل الدخول' : 'Sign In'}</span>
+                    </div>
+                  </button>
                 </Link>
                 <Link href="/register" className="flex-1 sm:flex-none">
-                  <Button size="lg" className="w-full h-11 sm:h-12 px-4 sm:px-6 text-sm sm:text-base bg-blue-600 hover:bg-blue-700 text-white">
-                    <Users className="h-4 w-4 sm:h-5 sm:w-5 ml-2" />
-                    {language === 'ar' ? 'تسجيل مجاني' : 'Free Registration'}
-                  </Button>
+                  <button className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-semibold text-base sm:text-lg transition-all duration-200 hover:shadow-lg">
+                    <div className="flex items-center justify-center gap-2">
+                      <Users className="h-5 w-5" />
+                      <span>{language === 'ar' ? 'تسجيل مجاني' : 'Free Registration'}</span>
+                    </div>
+                  </button>
                 </Link>
               </div>
             </div>

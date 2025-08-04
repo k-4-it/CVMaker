@@ -28,7 +28,7 @@ export default function Payment() {
     setIsProcessing(false);
   };
 
-  const priceInOMR = 3;
+  // Payment processing will be added later
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100" dir={direction}>
@@ -90,7 +90,7 @@ export default function Payment() {
             <CardContent>
               <div className="text-center mb-6">
                 <div className="text-4xl font-bold text-blue-600 mb-2">
-                  {priceInOMR} {language === 'ar' ? 'ريال عماني' : 'OMR'}
+                  {language === 'ar' ? 'سعر خاص' : 'Special Price'}
                 </div>
                 <Badge variant="secondary" className="text-sm">
                   {language === 'ar' ? 'دفعة واحدة فقط' : 'One-time payment'}

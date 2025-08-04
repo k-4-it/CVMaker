@@ -160,7 +160,7 @@ export default function Register() {
                 <li>• {language === 'ar' ? 'قالب سيرة ذاتية مجاني واحد' : 'One free CV template'}</li>
                 <li>• {language === 'ar' ? 'حفظ البيانات والتعديل لاحقاً' : 'Save data and edit later'}</li>
                 <li>• {language === 'ar' ? 'دعم كامل للعربية والإنجليزية' : 'Full Arabic & English support'}</li>
-                <li>• {language === 'ar' ? 'قوالب إضافية بـ 3 ريال فقط' : 'Additional templates for only 3 OMR'}</li>
+                <li>• {language === 'ar' ? 'قوالب إضافية بسعر مميز' : 'Additional templates at special price'}</li>
               </ul>
             </div>
 
